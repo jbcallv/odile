@@ -6,7 +6,7 @@ export const heroSlides = [
 		advice: 'A cool, blue-based red for a cool undertone.',
 		product: 'Dior Rouge Dior · 999',
 		focus: { x: 41.5, y: 46.8 },
-		tag: { x: 30, y: 16 },
+		tag: { x: 24, y: 58 },
 		zoom: 1.3
 	},
 	{
