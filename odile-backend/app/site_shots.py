@@ -34,6 +34,30 @@ SITE_SHOTS = {
         "aspect_ratio": "4:5",
         "prompt": "Hands of a woman with warm brown skin holding a phone in soft morning light at a marble bathroom counter, a glass of water and a folded towel beside her, phone screen blank and out of focus.",
     },
+    "hero-lips": {
+        "aspect_ratio": "16:9",
+        "prompt": "Editorial head and shoulders portrait of a woman in her late twenties with fair cool-toned skin and loose light brown hair, face placed in the right third of a wide frame, three-quarter angle, calm gaze just past the camera, wearing sheer skin and a cool blue-based red lipstick with a satin finish, soft warm window light from the left, plain warm off-white wall filling the left two thirds of the frame.",
+    },
+    "hero-eyes": {
+        "aspect_ratio": "16:9",
+        "prompt": "Editorial head and shoulders portrait of a woman in her thirties with deep brown skin and short natural hair, face placed in the right third of a wide frame, looking straight into the camera, wearing a soft bronze smudged eyeshadow and fine dark liner, bare lips with balm, soft diffused daylight, plain warm grey wall filling the left two thirds of the frame.",
+    },
+    "hero-cheeks": {
+        "aspect_ratio": "16:9",
+        "prompt": "A makeup artist's hand sweeping a soft fluffy brush of peach blush across the cheekbone of a woman in her twenties with light olive skin and dark hair tied back, her face in profile placed in the right third of a wide frame, eyes calmly closed, soft window light, plain warm linen-colored wall filling the left two thirds of the frame.",
+    },
+    "look-everyday": {
+        "aspect_ratio": "4:5",
+        "prompt": "Head and shoulders portrait of a woman in her late twenties with warm medium skin, wearing an everyday look: sheer skin tint, a soft pink cream blush, groomed brows and a nude rose lip balm, white cotton shirt, gentle smile, soft morning window light, plain off-white wall.",
+    },
+    "look-evening": {
+        "aspect_ratio": "4:5",
+        "prompt": "Head and shoulders portrait of a woman in her thirties with fair skin and dark hair in a low chignon, wearing an evening look: luminous skin, softly smoked charcoal eyes and a deep wine lip, black silk top, low warm lamplight with deep soft shadows, dark warm background.",
+    },
+    "look-editorial": {
+        "aspect_ratio": "4:5",
+        "prompt": "Head and shoulders portrait of a woman in her twenties with deep brown skin and closely cropped hair, wearing an editorial look: glossy bare lids, a single sharp graphic line of glossy red along the upper lash line, bare glowing skin, cream knit, looking directly at the camera, clean soft studio daylight, plain light grey background.",
+    },
 }
 
 
