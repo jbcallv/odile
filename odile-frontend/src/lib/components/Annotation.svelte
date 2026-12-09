@@ -1,65 +1,79 @@
 <script>
-	let { x, y, feature, advice, product } = $props();
+	import { leaderLine } from '$lib/leader.js';
+
+	let { focus, tag, feature, product } = $props();
+
+	let line = $derived(leaderLine(focus, tag));
+	let tagOnLeft = $derived(tag.x < focus.x);
 </script>
 
-<div class="annotation" style:left="{x}%" style:top="{y}%">
-	<span class="ring"></span>
-	<span class="line"></span>
-	<div class="label">
+<div class="layer">
+	<span class="ring" style:left="{focus.x}%" style:top="{focus.y}%"></span>
+	<span
+		class="line"
+		style:left="{focus.x}%"
+		style:top="{focus.y}%"
+		style:--length="{line.length}cqw"
+		style:--angle="{line.angle}deg"
+	></span>
+	<div class="tag" class:flip={tagOnLeft} style:left="{tag.x}%" style:top="{tag.y}%">
 		<span class="feature">{feature}</span>
-		<p class="advice">{advice}</p>
 		<span class="product">{product}</span>
 	</div>
 </div>
 
 <style>
-	.annotation {
+	.layer {
 		position: absolute;
-		width: 0;
-		height: 0;
+		inset: 0;
 		pointer-events: none;
 	}
 	.ring {
 		position: absolute;
-		left: -9px;
-		top: -9px;
-		width: 18px;
-		height: 18px;
-		border: 1px solid var(--ink);
+		width: 20px;
+		height: 20px;
+		margin: -10px 0 0 -10px;
+		border: 1px solid #fff;
 		border-radius: 50%;
-		animation: ring 0.9s var(--ease) 1.2s both;
+		background: rgba(255, 255, 255, 0.16);
+		box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14);
+		animation: ring 0.9s var(--ease) 1.1s both;
 	}
 	.line {
 		position: absolute;
-		right: 9px;
-		top: 0;
-		width: clamp(120px, 22vw, 360px);
+		width: calc(var(--length) - 10px);
 		height: 1px;
-		background: var(--ink);
-		transform-origin: right;
-		animation: draw 1s var(--ease) 1.6s both;
+		background: #fff;
+		transform-origin: left center;
+		animation: draw 0.9s var(--ease) 1.5s both;
 	}
-	.label {
+	.tag {
 		position: absolute;
-		right: calc(clamp(120px, 22vw, 360px) + 24px);
-		top: 0;
-		transform: translateY(-50%);
-		width: min(300px, 30vw);
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		padding: 10px 14px;
+		white-space: nowrap;
 		color: var(--ink);
-		animation: settle 1s var(--ease) 2.2s both;
+		background: rgba(255, 255, 255, 0.82);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		transform: translate(0, -50%);
+		animation: settle 0.8s var(--ease) 2.1s both;
 	}
-	.feature,
-	.product {
+	.tag.flip {
+		transform: translate(-100%, -50%);
+	}
+	.feature {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 9px;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
+		color: var(--ink-muted);
 	}
-	.advice {
-		margin: 10px 0;
+	.product {
 		font-family: var(--font-display);
-		font-size: clamp(20px, 2vw, 30px);
-		line-height: 1.15;
+		font-size: 15px;
 	}
 	@keyframes ring {
 		from {
@@ -73,25 +87,23 @@
 	}
 	@keyframes draw {
 		from {
-			transform: scaleX(0);
+			transform: rotate(var(--angle)) translateX(10px) scaleX(0);
 		}
 		to {
-			transform: scaleX(1);
+			transform: rotate(var(--angle)) translateX(10px) scaleX(1);
 		}
 	}
 	@keyframes settle {
 		from {
 			opacity: 0;
-			transform: translate(-12px, -50%);
 		}
 		to {
 			opacity: 1;
-			transform: translate(0, -50%);
 		}
 	}
-	@media (max-width: 720px) {
+	@media (max-width: 900px) {
 		.line,
-		.label {
+		.tag {
 			display: none;
 		}
 	}

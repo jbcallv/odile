@@ -36,7 +36,7 @@
 		height: 1px;
 	}
 	.bar::before {
-		background: rgba(20, 20, 20, 0.18);
+		background: var(--hairline);
 	}
 	.fill {
 		background: var(--ink);

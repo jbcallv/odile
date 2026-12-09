@@ -1,33 +1,11 @@
 <script>
-	import { onMount } from 'svelte';
 	import Annotation from '$lib/components/Annotation.svelte';
-	import SlideProgress from '$lib/components/SlideProgress.svelte';
-	import { nextIndex, startRotation } from '$lib/actions/rotation.js';
 	import { brandPhotoUrl } from '$lib/sitePhotos.js';
 
-	let { slides, interval = 8000 } = $props();
-
-	let active = $state(-1);
-	let stopRotation = () => {};
-
-	function rotate() {
-		stopRotation();
-		stopRotation = startRotation(slides.length, interval, () => (active = nextIndex(active, slides.length)));
-	}
-
-	function pick(index) {
-		active = index;
-		rotate();
-	}
-
-	onMount(() => {
-		requestAnimationFrame(() => (active = 0));
-		rotate();
-		return () => stopRotation();
-	});
+	let { slides, active, duration } = $props();
 </script>
 
-<section class="show" style:--duration="{interval}ms">
+<div class="show" style:--duration="{duration}ms">
 	{#each slides as slide, index (slide.name)}
 		<figure
 			class="slide"
@@ -38,22 +16,19 @@
 		>
 			<img src={brandPhotoUrl(slide.name)} alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'auto'} />
 			{#if index === active}
-				<Annotation x={slide.focus.x} y={slide.focus.y} feature={slide.feature} advice={slide.advice} product={slide.product} />
+				<Annotation focus={slide.focus} tag={slide.tag} feature={slide.feature} product={slide.product} />
 			{/if}
 		</figure>
 	{/each}
-	<div class="controls">
-		<SlideProgress count={slides.length} active={active} duration={interval} onPick={pick} />
-	</div>
-</section>
+</div>
 
 <style>
 	.show {
 		position: relative;
 		width: 100%;
-		aspect-ratio: 16 / 9;
-		max-height: 88svh;
+		height: 100%;
 		overflow: hidden;
+		container-type: inline-size;
 		background: var(--photo-ground);
 	}
 	.slide {
@@ -78,10 +53,5 @@
 	.active img {
 		transform: scale(var(--zoom));
 		transition: transform var(--duration) cubic-bezier(0.3, 0, 0.2, 1);
-	}
-	.controls {
-		position: absolute;
-		left: clamp(24px, 5vw, 80px);
-		bottom: 28px;
 	}
 </style>

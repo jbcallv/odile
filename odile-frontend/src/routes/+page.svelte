@@ -1,5 +1,5 @@
 <script>
-	import HeroSlideshow from '$lib/components/HeroSlideshow.svelte';
+	import Hero from '$lib/components/Hero.svelte';
 	import LooksCarousel from '$lib/components/LooksCarousel.svelte';
 	import PhotoPlaceholder from '$lib/components/PhotoPlaceholder.svelte';
 	import PriceColumn from '$lib/components/PriceColumn.svelte';
@@ -15,18 +15,7 @@
 
 <SiteHeader />
 
-<HeroSlideshow slides={heroSlides} />
-
-<section class="wrap hero">
-	<h1>
-		<span class="rise" style:--delay="0.1s">Your face,</span>
-		<em class="rise" style:--delay="0.3s">considered.</em>
-	</h1>
-	<div class="hero-side rise" style:--delay="0.6s">
-		<p>Honest, expert advice about what suits your face.</p>
-		<a class="button" href="/app">Begin</a>
-	</div>
-</section>
+<Hero slides={heroSlides} />
 
 <section class="wrap section">
 	<p class="statement reveal" use:reveal>Odile reads your face the way a makeup artist would, then tells you plainly <em>what suits you,</em> and why.</p>
@@ -34,7 +23,7 @@
 
 <section id="how" class="wrap section three">
 	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoName="capture" photoAlt="Hands holding a phone by a sunlit window" />
-	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading" photoAlt="Close-up of an eye and brow in soft light" offset={120} />
+	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading-v2" photoAlt="Close-up of an eye and brow in soft light" offset={120} />
 	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks" photoAlt="A hand holding a red lipstick on linen" offset={240} />
 </section>
 
@@ -44,7 +33,7 @@
 </section>
 
 <section id="artists" class="wrap section two">
-	<PhotoPlaceholder name="designed" alt="Portrait with sheer skin, rose blush and a berry lip" />
+	<PhotoPlaceholder name="designed-v2" alt="Portrait with sheer skin, rose blush and a berry lip" />
 	<div class="stack reveal" use:reveal>
 		<h2>A look designed for you, <em>by hand.</em></h2>
 		<p class="note">Keep the base sheer, let the lip do the work.</p>
@@ -91,20 +80,11 @@
 	.section {
 		padding-top: clamp(120px, 14vw, 220px);
 	}
-	h1,
 	h2 {
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 400;
 		letter-spacing: -0.02em;
-	}
-	h1 {
-		font-size: clamp(60px, 9vw, 140px);
-		line-height: 0.94;
-	}
-	h1 span,
-	h1 em {
-		display: block;
 	}
 	h2 {
 		font-size: clamp(44px, 5vw, 76px);
@@ -113,38 +93,6 @@
 	.intro {
 		max-width: 900px;
 		margin-bottom: 72px;
-	}
-	.rise {
-		animation: rise 1.4s var(--ease) var(--delay) both;
-	}
-	@keyframes rise {
-		from {
-			opacity: 0;
-			transform: translate3d(0, 40px, 0);
-		}
-		to {
-			opacity: 1;
-			transform: none;
-		}
-	}
-	.hero {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: flex-end;
-		gap: 48px;
-		padding-top: 72px;
-	}
-	.hero-side {
-		display: flex;
-		flex-direction: column;
-		gap: 32px;
-		max-width: 380px;
-	}
-	.hero-side p {
-		margin: 0;
-		font-size: 18px;
-		color: var(--ink-muted);
 	}
 	.button {
 		align-self: flex-start;
