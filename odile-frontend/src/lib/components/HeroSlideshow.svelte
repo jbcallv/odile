@@ -3,23 +3,29 @@
 	import { brandPhotoUrl } from '$lib/sitePhotos.js';
 
 	let { slides, active, duration } = $props();
+
+	let current = $derived(slides[active]);
 </script>
 
 <div class="show" style:--duration="{duration}ms">
-	{#each slides as slide, index (slide.name)}
-		<figure
-			class="slide"
-			class:active={index === active}
-			style:--x="{slide.focus.x}%"
-			style:--y="{slide.focus.y}%"
-			style:--zoom={slide.zoom}
-		>
-			<img src={brandPhotoUrl(slide.name)} alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'auto'} />
-			{#if index === active}
-				<Annotation focus={slide.focus} tag={slide.tag} feature={slide.feature} product={slide.product} />
-			{/if}
-		</figure>
-	{/each}
+	<div class="photos">
+		{#each slides as slide, index (slide.name)}
+			<figure
+				class="slide"
+				class:active={index === active}
+				style:--x="{slide.focus.x}%"
+				style:--y="{slide.focus.y}%"
+				style:--zoom={slide.zoom}
+			>
+				<img src={brandPhotoUrl(slide.name)} alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'auto'} />
+			</figure>
+		{/each}
+	</div>
+	{#if current}
+		{#key active}
+			<Annotation focus={current.focus} tag={current.tag} feature={current.feature} product={current.product} />
+		{/key}
+	{/if}
 </div>
 
 <style>
@@ -27,8 +33,12 @@
 		position: relative;
 		width: 100%;
 		height: 100%;
-		overflow: hidden;
 		container-type: inline-size;
+	}
+	.photos {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
 		background: var(--photo-ground);
 	}
 	.slide {
