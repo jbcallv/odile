@@ -48,9 +48,19 @@ def region_mask(geometry, size: tuple[int, int], feather: float) -> Image.Image:
     return mask.filter(ImageFilter.GaussianBlur(feather * max(size)))
 
 
+DRIFT_EDGE = 512
+
+
+def shrink(image: Image.Image) -> Image.Image:
+    scale = DRIFT_EDGE / max(image.size)
+    if scale >= 1:
+        return image
+    return image.resize((round(image.width * scale), round(image.height * scale)), Image.BILINEAR)
+
+
 def identity_drift(original: Image.Image, edited: Image.Image, mask: Image.Image) -> float:
-    outside = np.asarray(mask, dtype=np.float32) < 8
-    difference = np.abs(np.asarray(original, dtype=np.float32) - np.asarray(edited, dtype=np.float32)).mean(axis=2)
+    outside = np.asarray(shrink(mask)) < 8
+    difference = np.abs(np.asarray(shrink(original), dtype=np.int16) - np.asarray(shrink(edited), dtype=np.int16)).mean(axis=2)
     return float(difference[outside].mean()) if outside.any() else 0.0
 
 
