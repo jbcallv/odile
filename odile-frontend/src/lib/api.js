@@ -1,0 +1,28 @@
+import { accessToken } from '$lib/auth.js';
+import { config } from '$lib/config.js';
+
+async function request(path, options = {}) {
+	const token = await accessToken();
+	const response = await fetch(`${config.apiUrl}${path}`, {
+		...options,
+		headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...options.headers }
+	});
+	if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+	return response.json();
+}
+
+export function createAnalysis(photoPaths, quiz) {
+	return request('/analyses', { method: 'POST', body: JSON.stringify({ photo_paths: photoPaths, quiz }) });
+}
+
+export function fetchLatestAnalysis() {
+	return request('/analyses/latest');
+}
+
+export function startCheckout(tier, analysisId) {
+	return request('/checkout', { method: 'POST', body: JSON.stringify({ tier, analysis_id: analysisId }) });
+}
+
+export function fetchLatestOrder() {
+	return request('/orders/latest');
+}

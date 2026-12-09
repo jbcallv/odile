@@ -1,0 +1,35 @@
+from app.clients import supabase_client
+from app.models import AnalysisRequest, AnalysisResponse, Report
+
+
+def to_response(row: dict) -> AnalysisResponse:
+    return AnalysisResponse(
+        id=row["id"],
+        created_at=row["created_at"],
+        photo_paths=row["photo_paths"],
+        report=Report(**row["report"]),
+    )
+
+
+def save_analysis(user_id: str, request: AnalysisRequest, report: Report) -> AnalysisResponse:
+    row = {
+        "user_id": user_id,
+        "quiz": request.quiz.model_dump(),
+        "photo_paths": request.photo_paths,
+        "report": report.model_dump(),
+    }
+    result = supabase_client().table("analyses").insert(row).execute()
+    return to_response(result.data[0])
+
+
+def latest_analysis(user_id: str) -> AnalysisResponse | None:
+    result = (
+        supabase_client()
+        .table("analyses")
+        .select("*")
+        .eq("user_id", user_id)
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    return to_response(result.data[0]) if result.data else None

@@ -1,0 +1,81 @@
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+FindingKey = Literal["undertone", "skin_tone", "face_shape", "eyes", "lips", "features"]
+Occasion = Literal["everyday", "evening", "editorial"]
+Tier = Literal["designed", "consultation"]
+
+
+class QuizAnswers(BaseModel):
+    skin_type: str
+    routine: str
+    look: str
+    budget: str
+
+
+class AnalysisRequest(BaseModel):
+    photo_paths: list[str] = Field(min_length=1, max_length=3)
+    quiz: QuizAnswers
+
+
+class Finding(BaseModel):
+    key: FindingKey
+    label: str
+    value: str
+    note: str
+
+
+class LookColors(BaseModel):
+    lips: str
+    cheeks: str
+    eyes: str
+
+
+class Product(BaseModel):
+    id: str
+    brand: str
+    name: str
+    category: Literal["lips", "cheeks", "eyes"]
+    shade: str
+    hex: str
+    price_cents: int | None = None
+    url: str | None = None
+
+
+class Look(BaseModel):
+    occasion: Occasion
+    name: str
+    description: str
+    steps: list[str]
+    colors: LookColors
+    products: list[Product]
+
+
+class Report(BaseModel):
+    summary: str
+    findings: list[Finding]
+    looks: list[Look]
+
+
+class AnalysisResponse(BaseModel):
+    id: str
+    created_at: str
+    photo_paths: list[str]
+    report: Report
+
+
+class CheckoutRequest(BaseModel):
+    tier: Tier
+    analysis_id: str | None = None
+
+
+class CheckoutResponse(BaseModel):
+    url: str
+
+
+class OrderResponse(BaseModel):
+    id: str
+    tier: Tier
+    status: str
+    created_at: str
