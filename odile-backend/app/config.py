@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     supabase_secret_key: str
     anthropic_api_key: str
     anthropic_model: str = "claude-sonnet-5-5"
+    gemini_api_key: str = ""
+    gemini_image_model: str = "gemini-3-pro-image-preview"
+    render_size: str = "2K"
+    identity_drift_limit: float = 14.0
     stripe_secret_key: str
     stripe_webhook_secret: str
     frontend_url: str = "http://localhost:5173"
@@ -17,6 +21,8 @@ class Settings(BaseSettings):
     consultation_price_cents: int = 14900
     currency: str = "usd"
     selfie_bucket: str = "selfies"
+    render_bucket: str = "renders"
+    site_bucket: str = "site"
 
 
 @lru_cache

@@ -10,7 +10,7 @@
 
 <div class="wrap"><SiteHeader /></div>
 
-<PhotoPlaceholder label="Hero photo" ratio="16 / 9" />
+<PhotoPlaceholder name="hero" alt="Close crop of lips in a cool red, in golden window light" ratio="16 / 9" />
 
 <section class="wrap hero">
 	<h1>Your face,<br /><em>considered.</em></h1>
@@ -25,17 +25,25 @@
 </section>
 
 <section id="how" class="wrap section three">
-	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoLabel="Phone at a window" />
-	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoLabel="Eye and brow" offset={120} />
-	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoLabel="Hand holding a lipstick" offset={240} />
+	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoName="capture" photoAlt="Hands holding a phone by a sunlit window" />
+	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading" photoAlt="Close-up of an eye and brow in soft light" offset={120} />
+	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks" photoAlt="A hand holding a red lipstick on linen" offset={240} />
 </section>
 
 <section id="designed" class="wrap section two">
-	<PhotoPlaceholder label="The designed look" />
+	<PhotoPlaceholder name="designed" alt="Portrait with sheer skin, rose blush and a berry lip" />
 	<div class="stack">
 		<h2>A look designed for you, <em>by hand.</em></h2>
 		<p class="note">Keep the base sheer, let the lip do the work.</p>
 	</div>
+</section>
+
+<section class="wrap section two">
+	<div class="stack">
+		<h2>Our artists work <em>by hand.</em></h2>
+		<p class="lead">Every designed look is made by a working makeup artist, for your face alone.</p>
+	</div>
+	<PhotoPlaceholder name="artistry" alt="A makeup artist blending cream blush on a palette" />
 </section>
 
 <section id="pricing" class="wrap section">
@@ -45,6 +53,15 @@
 		<PriceColumn title="Designed by our team · $59" text="A look designed by hand, on your own face." action="Have it designed" href="/app" />
 		<PriceColumn title="Private consultation · $149" text="45 minutes by video with your artist." action="Book" href="/app" />
 	</div>
+</section>
+
+<section class="wrap section two">
+	<div class="stack">
+		<h2>Begin with <em>three selfies.</em></h2>
+		<p class="lead">Free in your browser. Your photos stay private.</p>
+		<a class="button" href="/app">Begin</a>
+	</div>
+	<PhotoPlaceholder name="download" alt="Hands holding a phone in morning light" />
 </section>
 
 <footer class="wrap section footer">
@@ -137,6 +154,11 @@
 		font-family: var(--font-hand);
 		font-size: 40px;
 		line-height: 1.15;
+	}
+	.lead {
+		margin: 0;
+		max-width: 380px;
+		color: var(--ink-muted);
 	}
 	.prices {
 		margin-top: 72px;

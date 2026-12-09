@@ -41,6 +41,7 @@ class Product(BaseModel):
     hex: str
     price_cents: int | None = None
     url: str | None = None
+    image_url: str | None = None
 
 
 class Look(BaseModel):
@@ -79,3 +80,30 @@ class OrderResponse(BaseModel):
     tier: Tier
     status: str
     created_at: str
+
+
+Region = Literal["lips", "eyes", "cheeks"]
+
+
+class RegionGeometry(BaseModel):
+    box: list[float] = Field(min_length=4, max_length=4)
+    masks: list[list[list[float]]]
+    holes: list[list[list[float]]] = []
+
+
+class RenderRequest(BaseModel):
+    analysis_id: str
+    occasion: Occasion
+    regions: dict[Region, RegionGeometry]
+
+
+class RegionRender(BaseModel):
+    region: Region
+    url: str
+    box: list[float]
+
+
+class RenderResponse(BaseModel):
+    occasion: Occasion
+    full_url: str | None
+    regions: list[RegionRender]

@@ -1,0 +1,16 @@
+from app.clients import supabase_client
+
+SIGNED_URL_SECONDS = 3600
+
+
+def upload_jpeg(bucket: str, path: str, data: bytes) -> str:
+    supabase_client().storage.from_(bucket).upload(path, data, {"content-type": "image/jpeg", "upsert": "true"})
+    return path
+
+
+def signed_url(bucket: str, path: str) -> str:
+    return supabase_client().storage.from_(bucket).create_signed_url(path, SIGNED_URL_SECONDS)["signedUrl"]
+
+
+def public_url(bucket: str, path: str) -> str:
+    return supabase_client().storage.from_(bucket).get_public_url(path)

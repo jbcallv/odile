@@ -1,11 +1,11 @@
 <script>
 	import PhotoPlaceholder from '$lib/components/PhotoPlaceholder.svelte';
 
-	let { title, text, photoLabel, offset = 0 } = $props();
+	let { title, text, photoName, photoAlt, offset = 0 } = $props();
 </script>
 
 <article class="step" style:--offset="{offset}px">
-	<PhotoPlaceholder label={photoLabel} />
+	<PhotoPlaceholder name={photoName} alt={photoAlt} />
 	<h3>{title}</h3>
 	<p>{text}</p>
 </article>

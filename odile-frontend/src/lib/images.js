@@ -13,7 +13,7 @@ function fittedSize(width, height, maxSize) {
 	return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
 
-export async function resizeImage(file, maxSize = 1600) {
+export async function resizeImage(file, maxSize = 2400) {
 	const url = URL.createObjectURL(file);
 	const image = await loadImage(url);
 	URL.revokeObjectURL(url);

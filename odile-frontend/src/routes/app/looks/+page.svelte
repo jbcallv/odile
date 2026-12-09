@@ -4,45 +4,73 @@
 	import Button from '$lib/components/Button.svelte';
 	import Headline from '$lib/components/Headline.svelte';
 	import Lead from '$lib/components/Lead.svelte';
+	import LookViewer from '$lib/components/LookViewer.svelte';
 	import OccasionTabs from '$lib/components/OccasionTabs.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import Screen from '$lib/components/Screen.svelte';
+	import SmallLabel from '$lib/components/SmallLabel.svelte';
 	import TextLink from '$lib/components/TextLink.svelte';
-	import ZoomShow from '$lib/components/ZoomShow.svelte';
 	import { requireUser } from '$lib/auth.js';
+	import { prepareFace } from '$lib/face/prepareFace.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
+	import { quickPreview, refinedPreview } from '$lib/lookPreview.js';
 	import { selfieUrl } from '$lib/selfies.js';
 
+	const labels = { full: 'Face', lips: 'Lips', eyes: 'Eyes', cheeks: 'Cheeks' };
+
+	let analysisId = null;
+	let face = null;
 	let looks = $state([]);
-	let photoUrl = $state(null);
 	let occasion = $state('everyday');
-	let showMakeup = $state(true);
+	let previews = $state({});
+	let refining = $state({});
 	let showSteps = $state(false);
 
 	const occasions = $derived(looks.map((look) => look.occasion));
 	const look = $derived(looks.find((item) => item.occasion === occasion));
+	const preview = $derived(previews[occasion]);
+
+	async function refine(target) {
+		refining[target.occasion] = true;
+		const refined = await refinedPreview(analysisId, face, target, previews[target.occasion]).catch(() => null);
+		if (refined) previews[target.occasion] = refined;
+		refining[target.occasion] = false;
+	}
+
+	async function showLook(target) {
+		if (!face || previews[target.occasion]) return;
+		previews[target.occasion] = await quickPreview(face, target);
+		refine(target);
+	}
 
 	function selectOccasion(next) {
 		occasion = next;
 		showSteps = false;
+		showLook(looks.find((item) => item.occasion === next));
 	}
 
 	onMount(async () => {
 		if (!(await requireUser())) return;
 		const latest = await loadAnalysis();
 		if (!latest) return goto('/app/quiz');
+		analysisId = latest.id;
 		looks = latest.report.looks;
-		photoUrl = await selfieUrl(latest.photo_paths[0]);
+		face = await prepareFace(await selfieUrl(latest.photo_paths[0]));
+		if (look) showLook(look);
 	});
 </script>
 
 <Screen padded={false}>
 	{#snippet header()}
 		<OccasionTabs {occasions} selected={occasion} onselect={selectOccasion} />
-		<TextLink onclick={() => (showMakeup = !showMakeup)}>{showMakeup ? 'Before' : 'After'}</TextLink>
+		{#if refining[occasion]}<SmallLabel>Refining</SmallLabel>{/if}
 	{/snippet}
-	{#if look && photoUrl}
-		<ZoomShow imageUrl={photoUrl} colors={look.colors} {showMakeup} />
+	{#if preview}
+		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} {labels} />
+	{:else}
+		<div class="waiting"><SmallLabel>Applying your look</SmallLabel></div>
+	{/if}
+	{#if look}
 		<div class="details">
 			<Headline size={34}>{look.name}</Headline>
 			<Lead>{look.description}</Lead>
@@ -62,8 +90,15 @@
 </Screen>
 
 <style>
+	.waiting {
+		aspect-ratio: 3 / 4;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--paper-warm);
+	}
 	.details {
-		padding: 28px 24px 0;
+		padding: 24px 24px 0;
 		display: flex;
 		flex-direction: column;
 		gap: 16px;

@@ -33,3 +33,16 @@ def latest_analysis(user_id: str) -> AnalysisResponse | None:
         .execute()
     )
     return to_response(result.data[0]) if result.data else None
+
+
+def analysis_for_user(analysis_id: str, user_id: str) -> AnalysisResponse | None:
+    result = (
+        supabase_client()
+        .table("analyses")
+        .select("*")
+        .eq("id", analysis_id)
+        .eq("user_id", user_id)
+        .limit(1)
+        .execute()
+    )
+    return to_response(result.data[0]) if result.data else None

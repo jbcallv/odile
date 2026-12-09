@@ -9,7 +9,8 @@ Private beauty advice about your face. Three selfies, an honest reading, looks t
 | Web app and site | SvelteKit (Svelte 5), deployed on Netlify |
 | API | FastAPI (Python), deployed on Render |
 | Sign in, database, photo storage | Supabase (project `odile`, already set up) |
-| Face mapping and makeup preview | MediaPipe Face Landmarker, runs in the browser |
+| Face mapping, preview and background removal | MediaPipe, runs in the browser |
+| High-resolution makeup renders and site photos | Gemini 3 Pro Image (Nano Banana Pro), edits kept inside makeup masks |
 | Face reading and looks | Claude API with vision |
 | Payments | Stripe Checkout |
 
@@ -33,6 +34,7 @@ odile-backend/    FastAPI: analysis, checkout, Stripe webhook
 | `ANTHROPIC_API_KEY` | https://console.anthropic.com/settings/keys |
 | `STRIPE_SECRET_KEY` | https://dashboard.stripe.com/test/apikeys (test mode first) |
 | `STRIPE_WEBHOOK_SECRET` | https://dashboard.stripe.com/test/webhooks (step 4) |
+| `GEMINI_API_KEY` | https://aistudio.google.com/apikey (billing on; used for makeup renders and site photos) |
 
 ### 2. Deploy the backend on Render
 
@@ -68,6 +70,12 @@ cd odile-frontend && cp .env.example .env && npm install && npm run dev
 For local payments: `stripe listen --forward-to localhost:8000/webhooks/stripe`.
 
 ## Products
+
+Product photos: upload a square JPG named after the product id to the public `site` bucket at `products/<id>.jpg` (Supabase > Storage). The app picks it up automatically and shows the shade swatch until a photo exists.
+
+## Site photography
+
+Brand photos live in the public `site` bucket under `brand/`. To regenerate them with Gemini: `cd odile-backend && python -m scripts.generate_site_images`. Prompts are in `app/site_shots.py`.
 
 Looks only recommend products listed in `odile-backend/app/data/products.json`. The starter list uses real products, but check the shade colors and add `price_cents` and `url` (affiliate links work) before launch.
 

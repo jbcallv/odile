@@ -2,6 +2,7 @@ from functools import lru_cache
 
 import stripe
 from anthropic import Anthropic
+from google import genai
 from supabase import Client, create_client
 
 from app.config import get_settings
@@ -16,6 +17,11 @@ def supabase_client() -> Client:
 @lru_cache
 def anthropic_client() -> Anthropic:
     return Anthropic(api_key=get_settings().anthropic_api_key)
+
+
+@lru_cache
+def gemini_client() -> genai.Client:
+    return genai.Client(api_key=get_settings().gemini_api_key)
 
 
 def stripe_api():
