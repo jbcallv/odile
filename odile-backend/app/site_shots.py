@@ -1,30 +1,21 @@
 FILM_STYLE = (
     "Shot on Kodak Portra 400 35mm film with an 85mm lens, soft natural grain, gentle halation in the highlights. "
-    "Real unretouched skin with visible pores, fine vellus hair and natural texture. "
-    "Quiet luxury editorial in the spirit of a European fashion house campaign. Muted warm neutrals, calm and minimal, generous negative space. "
-    "Photorealistic. No text, no logos, no watermark, no jewelry branding, no visible product labels."
+    "Beauty campaign for a modern luxury cosmetics house aimed at women in their twenties. "
+    "Luminous, healthy, glowing skin with real natural texture, smooth and clean with no visible facial hair or peach fuzz. "
+    "Muted warm neutrals, calm and minimal, generous negative space. "
+    "Photorealistic. No text, no logos, no watermark, no visible product labels."
 )
 
+MODEL = "a strikingly beautiful, conventionally attractive young model"
+
 SITE_SHOTS = {
-    "hero": {
-        "aspect_ratio": "16:9",
-        "prompt": "Extreme close crop of a young woman's lower face and lips wearing a cool blue-based red lipstick with a satin finish, warm golden late-afternoon window light raking across one cheek, lips slightly parted, the frame placed off-center to the left with calm linen-colored background on the right.",
-    },
     "capture": {
         "aspect_ratio": "4:5",
-        "prompt": "A woman's hands holding a phone up near a tall sunlit window in a quiet apartment, seen from behind her shoulder, soft daylight on her fingers and wrist, sheer curtain glowing, the phone screen softly out of focus.",
-    },
-    "reading": {
-        "aspect_ratio": "4:5",
-        "prompt": "Macro close-up of a woman's eye and eyebrow with deep brown skin, bare natural lashes, soft side light from a window revealing real skin texture, calm and intimate.",
+        "prompt": "A young woman's hands with a soft nude manicure holding a phone up near a tall sunlit window in a quiet apartment, seen from behind her shoulder, soft daylight on her fingers and wrist, sheer curtain glowing, the phone screen softly out of focus.",
     },
     "looks": {
         "aspect_ratio": "4:5",
-        "prompt": "A woman's hand with natural short nails holding an open red lipstick bullet against a folded cream linen cloth, low golden light, shallow depth of field.",
-    },
-    "designed": {
-        "aspect_ratio": "4:5",
-        "prompt": "Head and shoulders portrait of a woman in her late twenties with light olive skin and dark hair pulled back, wearing sheer skin, a soft rose blush high on the cheekbones and a satin berry lip, looking slightly away from the camera, soft window light, plain warm off-white wall.",
+        "prompt": "A young woman's hand with a glossy nude manicure holding an open red lipstick bullet against a folded cream linen cloth, low golden light, shallow depth of field.",
     },
     "artistry": {
         "aspect_ratio": "4:5",
@@ -32,31 +23,39 @@ SITE_SHOTS = {
     },
     "download": {
         "aspect_ratio": "4:5",
-        "prompt": "Hands of a woman with warm brown skin holding a phone in soft morning light at a marble bathroom counter, a glass of water and a folded towel beside her, phone screen blank and out of focus.",
+        "prompt": "Hands of a young woman with warm brown skin and a glossy manicure holding a phone in soft morning light at a marble bathroom counter, a glass of water and a folded towel beside her, phone screen blank and out of focus.",
     },
-    "hero-lips": {
-        "aspect_ratio": "16:9",
-        "prompt": "Editorial head and shoulders portrait of a woman in her late twenties with fair cool-toned skin and loose light brown hair, face placed in the right third of a wide frame, three-quarter angle, calm gaze just past the camera, wearing sheer skin and a cool blue-based red lipstick with a satin finish, soft warm window light from the left, plain warm off-white wall filling the left two thirds of the frame.",
-    },
-    "hero-eyes": {
-        "aspect_ratio": "16:9",
-        "prompt": "Editorial head and shoulders portrait of a woman in her thirties with deep brown skin and short natural hair, face placed in the right third of a wide frame, looking straight into the camera, wearing a soft bronze smudged eyeshadow and fine dark liner, bare lips with balm, soft diffused daylight, plain warm grey wall filling the left two thirds of the frame.",
-    },
-    "hero-cheeks": {
-        "aspect_ratio": "16:9",
-        "prompt": "A makeup artist's hand sweeping a soft fluffy brush of peach blush across the cheekbone of a woman in her twenties with light olive skin and dark hair tied back, her face in profile placed in the right third of a wide frame, eyes calmly closed, soft window light, plain warm linen-colored wall filling the left two thirds of the frame.",
-    },
-    "look-everyday": {
+    "reading-v2": {
         "aspect_ratio": "4:5",
-        "prompt": "Head and shoulders portrait of a woman in her late twenties with warm medium skin, wearing an everyday look: sheer skin tint, a soft pink cream blush, groomed brows and a nude rose lip balm, white cotton shirt, gentle smile, soft morning window light, plain off-white wall.",
+        "prompt": f"Macro beauty close-up of one eye and brow of {MODEL}, 23, with deep brown skin, long natural lashes, softly brushed-up brow and a hint of bronze shimmer on the lid, smooth luminous skin, soft side light from a window.",
     },
-    "look-evening": {
+    "hero-lips-v2": {
         "aspect_ratio": "4:5",
-        "prompt": "Head and shoulders portrait of a woman in her thirties with fair skin and dark hair in a low chignon, wearing an evening look: luminous skin, softly smoked charcoal eyes and a deep wine lip, black silk top, low warm lamplight with deep soft shadows, dark warm background.",
+        "prompt": f"Close beauty portrait of {MODEL}, 22, with fair skin, a few light freckles and long glossy chestnut waves, a soft genuine happy smile, wearing a cool blue-based red lipstick with a satin finish, dewy skin and groomed brows, cream silk slip top, face centered, soft warm window light, plain warm ivory background.",
     },
-    "look-editorial": {
+    "hero-eyes-v2": {
         "aspect_ratio": "4:5",
-        "prompt": "Head and shoulders portrait of a woman in her twenties with deep brown skin and closely cropped hair, wearing an editorial look: glossy bare lids, a single sharp graphic line of glossy red along the upper lash line, bare glowing skin, cream knit, looking directly at the camera, clean soft studio daylight, plain light grey background.",
+        "prompt": f"Close beauty portrait of {MODEL}, 24, with deep brown skin, high cheekbones and long braids pulled back, wearing a warm bronze smoky eye with a fine winged liner and a glossy nude lip, glowing skin, a warm joyful smile, looking into the camera, small plain gold earrings, face centered, soft diffused daylight, plain soft taupe background.",
+    },
+    "hero-cheeks-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Close beauty portrait of {MODEL}, 23, with light olive skin and long dark hair, laughing softly with her eyes closed while a makeup artist's hand sweeps a soft fluffy brush of peach blush across her cheekbone, three-quarter view, glowing skin, glossy pink lip, face centered, soft window light, plain warm ivory background.",
+    },
+    "look-everyday-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 22, with warm golden-tan skin and sleek long dark hair, wearing natural everyday makeup: sheer skin tint, a pink cream flush and a glossy rose lip, a bright happy smile, white ribbed tank top, soft morning sunlight, plain off-white wall.",
+    },
+    "look-evening-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 25, with fair porcelain skin and sleek dark hair in a low bun, wearing evening makeup: softly smoked charcoal eyes, a deep wine lip and luminous skin, a slight confident smile, thin black satin straps, warm lamplight with soft shadows, dark warm background.",
+    },
+    "look-editorial-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 23, with deep brown skin and a sleek short haircut, wearing editorial makeup: glossy lids, a single graphic line of glossy red along the upper lash line and glowing bare skin, a gentle smile, looking at the camera, cream knit, clean soft studio light, plain light grey background.",
+    },
+    "designed-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 24, with light olive skin and dark hair in a sleek high bun, wearing sheer skin, a soft rose blush high on the cheekbones and a satin berry lip, a soft smile, looking slightly away from the camera, white silk top, soft window light, plain warm off-white wall.",
     },
 }
 
