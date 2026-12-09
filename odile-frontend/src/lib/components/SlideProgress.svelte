@@ -36,10 +36,10 @@
 		height: 1px;
 	}
 	.bar::before {
-		background: rgba(255, 255, 255, 0.4);
+		background: rgba(20, 20, 20, 0.18);
 	}
 	.fill {
-		background: #fff;
+		background: var(--ink);
 		transform-origin: left;
 		animation: fill linear both;
 	}
