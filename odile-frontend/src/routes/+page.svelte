@@ -23,13 +23,16 @@
 
 <section id="how" class="wrap section three">
 	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoName="capture" photoAlt="Hands holding a phone by a sunlit window" />
-	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading-v2" photoAlt="Close-up of an eye and brow in soft light" offset={120} />
-	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks" photoAlt="A hand holding a red lipstick on linen" offset={240} />
+	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading-v2" photoAlt="Close-up of an eye and brow in soft light" offset={56} />
+	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks" photoAlt="A hand holding a red lipstick on linen" offset={112} />
 </section>
 
 <section id="looks" class="wrap section">
-	<h2 class="reveal intro" use:reveal>Three looks, <em>made for your face.</em></h2>
-	<LooksCarousel looks={siteLooks} />
+	<LooksCarousel looks={siteLooks}>
+		{#snippet heading()}
+			<h2 class="reveal" use:reveal>Three looks, <em>made for your face.</em></h2>
+		{/snippet}
+	</LooksCarousel>
 </section>
 
 <section id="artists" class="wrap section two">
@@ -78,7 +81,12 @@
 		padding: 0 clamp(24px, 5vw, 80px);
 	}
 	.section {
-		padding-top: clamp(120px, 14vw, 220px);
+		--pad: clamp(120px, 14vw, 220px);
+		padding-top: var(--pad);
+		scroll-margin-top: calc(136px - var(--pad));
+	}
+	.two > :global(.photo) {
+		max-height: calc(100svh - 176px);
 	}
 	h2 {
 		margin: 0;
@@ -89,10 +97,6 @@
 	h2 {
 		font-size: clamp(44px, 5vw, 76px);
 		line-height: 1.02;
-	}
-	.intro {
-		max-width: 900px;
-		margin-bottom: 72px;
 	}
 	.button {
 		align-self: flex-start;

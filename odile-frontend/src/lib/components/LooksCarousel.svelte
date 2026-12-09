@@ -3,7 +3,7 @@
 	import { nextIndex, startRotation } from '$lib/actions/rotation.js';
 	import { brandPhotoUrl } from '$lib/sitePhotos.js';
 
-	let { looks, interval = 5000 } = $props();
+	let { looks, heading, interval = 5000 } = $props();
 
 	let active = $state(0);
 	let stopRotation = () => {};
@@ -30,6 +30,8 @@
 			<img class:active={index === active} src={brandPhotoUrl(look.name)} alt={look.alt} loading="lazy" />
 		{/each}
 	</div>
+	<div class="side">
+	{@render heading?.()}
 	<ol class="names">
 		{#each looks as look, index (look.name)}
 			<li class:active={index === active}>
@@ -41,6 +43,7 @@
 			</li>
 		{/each}
 	</ol>
+	</div>
 </div>
 
 <style>
@@ -50,9 +53,15 @@
 		gap: clamp(48px, 6vw, 120px);
 		align-items: center;
 	}
+	.side {
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
+	}
 	.frame {
 		position: relative;
 		aspect-ratio: 4 / 5;
+		max-height: calc(100svh - 176px);
 		overflow: hidden;
 		background: var(--photo-ground);
 	}
@@ -81,7 +90,7 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 40px;
+		gap: 28px;
 	}
 	li {
 		position: relative;
@@ -97,7 +106,7 @@
 		background: none;
 		cursor: pointer;
 		font-family: var(--font-display);
-		font-size: clamp(44px, 5vw, 76px);
+		font-size: clamp(36px, 4vw, 60px);
 		line-height: 1;
 		letter-spacing: -0.02em;
 	}

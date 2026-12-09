@@ -36,7 +36,7 @@
 			<p>Honest, expert advice about what suits your face, shown on you.</p>
 			<a class="button" href="/app">Begin</a>
 		</div>
-		<div class="rise" style:--delay="0.9s">
+		<div class="caption rise" style:--delay="0.9s">
 			<HeroCaption slide={slides[Math.max(active, 0)]} index={Math.max(active, 0)} count={slides.length} {duration} onPick={pick} />
 		</div>
 	</div>
@@ -53,22 +53,24 @@
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 		gap: clamp(40px, 6vw, 112px);
-		align-items: stretch;
+		align-items: center;
 		min-height: calc(100svh - 88px);
+		padding-bottom: 32px;
 	}
 	.copy {
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
-		gap: 48px;
-		padding-bottom: 8px;
+		gap: 40px;
+	}
+	.caption {
+		margin-top: 16px;
 	}
 	h1 {
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 400;
 		letter-spacing: -0.02em;
-		font-size: clamp(60px, 7.6vw, 132px);
+		font-size: clamp(52px, 6vw, 104px);
 		line-height: 0.94;
 	}
 	h1 span,
@@ -104,11 +106,10 @@
 		background: var(--paper-warm);
 	}
 	.frame {
-		height: min(calc(100svh - 120px), 900px);
+		height: min(calc(100svh - 88px - 56px), 860px);
 		aspect-ratio: 4 / 5;
 		max-width: 100%;
 		justify-self: end;
-		align-self: start;
 	}
 	.rise {
 		animation: rise 1.4s var(--ease) var(--delay) both;
