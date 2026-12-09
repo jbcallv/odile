@@ -1,12 +1,21 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.routes import analyses, orders, renders, webhooks
+from app.services.site_photos import seed_in_background
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    seed_in_background()
+    yield
 
 
 def create_app() -> FastAPI:
-    application = FastAPI(title="Odile API")
+    application = FastAPI(title="Odile API", lifespan=lifespan)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=[get_settings().frontend_url],

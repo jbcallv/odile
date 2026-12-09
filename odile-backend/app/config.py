@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     selfie_bucket: str = "selfies"
     render_bucket: str = "renders"
     site_bucket: str = "site"
+    seed_site_photos: bool = True
+    site_photos_regenerate: str = ""
 
 
 @lru_cache
