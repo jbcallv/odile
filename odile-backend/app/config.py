@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     anthropic_api_key: str
     anthropic_model: str = "claude-sonnet-5-5"
     gemini_api_key: str = ""
-    gemini_image_model: str = "gemini-3-pro-image-preview"
+    gemini_image_model: str = "gemini-3-pro-image"
     render_size: str = "2K"
     identity_drift_limit: float = 14.0
     stripe_secret_key: str
