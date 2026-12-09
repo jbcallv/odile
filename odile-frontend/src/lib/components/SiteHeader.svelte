@@ -1,35 +1,114 @@
 <script>
 	import Wordmark from '$lib/components/Wordmark.svelte';
+
+	const links = [
+		{ href: '#how', label: 'How it works' },
+		{ href: '#looks', label: 'Looks' },
+		{ href: '#artists', label: 'Artists' },
+		{ href: '#pricing', label: 'Pricing' },
+		{ href: '#download', label: 'Download' }
+	];
+
+	let scrolled = $state(false);
 </script>
 
-<header class="site-header">
-	<a href="/" aria-label="Odile home"><Wordmark size={40} /></a>
-	<nav class="links">
-		<a href="#how">How it works</a>
-		<a href="#designed">Our artists</a>
-		<a href="#pricing">Pricing</a>
-	</nav>
-	<a href="/app">Begin</a>
+<svelte:window onscroll={() => (scrolled = scrollY > 24)} />
+
+<header class="site-header" class:scrolled>
+	<div class="inner">
+		<a href="/" aria-label="Odile home"><Wordmark size={40} /></a>
+		<nav class="links">
+			{#each links as link (link.href)}
+				<a href={link.href}>{link.label}</a>
+			{/each}
+		</nav>
+		<div class="actions">
+			<a class="quiet" href="/app/sign-in">Sign in</a>
+			<a class="begin" href="/app">Begin</a>
+		</div>
+	</div>
 </header>
 
 <style>
 	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: rgba(255, 255, 255, 0);
+		border-bottom: 1px solid transparent;
+		transition:
+			background 0.5s var(--ease),
+			border-color 0.5s var(--ease);
+	}
+	.site-header.scrolled {
+		background: rgba(255, 255, 255, 0.86);
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+		border-bottom-color: var(--hairline);
+	}
+	.inner {
+		max-width: 1440px;
+		margin: 0 auto;
+		padding: 0 clamp(24px, 5vw, 80px);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 24px;
-		height: 96px;
-		font-size: 14px;
+		height: 88px;
+		font-size: 13px;
+		letter-spacing: 0.02em;
 	}
 	a {
 		text-decoration: none;
 	}
 	.links {
 		display: flex;
-		gap: 40px;
+		gap: 36px;
 	}
-	@media (max-width: 720px) {
-		.links {
+	.links a,
+	.quiet {
+		position: relative;
+	}
+	.links a::after,
+	.quiet::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -4px;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.5s var(--ease);
+	}
+	.links a:hover::after,
+	.quiet:hover::after {
+		transform: scaleX(1);
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+	}
+	.begin {
+		height: 40px;
+		padding: 0 22px;
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--ink);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		transition: background 0.4s var(--ease);
+	}
+	.begin:hover {
+		background: var(--paper-warm);
+	}
+	@media (max-width: 900px) {
+		.links,
+		.quiet {
 			display: none;
 		}
 	}

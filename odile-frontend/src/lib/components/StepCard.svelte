@@ -1,10 +1,11 @@
 <script>
+	import { reveal } from '$lib/actions/reveal.js';
 	import PhotoPlaceholder from '$lib/components/PhotoPlaceholder.svelte';
 
 	let { title, text, photoName, photoAlt, offset = 0 } = $props();
 </script>
 
-<article class="step" style:--offset="{offset}px">
+<article class="step reveal" use:reveal={offset} style:--offset="{offset}px">
 	<PhotoPlaceholder name={photoName} alt={photoAlt} />
 	<h3>{title}</h3>
 	<p>{text}</p>

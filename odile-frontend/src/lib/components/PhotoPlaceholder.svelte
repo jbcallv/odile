@@ -1,14 +1,17 @@
 <script>
+	import { parallax } from '$lib/actions/parallax.js';
 	import { brandPhotoUrl } from '$lib/sitePhotos.js';
 
-	let { name, alt, ratio = '4 / 5' } = $props();
+	let { name, alt, ratio = '4 / 5', drift = 0.06 } = $props();
 
 	let missing = $state(false);
 </script>
 
 <div class="photo" style:aspect-ratio={ratio}>
 	{#if !missing}
-		<img src={brandPhotoUrl(name)} {alt} loading="lazy" onerror={() => (missing = true)} />
+		<div class="drift" use:parallax={drift}>
+			<img src={brandPhotoUrl(name)} {alt} loading="lazy" onerror={() => (missing = true)} />
+		</div>
 	{/if}
 </div>
 
@@ -18,21 +21,24 @@
 		background: var(--photo-ground);
 		overflow: hidden;
 	}
+	.drift {
+		width: 100%;
+		height: 100%;
+		will-change: transform;
+	}
 	img {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		animation: reveal 0.9s var(--ease) both;
+		animation: reveal 1.2s var(--ease) both;
 	}
 	@keyframes reveal {
 		from {
 			opacity: 0;
-			transform: scale(1.02);
 		}
 		to {
 			opacity: 1;
-			transform: scale(1);
 		}
 	}
 </style>
