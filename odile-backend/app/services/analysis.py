@@ -14,10 +14,13 @@ def request_report(photos: list[bytes], quiz: QuizAnswers) -> dict:
         max_tokens=4000,
         system=SYSTEM_PROMPT,
         tools=[REPORT_TOOL],
-        tool_choice={"type": "tool", "name": REPORT_TOOL["name"]},
+        tool_choice={"type": "auto"},
         messages=[{"role": "user", "content": content}],
     )
-    return next(block.input for block in message.content if block.type == "tool_use")
+    reports = [block.input for block in message.content if block.type == "tool_use"]
+    if not reports:
+        raise ValueError("The model did not return a report")
+    return reports[0]
 
 
 def build_look(raw_look: dict) -> Look:

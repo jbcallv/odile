@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import BackLink from '$lib/components/BackLink.svelte';
+	import CameraView from '$lib/components/CameraView.svelte';
 	import ErrorNote from '$lib/components/ErrorNote.svelte';
 	import Headline from '$lib/components/Headline.svelte';
 	import Lead from '$lib/components/Lead.svelte';
@@ -19,6 +20,7 @@
 	let paths = $state([]);
 	let busy = $state(false);
 	let errorMessage = $state('');
+	let cameraAvailable = $state(true);
 
 	const angle = $derived(angles[index]);
 
@@ -27,11 +29,11 @@
 		await goto('/app/analyzing');
 	}
 
-	async function handleSelfie(file) {
+	async function handleSelfie(photo) {
 		busy = true;
 		errorMessage = '';
 		try {
-			const blob = await resizeImage(file);
+			const blob = await resizeImage(photo);
 			paths = [...paths, await uploadSelfie(user.id, angle.key, blob)];
 			if (paths.length === angles.length) await finish();
 			else index += 1;
@@ -47,20 +49,31 @@
 	});
 </script>
 
-<Screen centered>
+<Screen padded={false}>
 	{#snippet header()}
 		<BackLink href="/app/quiz" />
-		<SmallLabel>{index + 1} of {angles.length}</SmallLabel>
+		<SmallLabel>{angle.title} · {index + 1} of {angles.length}</SmallLabel>
 	{/snippet}
-	<SmallLabel>{angle.title}</SmallLabel>
-	<Headline>{angle.hint}</Headline>
-	<Lead>Soft daylight, no flash, hair away from your face.</Lead>
-	<ErrorNote message={errorMessage} />
+	{#if cameraAvailable}
+		<CameraView oncapture={handleSelfie} onunavailable={() => (cameraAvailable = false)} disabled={busy} />
+	{/if}
+	<div class="guidance">
+		<Headline size={28}>{angle.hint}</Headline>
+		<Lead>{busy ? 'Saving your photo…' : 'Soft daylight, no flash, hair away from your face.'}</Lead>
+		<ErrorNote message={errorMessage} />
+	</div>
 	{#snippet footer()}
-		{#if busy}
-			<Lead>Saving your photo…</Lead>
-		{:else}
+		{#if !cameraAvailable && !busy}
 			<SelfieInput label="Take photo" onselect={handleSelfie} />
 		{/if}
 	{/snippet}
 </Screen>
+
+<style>
+	.guidance {
+		padding: 24px 24px 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+</style>
