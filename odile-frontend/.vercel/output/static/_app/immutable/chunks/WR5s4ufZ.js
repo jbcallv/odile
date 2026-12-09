@@ -1,0 +1,1 @@
+import{g as r}from"./ClCWdzL2.js";import{f as n}from"./DMMgL-4o.js";import{a as s}from"./B3DLXHIY.js";async function i(){const t=r(s);if(t)return t;try{const a=await n();return s.set(a),a}catch{return null}}export{i as l};

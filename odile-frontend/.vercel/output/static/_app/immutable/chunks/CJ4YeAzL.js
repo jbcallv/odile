@@ -1,0 +1,1 @@
+import{a as e,f as p}from"./cGgptwxX.js";import{t as m}from"./B81MQURL.js";import{s as f}from"./A1umVifU.js";import{p as i}from"./rDUU8KAV.js";var l=p('<span class="wordmark svelte-10y6uor">odile</span>');function y(r,t){let a=i(t,"size",3,56);var s=l();let o;m(()=>o=f(s,"",o,{"font-size":`${a()??""}px`})),e(r,s)}export{y as W};

@@ -1,0 +1,63 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "/_app/immutable/.+",
+			"headers": {
+				"cache-control": "public, immutable, max-age=31536000"
+			}
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/?(?:/__data.json)?$",
+			"dest": "/"
+		},
+		{
+			"src": "^/app/?(?:/__data.json)?$",
+			"dest": "/app"
+		},
+		{
+			"src": "^/app/analyzing/?(?:/__data.json)?$",
+			"dest": "/app/analyzing"
+		},
+		{
+			"src": "^/app/capture/?(?:/__data.json)?$",
+			"dest": "/app/capture"
+		},
+		{
+			"src": "^/app/looks/?(?:/__data.json)?$",
+			"dest": "/app/looks"
+		},
+		{
+			"src": "^/app/order/?(?:/__data.json)?$",
+			"dest": "/app/order"
+		},
+		{
+			"src": "^/app/quiz/?(?:/__data.json)?$",
+			"dest": "/app/quiz"
+		},
+		{
+			"src": "^/app/report/?(?:/__data.json)?$",
+			"dest": "/app/report"
+		},
+		{
+			"src": "^/app/sign-in/?(?:/__data.json)?$",
+			"dest": "/app/sign-in"
+		},
+		{
+			"src": "^/app/tiers/?(?:/__data.json)?$",
+			"dest": "/app/tiers"
+		},
+		{
+			"src": "^/app/welcome/?(?:/__data.json)?$",
+			"dest": "/app/welcome"
+		},
+		{
+			"src": "/.*",
+			"dest": "/![-]/catchall"
+		}
+	],
+	"overrides": {}
+}

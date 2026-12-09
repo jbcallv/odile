@@ -1,0 +1,1 @@
+const n=[{key:"free",name:"Free",price:"Yours now"},{key:"designed",name:"Designed by our team",price:"$59"},{key:"consultation",name:"Private consultation",price:"$149"}];function r(e){return e==null?null:`$${(e/100).toFixed(0)}`}export{r as f,n as t};

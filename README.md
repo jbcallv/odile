@@ -6,7 +6,7 @@ Private beauty advice about your face. Three selfies, an honest reading, looks t
 
 | Part | Tool |
 | --- | --- |
-| Web app and site | SvelteKit (Svelte 5), deployed on Vercel |
+| Web app and site | SvelteKit (Svelte 5), deployed on Netlify |
 | API | FastAPI (Python), deployed on Render |
 | Sign in, database, photo storage | Supabase (project `odile`, already set up) |
 | Face mapping and makeup preview | MediaPipe Face Landmarker, runs in the browser |
@@ -29,51 +29,43 @@ odile-backend/    FastAPI: analysis, checkout, Stripe webhook
 
 | Key | Where |
 | --- | --- |
-| `SUPABASE_SECRET_KEY` | Supabase dashboard > Project Settings > API Keys > Secret key |
-| `ANTHROPIC_API_KEY` | console.anthropic.com > API Keys |
-| `STRIPE_SECRET_KEY` | dashboard.stripe.com > Developers > API keys (start with the test key) |
-| `STRIPE_WEBHOOK_SECRET` | Created in step 4 |
+| `SUPABASE_SECRET_KEY` | https://supabase.com/dashboard/project/bljcdtokzjnqdebthwjl/settings/api-keys (Secret keys) |
+| `ANTHROPIC_API_KEY` | https://console.anthropic.com/settings/keys |
+| `STRIPE_SECRET_KEY` | https://dashboard.stripe.com/test/apikeys (test mode first) |
+| `STRIPE_WEBHOOK_SECRET` | https://dashboard.stripe.com/test/webhooks (step 4) |
 
-### 2. Backend
+### 2. Deploy the backend on Render
 
-```
-cd odile-backend
-cp .env.example .env
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+1. https://dashboard.render.com/blueprints > New Blueprint Instance > pick this repo. It reads `render.yaml`.
+2. Fill in the variables it asks for: the four keys above, `SUPABASE_URL=https://bljcdtokzjnqdebthwjl.supabase.co`, and `FRONTEND_URL` (use `http://localhost:5173` until step 3, then the Netlify URL).
+3. Open `https://YOUR-RENDER-URL/health`. It should say `{"status":"ok"}`.
 
-### 3. Frontend
+### 3. Deploy the frontend on Netlify
 
-```
-cd odile-frontend
-cp .env.example .env
-npm install
-npm run dev
-```
-
-Open http://localhost:5173/app. Email sign in works right away.
+1. https://app.netlify.com/start > Import from GitHub > pick this repo.
+2. Base directory: `odile-frontend`. Netlify reads the rest from `netlify.toml`.
+3. Environment variables: copy the three lines from `odile-frontend/.env.example`, with `PUBLIC_API_URL` set to the Render URL.
+4. Deploy, then put the Netlify URL into `FRONTEND_URL` on Render.
 
 ### 4. Stripe webhook
 
-Local: `stripe listen --forward-to localhost:8000/webhooks/stripe` prints a `whsec_...` secret for `.env`.
+https://dashboard.stripe.com/test/webhooks > Add endpoint `https://YOUR-RENDER-URL/webhooks/stripe`, event `checkout.session.completed`. Copy the signing secret into `STRIPE_WEBHOOK_SECRET` on Render.
 
-Production: Stripe > Developers > Webhooks > Add endpoint `https://YOUR-API/webhooks/stripe`, event `checkout.session.completed`, then copy its signing secret.
+### 5. Sign in
 
-### 5. Apple and Google sign in
+- Redirect URLs: https://supabase.com/dashboard/project/bljcdtokzjnqdebthwjl/auth/url-configuration. Set the Site URL to the Netlify URL and add `https://YOUR-NETLIFY-URL/**` and `http://localhost:5173/**`.
+- Email sign in works with no extra setup.
+- Google: create an OAuth client (Web application) at https://console.cloud.google.com/apis/credentials with redirect URI `https://bljcdtokzjnqdebthwjl.supabase.co/auth/v1/callback`, then paste the ID and secret at https://supabase.com/dashboard/project/bljcdtokzjnqdebthwjl/auth/providers.
+- Apple: needs an Apple Developer account. Create a Services ID at https://developer.apple.com/account/resources/identifiers/list/serviceId with the same callback URL, then fill in Apple on the Supabase providers page.
 
-Supabase > Authentication > Sign In / Providers:
+### Run locally
 
-- Google: create an OAuth client in Google Cloud Console and paste its client ID and secret.
-- Apple: needs an Apple Developer account. Create a Services ID and a key, then paste them.
+```
+cd odile-backend && cp .env.example .env && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && uvicorn app.main:app --reload
+cd odile-frontend && cp .env.example .env && npm install && npm run dev
+```
 
-Supabase > Authentication > URL Configuration: set the Site URL to your live frontend and add `http://localhost:5173/**` and `https://YOUR-SITE/**` as redirect URLs.
-
-### 6. Deploy
-
-- Frontend: import the repo in Vercel, root directory `odile-frontend`, add the three `PUBLIC_` variables, with `PUBLIC_API_URL` set to the live API.
-- Backend: in Render, New > Blueprint, pick this repo (it reads `render.yaml`), then add the backend variables. Set `FRONTEND_URL` to the live Vercel URL.
+For local payments: `stripe listen --forward-to localhost:8000/webhooks/stripe`.
 
 ## Products
 

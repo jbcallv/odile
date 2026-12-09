@@ -1,0 +1,1 @@
+import{a as p,f as e}from"./cGgptwxX.js";import{an as t,ao as l}from"./B81MQURL.js";import{s as n}from"./B7Icz6XU.js";var m=e('<span class="label svelte-fpys5t"><!></span>');function d(s,r){var a=m(),o=t(a);n(o,()=>r.children),l(a),p(s,a)}export{d as S};

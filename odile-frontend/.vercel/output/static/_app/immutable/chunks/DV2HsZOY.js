@@ -1,0 +1,1 @@
+import{c as l,a as o,f as p}from"./cGgptwxX.js";import{f as c,o as n,t as v}from"./B81MQURL.js";import{s as _}from"./Bl8S5sAv.js";import{i as d}from"./XU8s1Yaq.js";var g=p('<p class="error svelte-dl6fym" role="alert"> </p>');function E(s,t){var a=l(),m=c(a);{var f=r=>{var e=g(),i=n(e,!0);v(()=>_(i,t.message)),o(r,e)};d(m,r=>{t.message&&r(f)})}o(s,a)}export{E};

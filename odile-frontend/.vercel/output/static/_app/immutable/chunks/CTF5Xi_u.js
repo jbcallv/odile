@@ -1,0 +1,1 @@
+import{a as s,f as p}from"./cGgptwxX.js";import{an as t,ao as m}from"./B81MQURL.js";import{s as i}from"./B7Icz6XU.js";var n=p('<p class="lead svelte-1h9wwye"><!></p>');function c(r,o){var a=n(),e=t(a);i(e,()=>o.children),m(a),s(r,a)}export{c as L};
