@@ -77,7 +77,7 @@ Product photos: upload a square JPG named after the product id to the public `si
 
 Brand photos live in the public `site` bucket under `brand/`. To regenerate them with Gemini: `cd odile-backend && python -m scripts.generate_site_images`. Prompts are in `app/site_shots.py`.
 
-Looks only recommend products listed in `odile-backend/app/data/products.json`. The starter list uses real products, but check the shade colors and add `price_cents` and `url` (affiliate links work) before launch.
+Looks only recommend products listed in `odile-backend/app/data/products.json`. The starter list is 10 real products with Sephora prices, links and product photos (checked December 2026). Swap the links for affiliate links, and re-host or license the photos before launch.
 
 ## Later
 

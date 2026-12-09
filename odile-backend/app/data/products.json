@@ -1,23 +1,25 @@
 [
   {
-    "id": "mac-retro-matte-ruby-woo",
-    "brand": "MAC",
-    "name": "Retro Matte Lipstick",
-    "category": "lips",
-    "shade": "Ruby Woo",
-    "hex": "#A3122A",
-    "price_cents": 2400,
-    "url": null
-  },
-  {
     "id": "dior-rouge-999",
     "brand": "Dior",
     "name": "Rouge Dior Lipstick",
     "category": "lips",
     "shade": "999",
     "hex": "#B01E2C",
-    "price_cents": null,
-    "url": null
+    "price_cents": 5000,
+    "url": "https://www.sephora.com/product/dior-rouge-dior-lipstick-P467760?skuId=2753622",
+    "image_url": "https://www.sephora.com/productimages/sku/s2753622-main-zoom.jpg?imwidth=600"
+  },
+  {
+    "id": "pat-mcgrath-mattetrance-elson",
+    "brand": "PAT McGRATH LABS",
+    "name": "MatteTrance Lipstick",
+    "category": "lips",
+    "shade": "Elson",
+    "hex": "#A3162E",
+    "price_cents": 3900,
+    "url": "https://www.sephora.com/product/mattetrance-lipstick-P421813?skuId=2012706",
+    "image_url": "https://www.sephora.com/productimages/sku/s2012706-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "charlotte-tilbury-pillow-talk-lipstick",
@@ -26,8 +28,9 @@
     "category": "lips",
     "shade": "Pillow Talk",
     "hex": "#B5736A",
-    "price_cents": null,
-    "url": null
+    "price_cents": 3700,
+    "url": "https://www.sephora.com/product/matte-revolution-lipstick-P433530?skuId=2309383",
+    "image_url": "https://www.sephora.com/productimages/sku/s2309383-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "fenty-gloss-bomb-fenty-glow",
@@ -36,8 +39,9 @@
     "category": "lips",
     "shade": "Fenty Glow",
     "hex": "#C98B7A",
-    "price_cents": null,
-    "url": null
+    "price_cents": 2300,
+    "url": "https://www.sephora.com/product/gloss-bomb-universal-lip-luminizer-P67988453?skuId=1925965",
+    "image_url": "https://www.sephora.com/productimages/sku/s1925965-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "nars-blush-orgasm",
@@ -46,8 +50,9 @@
     "category": "cheeks",
     "shade": "Orgasm",
     "hex": "#D9887A",
-    "price_cents": null,
-    "url": null
+    "price_cents": 3600,
+    "url": "https://www.sephora.com/product/blush-P2855?skuId=2756351",
+    "image_url": "https://www.sephora.com/productimages/sku/s2756351-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "glossier-cloud-paint-puff",
@@ -57,7 +62,8 @@
     "shade": "Puff",
     "hex": "#E79AA3",
     "price_cents": 2400,
-    "url": null
+    "url": "https://www.sephora.com/product/glossier-cloud-paint-gel-cream-blush-P504521?skuId=2649390",
+    "image_url": "https://www.sephora.com/productimages/sku/s2649390-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "glossier-cloud-paint-dusk",
@@ -67,7 +73,8 @@
     "shade": "Dusk",
     "hex": "#B9776A",
     "price_cents": 2400,
-    "url": null
+    "url": "https://www.sephora.com/product/glossier-cloud-paint-gel-cream-blush-P504521?skuId=2649366",
+    "image_url": "https://www.sephora.com/productimages/sku/s2649366-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "rare-beauty-soft-pinch-hope",
@@ -75,38 +82,31 @@
     "name": "Soft Pinch Liquid Blush",
     "category": "cheeks",
     "shade": "Hope",
-    "hex": "#C97D72",
-    "price_cents": null,
-    "url": null
-  },
-  {
-    "id": "mac-eyeshadow-soft-brown",
-    "brand": "MAC",
-    "name": "Eye Shadow",
-    "category": "eyes",
-    "shade": "Soft Brown",
-    "hex": "#9B6B4E",
-    "price_cents": null,
-    "url": null
-  },
-  {
-    "id": "mac-eyeshadow-brule",
-    "brand": "MAC",
-    "name": "Eye Shadow",
-    "category": "eyes",
-    "shade": "Brule",
-    "hex": "#D9BBA4",
-    "price_cents": null,
-    "url": null
+    "hex": "#B97A78",
+    "price_cents": 2500,
+    "url": "https://www.sephora.com/product/rare-beauty-by-selena-gomez-soft-pinch-liquid-blush-P97989778?skuId=2518983",
+    "image_url": "https://www.sephora.com/productimages/sku/s2518983-main-zoom.jpg?imwidth=600"
   },
   {
     "id": "charlotte-tilbury-pillow-talk-palette",
     "brand": "Charlotte Tilbury",
-    "name": "Luxury Palette",
+    "name": "Luxury Eyeshadow Palette",
     "category": "eyes",
     "shade": "Pillow Talk",
     "hex": "#B48477",
-    "price_cents": null,
-    "url": null
+    "price_cents": 5800,
+    "url": "https://www.sephora.com/product/charlotte-tilbury-luxury-eyeshadow-palette-pillow-talk-collection-P455321?skuId=2182566",
+    "image_url": "https://www.sephora.com/productimages/sku/s2182566-main-zoom.jpg?imwidth=600"
+  },
+  {
+    "id": "charlotte-tilbury-eyes-to-mesmerise-pillow-talk",
+    "brand": "Charlotte Tilbury",
+    "name": "Eyes to Mesmerise Cream Eyeshadow",
+    "category": "eyes",
+    "shade": "Pillow Talk",
+    "hex": "#C99A8C",
+    "price_cents": 3600,
+    "url": "https://www.sephora.com/product/eyes-to-mesmerize-cream-eyeshadow-P434101?skuId=2458917",
+    "image_url": "https://www.sephora.com/productimages/sku/s2458917-main-zoom.jpg?imwidth=600"
   }
 ]
