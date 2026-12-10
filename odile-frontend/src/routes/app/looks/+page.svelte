@@ -4,16 +4,17 @@
 	import Button from '$lib/components/Button.svelte';
 	import Headline from '$lib/components/Headline.svelte';
 	import Lead from '$lib/components/Lead.svelte';
+	import LoadingScene from '$lib/components/LoadingScene.svelte';
+	import ErrorNote from '$lib/components/ErrorNote.svelte';
 	import LookViewer from '$lib/components/LookViewer.svelte';
 	import OccasionTabs from '$lib/components/OccasionTabs.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import Screen from '$lib/components/Screen.svelte';
-	import SmallLabel from '$lib/components/SmallLabel.svelte';
 	import TextLink from '$lib/components/TextLink.svelte';
 	import { requireUser } from '$lib/auth.js';
 	import { prepareFace } from '$lib/face/prepareFace.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
-	import { barePreview, quickPreview, refinedPreview } from '$lib/lookPreview.js';
+	import { barePreview, refinedPreview } from '$lib/lookPreview.js';
 	import { selfieUrl } from '$lib/selfies.js';
 	import { occasionLabel } from '$lib/occasions.js';
 
@@ -24,24 +25,28 @@
 	let looks = $state([]);
 	let occasion = $state(null);
 	let previews = $state({});
-	let refining = $state({});
+	let status = $state({});
 	let showSteps = $state(false);
 
 	const occasions = $derived(looks.map((look) => look.occasion));
 	const look = $derived(looks.find((item) => item.occasion === occasion));
 	const preview = $derived(previews[occasion]);
 
-	async function refine(target) {
-		refining[target.occasion] = true;
-		const refined = await refinedPreview(analysisId, face, target, previews[target.occasion]).catch(() => null);
-		previews[target.occasion] = refined ?? (await quickPreview(face, target));
-		refining[target.occasion] = false;
+	async function render(target) {
+		status[target.occasion] = 'loading';
+		const fallback = await barePreview(face);
+		const rendered = await refinedPreview(analysisId, face, target, fallback).catch(() => null);
+		if (rendered) previews[target.occasion] = rendered;
+		status[target.occasion] = rendered ? 'done' : 'failed';
 	}
 
-	async function showLook(target) {
-		if (!face || previews[target.occasion]) return;
-		previews[target.occasion] = await barePreview(face);
-		refine(target);
+	function showLook(target) {
+		if (!face || !target || status[target.occasion] === 'loading' || previews[target.occasion]) return;
+		render(target);
+	}
+
+	function loadingMessages(label) {
+		return ['Reading your features', 'Matching your shades', `Applying your ${label} look`, 'Blending in high resolution', 'Finishing the details'];
 	}
 
 	function selectOccasion(next) {
@@ -67,14 +72,16 @@
 		<OccasionTabs {occasions} selected={occasion} onselect={selectOccasion} />
 	{/snippet}
 	{#if preview}
-		<div class="stage" class:applying={refining[occasion]}>
-			<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} {labels} />
-			{#if refining[occasion]}
-				<div class="applying-note"><SmallLabel>Applying your {occasionLabel(occasion)} look</SmallLabel></div>
-			{/if}
+		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} {labels} />
+	{:else if status[occasion] === 'failed'}
+		<div class="failed">
+			<ErrorNote message="We couldn't finish this look. Please try again." />
+			<TextLink onclick={() => render(look)}>Try again</TextLink>
 		</div>
 	{:else}
-		<div class="waiting"><SmallLabel>Applying your look</SmallLabel></div>
+		{#key occasion}
+			<LoadingScene title="Your <em>{occasionLabel(occasion ?? '')}</em> look" messages={loadingMessages(occasionLabel(occasion ?? ''))} expectedSeconds={50} />
+		{/key}
 	{/if}
 	{#if look}
 		<div class="details">
@@ -96,35 +103,14 @@
 </Screen>
 
 <style>
-	.stage {
-		position: relative;
-	}
-	.applying :global(img) {
-		filter: saturate(0.85) brightness(1.02);
-	}
-	.applying-note {
-		position: absolute;
-		left: 50%;
-		bottom: 72px;
-		transform: translateX(-50%);
-		padding: 10px 16px;
-		background: rgba(255, 255, 255, 0.86);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		white-space: nowrap;
-		animation: breathe 2.4s ease-in-out infinite;
-	}
-	@keyframes breathe {
-		50% {
-			opacity: 0.55;
-		}
-	}
-	.waiting {
-		aspect-ratio: 3 / 4;
+	.failed {
+		min-height: 60dvh;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		background: var(--paper-warm);
+		gap: 20px;
+		padding: 32px;
 	}
 	.details {
 		padding: 24px 24px 0;
