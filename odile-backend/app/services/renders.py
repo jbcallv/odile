@@ -2,7 +2,7 @@ import gc
 
 from app.config import get_settings
 from app.models import AnalysisResponse, Look, RegionRender, RenderRequest, RenderResponse
-from app.services.imaging import encode_jpeg, pixel_box
+from app.services.imaging import encode_jpeg
 from app.services.portrait import base_portrait, made_up_portrait
 from app.services.renders_store import save_render, saved_renders
 from app.services.storage import signed_url, upload_jpeg
@@ -33,11 +33,6 @@ def store_render(user_id: str, request: RenderRequest, region: str, image, box) 
     save_render(user_id, request.analysis_id, request.occasion, region, path, box)
 
 
-def store_crops(user_id: str, request: RenderRequest, made_up) -> None:
-    for region, geometry in request.regions.items():
-        store_render(user_id, request, region, made_up.crop(pixel_box(geometry.box, made_up)), geometry.box)
-
-
 def render_look(user_id: str, analysis: AnalysisResponse, look: Look, request: RenderRequest) -> RenderResponse:
     cached = saved_renders(request.analysis_id, request.occasion)
     if cached:
@@ -45,7 +40,6 @@ def render_look(user_id: str, analysis: AnalysisResponse, look: Look, request: R
     made_up = made_up_portrait(base_portrait(user_id, analysis), look)
     if made_up is None:
         return RenderResponse(occasion=request.occasion, full_url=None, regions=[])
-    store_crops(user_id, request, made_up)
     store_render(user_id, request, "full", made_up, None)
     del made_up
     gc.collect()

@@ -37,6 +37,9 @@ def likeness_gap(first: Image.Image, second: Image.Image) -> float:
     return float(np.abs(small[0] - small[1]).mean())
 
 
+PORTRAIT_RATIO = "3:4"
+
+
 def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) -> Image.Image | None:
     for attempt in range(1, ATTEMPTS + 1):
         try:
@@ -64,9 +67,22 @@ def saved_portrait(path: str) -> Image.Image | None:
     return open_image(data) if data else None
 
 
+def posed_portrait(selfie: Image.Image) -> Image.Image | None:
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            result = generate_image(PORTRAIT_PROMPT, selfie, aspect_ratio=PORTRAIT_RATIO, image_size=get_settings().portrait_size)
+        except Exception:
+            logger.exception("portrait attempt %s failed", attempt)
+            continue
+        if result is not None:
+            return result
+        logger.warning("portrait attempt %s returned no image", attempt)
+    return None
+
+
 def make_portrait(analysis: AnalysisResponse, path: str) -> Image.Image:
     selfie = open_image(download_photo(analysis.photo_paths[0]))
-    portrait = checked_edit(PORTRAIT_PROMPT, selfie, get_settings().portrait_size, "portrait") or selfie
+    portrait = posed_portrait(selfie) or selfie
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(portrait))
     return portrait
 

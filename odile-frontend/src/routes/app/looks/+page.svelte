@@ -14,7 +14,7 @@
 	import { requireUser } from '$lib/auth.js';
 	import { prepareFace } from '$lib/face/prepareFace.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
-	import { barePreview, refinedPreview } from '$lib/lookPreview.js';
+	import { refinedPreview } from '$lib/lookPreview.js';
 	import { selfieUrl } from '$lib/selfies.js';
 	import { occasionLabel } from '$lib/occasions.js';
 
@@ -34,8 +34,7 @@
 
 	async function render(target) {
 		status[target.occasion] = 'loading';
-		const fallback = await barePreview(face);
-		const rendered = await refinedPreview(analysisId, face, target, fallback).catch(() => null);
+		const rendered = await refinedPreview(analysisId, face, target).catch(() => null);
 		if (rendered) previews[target.occasion] = rendered;
 		status[target.occasion] = rendered ? 'done' : 'failed';
 	}

@@ -1,11 +1,16 @@
 IDENTITY = (
     "Keep her exact identity so anyone who knows her recognizes her instantly: the same bone structure, face shape, "
-    "eye shape and color, nose, lips, brows, ears, skin tone, moles, freckles, hairline, hair, clothing, background, "
-    "pose, camera angle and framing. Do not slim, reshape, smooth or beautify anything. Keep natural skin texture."
+    "eye shape and color, nose, lips, brows, ears, skin tone, moles, freckles, hairline, hair and clothing. "
+    "Do not slim, reshape, smooth or beautify anything. Keep natural skin texture."
 )
 
+KEEP_FRAME = "Keep the pose, camera angle, framing, background and lighting exactly as they are."
+
 PORTRAIT_PROMPT = (
-    "Restore this phone selfie into a sharp, clean, high-resolution portrait as if it were shot on a good camera in soft daylight. "
+    "Turn this phone selfie into a sharp, clean, high-resolution head-and-shoulders portrait as if it were shot on a good camera in soft daylight. "
+    "Pose her facing the camera straight on: head level and upright, eyes level and looking into the lens, face centered horizontally, "
+    "the top of her head just below the top of the frame and her shoulders square and visible at the bottom. "
+    "Use a plain, softly lit light background. "
     "Remove blur, noise, compression artifacts and color casts, gently balance exposure and white balance, and recover fine detail "
     "in the eyes, brows, lashes, lips and skin. "
     "If her expression looks serious, tense or tired, relax it into a soft, pleasant, approachable expression with the faintest "
@@ -41,5 +46,5 @@ def look_prompt(occasion: str, colors: dict, product_names: list[str]) -> str:
         f"Apply professional makeup to her face: {style}{products} "
         "The makeup must be clearly visible and look professionally applied on real skin, like a high-resolution beauty photograph. "
         "Keep her expression exactly as it is. "
-        f"{IDENTITY}"
+        f"{KEEP_FRAME} {IDENTITY}"
     )

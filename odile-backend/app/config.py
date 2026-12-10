@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     portrait_size: str = "2K"
     look_size: str = "4K"
     likeness_limit: float = 38.0
-    render_version: int = 2
+    render_version: int = 3
     stripe_secret_key: str
     stripe_webhook_secret: str
     frontend_url: str = "http://localhost:5173"
