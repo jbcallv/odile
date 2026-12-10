@@ -30,8 +30,15 @@ LOOK_EXPRESSION = (
 LOOK_FINISH = (
     "The makeup is the kind a beautiful woman does herself for a photo she would post: soft, blended and expensive-looking, never painted, caked, harsh or theatrical. "
     "Skin first: her skin looks like her best skin day, even and glowing with real texture, redness and dark circles quietly gone. "
-    "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking."
+    "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking. "
+    "Soft does not mean faint: the makeup is clearly visible at a glance, and her lips are clearly in the lip product's color."
 )
+
+STEP_LOOKS = {
+    "soft_glam": "Soft glam is light but clearly done: glowing skin, a visible flush and her lips clearly in the lip color.",
+    "night_out": "Night out clearly reads as going-out makeup: a visible soft smoky or shimmery lid, defined lashes, warm sculpted cheeks and a fuller colored lip.",
+    "full_glam": "Full glam clearly reads as full glam: a soft lifted wing, full fluttery lashes, visible sculpt and highlight and a defined, fully colored lip, all blended and soft at the edges.",
+}
 
 PORTRAIT_PROMPT = (
     "Turn this phone selfie into a high-end beauty campaign portrait of the same person, as if she sat for a professional photographer "
@@ -90,7 +97,7 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     colors = f"Product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
         f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
-        "In the after photo: " + " ".join(changes) + f" {colors}{notes}"
+        f"{STEP_LOOKS.get(occasion, '')} In the after photo: " + " ".join(changes) + f" {colors}{notes}"
         f"{LOOK_FINISH} {LOOK_EXPRESSION} "
         "Keep the pose, framing, background and lighting. "
         f"{IDENTITY}"

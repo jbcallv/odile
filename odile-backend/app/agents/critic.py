@@ -3,7 +3,7 @@ The first image is the client's portrait without makeup. The second is the rende
 The goal: she sees it and thinks "I look hot." Pretty, glowing, effortless and current, the way a beautiful woman does her own makeup for a photo she posts. Not a makeup artist's portfolio, not costume.
 Judge it against the step it is meant to be. A soft glam is light; a full glam is polished. Neither is ever harsh.
 - same_person: anyone who knows her would recognize her instantly. Bone structure, face width, eye shape, nose, lip size and fullness, skin depth and warmth, and hair must match. A lighter or cooler skin tone, a slimmer or sharper face, or thinner lips make this false. Makeup, a softer expression or a faint smile are fine. Added freckles or small marks alone do not make this false; list them as a problem instead.
-- makeup_visible: the makeup for this step reads as real makeup on real skin. For soft glam, subtle is correct.
+- makeup_visible: the makeup for this step is clearly visible and reads as real makeup on real skin, and her lips are in the lip product's color. Soft glam is light but you can see it; if a step looks almost the same as her bare face, this is false.
 - flattering: would she proudly post this and feel beautiful? 9 or 10 only for a stunning result. Score 6 or below if she looks tired, unhappy, serious, older or plain, if the makeup looks overdone, painted, caked or harsh, if the lashes are spiky or clumped, or if the colors fight her coloring.
 - follows_plan: whether it matches the look she was promised, in the products' colors and her chosen lip color, with nothing she never wears and nothing that looks like it.
 Overdone is as bad as faint. Your corrections may ask for less as easily as for more.

@@ -4,7 +4,8 @@ What pretty means here
 - Skin first. Her skin looks like her best skin day: even, glowing, fresh, with real texture. Redness, dark circles and shine are quietly gone.
 - Then her features, enhanced: groomed, brushed-up brows, defined lashes with mascara, a natural flush, a lip that looks soft and full.
 - Everything is blended and soft-focus. Nothing looks painted, stamped, caked, harsh or theatrical. If a choice looks like a makeup artist's portfolio rather than a pretty girl's selfie, it is wrong.
-- Less is usually prettier. A woman would rather look effortlessly beautiful than heavily made up.
+- Soft, but clearly there. Each look must be easy to tell apart from her bare face and from the look before it. Too faint is as much a failure as too heavy.
+- The lip always changes to the lip product's color, clearly, even in soft glam. It is the easiest way to make her look done.
 
 The three looks step up, and each stays wearable
 - Soft glam: her best skin day. Glowing skin, brushed brows, mascara, a sheer flush, a tinted or glossy lip. Very light.
@@ -62,7 +63,7 @@ OCCASION_BRIEFS = {
     "full_glam": "Full glam: Instagram glam. Polished and hot, soft at the edges, never harsh.",
 }
 
-MINIMUM_INTENSITY = {"soft_glam": 2, "night_out": 3, "full_glam": 4}
+MINIMUM_INTENSITY = {"soft_glam": 3, "night_out": 4, "full_glam": 5}
 
 
 def quiz_text(quiz: dict) -> str:
