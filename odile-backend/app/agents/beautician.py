@@ -8,10 +8,14 @@ Skin
 - Perfect the skin. Fully conceal under-eye darkness with a peach or orange corrector and a brightening concealer, and cover blemishes and redness. Keep it luminous and skin-like, never cakey or flat.
 - Freckles and beauty marks can stay when they are cute; blemishes, dark circles and redness never stay.
 
-Looks
-- Natural: her best-skin-day glow. Even, dewy skin, warm flush, groomed brows, defined lashes, glossy tinted lip. Obvious that she is wearing a little makeup and glowing.
-- Night out: hot and going out. Sculpted bronzed face, smoky or shimmery sultry eye, lashes, a juicy or blurred lip. Clearly done-up.
-- Baddie: full glam. Snatched contour, sharp lifted wing, dramatic lashes, overlined glossy or matte lip, strong highlight, flawless full-coverage skin.
+Looks (step-ups, each clearly more glam than the last, each making her look better)
+- Soft glam: everyday but obviously done. Perfected glowing skin, warm flush, lifted brows, defined lashes, a soft wash of shadow, glossy or blurred lip.
+- Night out: hot and going out. Sculpted bronzed face, smoky or shimmery sultry eye, lashes, a juicy or blurred lip.
+- Full glam: snatched contour, sharp lifted wing, dramatic lashes, overlined glossy or matte lip, strong highlight, flawless skin.
+
+The consultation is your brief
+- Her consultation look is binding. Keep its concept, its lead feature, its colors (within a shade) and its products. Your job is precise placement, technique and coverage that make it flattering on her, not a different look.
+- Her quiz answers are binding too. Lead with what she wants noticed, cover what she wants softened, follow her lip direction and vibe, use the finish her skin type needs, and put everything she never wears in avoid.
 
 Artistry that serves the goal
 
@@ -52,21 +56,36 @@ PLAN_TOOL = {
 }
 
 OCCASION_BRIEFS = {
-    "natural": "Natural: fresh, glowing, skin first. She should look like herself on her best day.",
-    "night_out": "Night out: hot and going out. Glowing, sculpted, with one sexy focal point.",
-    "baddie": "Baddie: full glam. Snatched, defined, camera ready, still flattering and balanced.",
-    "everyday": "Natural: fresh, glowing, skin first.",
-    "evening": "Night out: hot and going out.",
-    "editorial": "Baddie: full glam.",
+    "soft_glam": "Soft glam: everyday but obviously done. She should look polished, glowing and pretty.",
+    "night_out": "Night out: hot and going out. Glowing, sculpted, sultry.",
+    "full_glam": "Full glam: snatched, defined, camera ready, still flattering and balanced.",
 }
 
+MINIMUM_INTENSITY = {"soft_glam": 3, "night_out": 4, "full_glam": 5}
 
-def plan_request_text(occasion: str, look: dict, findings: list[dict]) -> str:
+
+def quiz_text(quiz: dict) -> str:
+    labels = {
+        "notice": "Wants people to notice",
+        "soften": "Wants softened",
+        "vibe": "Her vibe",
+        "lip": "Lip she loves",
+        "never": "Never wears",
+        "skin_type": "Skin by midday",
+        "budget": "Spend per product",
+    }
+    lines = [f"{labels[key]}: {', '.join(value) if isinstance(value, list) else value}" for key, value in quiz.items() if key in labels and value]
+    return "\n".join(lines) or "No quiz answers."
+
+
+def plan_request_text(occasion: str, look: dict, findings: list[dict], quiz: dict) -> str:
     return (
-        f"The photo shows the client. Design this look for them.\n\nBrief: {OCCASION_BRIEFS[occasion]}\n"
-        f"Look from their consultation: {look['name']}: {look['description']}\n"
-        f"Suggested colors: lips {look['colors']['lips']}, cheeks {look['colors']['cheeks']}, eyes {look['colors']['eyes']}.\n"
-        f"Products: {', '.join(look['products']) or 'none'}.\n"
-        f"Consultation findings: {'; '.join(f'{item['label']}: {item['value']}' for item in findings)}.\n"
-        "Adjust the colors if a better choice would flatter them more."
+        f"The photo shows the client. Design this look for her.\n\nBrief: {OCCASION_BRIEFS[occasion]}\n"
+        f"Intensity at least {MINIMUM_INTENSITY[occasion]} of 5.\n\n"
+        f"Her consultation look (binding): {look['name']}: {look['description']}\n"
+        f"Steps she was promised: {' '.join(look['steps'])}\n"
+        f"Colors: lips {look['colors']['lips']}, cheeks {look['colors']['cheeks']}, eyes {look['colors']['eyes']}.\n"
+        f"Products: {', '.join(look['products']) or 'none'}.\n\n"
+        f"Her quiz answers (binding):\n{quiz_text(quiz)}\n\n"
+        f"Consultation findings: {'; '.join(f'{item['label']}: {item['value']}' for item in findings)}."
     )

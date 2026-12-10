@@ -74,6 +74,10 @@ SITE_SHOTS = {
         "aspect_ratio": "4:5",
         "prompt": f"Beauty portrait of {MODEL}, 22, warm golden-tan skin, sleek long dark hair tucked behind one ear, natural makeup: sheer glowing skin, pink cream flush, brushed-up brows, glossy rose lip. Soft genuine smile, body turned slightly to her left with her face toward the camera. White ribbed tank top. Plain solid warm ivory wall, soft window light.",
     },
+    "look-soft-glam": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 22, warm golden-tan skin, sleek long dark hair tucked behind one ear, soft glam makeup that is clearly done: flawless glowing skin, warm peach-rose flush, soft bronze wash on the lids, defined fluttery lashes, lifted brushed-up brows, glossy rose-nude lip. Soft genuine smile, body turned slightly to her left with her face toward the camera. White ribbed tank top. Plain solid warm ivory wall, soft window light.",
+    },
     "look-night-out-v2": {
         "aspect_ratio": "4:5",
         "prompt": f"Beauty portrait of {MODEL}, 23, warm olive skin, glossy dark blowout waves over one shoulder, night-out makeup: shimmery bronze smoked lids, full lashes, bronzed sculpted cheekbones with a glowing highlight, juicy glossy rose-nude lip. Confident flirty half smile, three-quarter turn to her right, chin slightly down, eyes to the camera. Black satin slip, thin gold chain. Plain solid deep espresso brown wall, warm directional light.",

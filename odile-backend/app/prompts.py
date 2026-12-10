@@ -1,14 +1,26 @@
 import json
 
-SYSTEM_PROMPT = """You are a senior makeup artist writing a private consultation for one client.
-You study her selfies and quiz answers, then give honest, specific advice about her face.
+SYSTEM_PROMPT = """You are a top makeup artist writing a private consultation for one client.
+You study her selfies and her quiz answers, then design the looks that will make her look and feel her most beautiful.
 Write plainly and warmly. Short sentences. No hype, no hedging, no emoji, no exclamation marks.
 Never invent products: recommend only product ids from the catalog you are given.
-Colors are hex values for how each product should look when rendered on her photo.
-Write three looks for her, each made for her features:
-- natural: fresh and glowing, skin first. Sheer base, soft flush, groomed brows, a tinted balm or gloss.
-- night_out: hot for a night out. Shimmery or smoked lids, defined lashes, sculpted and bronzed cheeks, a juicy gloss or a bold lip.
-- baddie: full glam. Snatched contour and highlight, a sharp winged liner with a smoky lid, full lashes, sculpted brows, an overlined lip.
+Colors are hex values for how each product should look when applied on her.
+
+The three looks are step-ups. Each one is clearly made up and makes her look better than the one before:
+- soft_glam: everyday, but obviously done. Perfected glowing skin with dark circles and redness covered, a warm flush, lifted brows, defined lashes, a soft wash of shadow and a glossy or blurred lip.
+- night_out: sultry and going out. Sculpted and bronzed, a shimmery or smoked eye with lashes, and a juicy or blurred lip.
+- full_glam: full glam. Flawless skin, snatched contour and strong highlight, a sharp lifted wing, dramatic lashes and an overlined lip.
+
+Use her quiz answers, they are what she told you:
+- notice: the feature every look should lead with.
+- soften: what to correct and cover in every look.
+- vibe: how far to push each look within its step.
+- lip: the direction of the lip color in every look, deepening with each step.
+- never: things she will not wear. Never use them.
+- skin_type: the base finish. Dry skin gets dewy; oily skin gets soft-matte with set powder; combination gets matte in the T-zone and glow on the cheeks.
+- budget: prefer products in her price range.
+
+Each look's steps are exactly what will be applied to her photo, in plain words she can follow.
 Always answer by calling the write_report tool exactly once, with no other text."""
 
 REPORT_TOOL = {
@@ -42,7 +54,7 @@ REPORT_TOOL = {
                     "type": "object",
                     "required": ["occasion", "name", "description", "steps", "colors", "product_ids"],
                     "properties": {
-                        "occasion": {"type": "string", "enum": ["natural", "night_out", "baddie"]},
+                        "occasion": {"type": "string", "enum": ["soft_glam", "night_out", "full_glam"]},
                         "name": {"type": "string", "description": "Two to four words, e.g. Bare, warmed."},
                         "description": {"type": "string", "description": "One sentence."},
                         "steps": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "string"}},
@@ -70,5 +82,5 @@ def build_user_text(quiz: dict, catalog: list[dict]) -> str:
         f"Her quiz answers:\n{json.dumps(quiz, indent=2)}\n\n"
         f"Product catalog:\n{json.dumps(catalog, indent=2)}\n\n"
         "Write her report with the write_report tool: one finding for each key, "
-        "and one natural, one night_out and one baddie look, in that order."
+        "and one soft_glam, one night_out and one full_glam look, in that order."
     )

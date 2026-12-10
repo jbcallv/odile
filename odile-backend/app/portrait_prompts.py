@@ -5,15 +5,14 @@ IDENTITY = (
 )
 
 EXPRESSION = (
-    "Give her a relaxed, confident, attractive expression even if the selfie looks tired, tense or flat: soft relaxed brows, "
-    "bright engaged eyes looking into the lens with clear catchlights, relaxed jaw, and lips gently closed with the faint hint of a smile. "
-    "Keep the same mouth and teeth shape; only the mood changes. She should look like she feels good about herself."
+    "Keep her own expression. Only if her face looks tense or tired, relax it very slightly: soften a furrowed brow and let her eyes look awake. "
+    "Do not add a smile, do not change her mouth, and do not change how she is looking at the camera."
 )
 
 LOOK_MOODS = {
-    "natural": "Expression: warm and fresh, a soft hint of a smile, glowing and approachable.",
-    "night_out": "Expression: confident and sultry, a soft knowing gaze, lips relaxed and slightly parted or a faint smile.",
-    "baddie": "Expression: fierce and confident, chin a touch down, intense gaze into the lens, a soft pout.",
+    "soft_glam": "She can look a touch more relaxed and pleased with herself.",
+    "night_out": "She can look a touch more confident, with a slightly softer, sultrier gaze.",
+    "full_glam": "She can look a touch more confident and self-assured.",
 }
 
 PORTRAIT_PROMPT = (
@@ -32,23 +31,20 @@ PORTRAIT_PROMPT = (
     "Flattering light is expected: a soft beauty-dish key light with gentle fill that lifts under-eye shadows, catchlights in both eyes, "
     "and skin that looks healthy and even while keeping real texture. "
     f"{EXPRESSION} "
-    "Only the photo quality, the lighting, the background and her mood should change."
+    "Only the photo quality, the lighting and the background should change."
 )
 
 KEEP_FRAME = "Keep the pose, camera angle, framing, background and lighting exactly as they are."
 
 OCCASION_NAMES = {
-    "natural": "natural",
+    "soft_glam": "soft glam",
     "night_out": "night out",
-    "baddie": "full baddie glam",
-    "everyday": "natural",
-    "evening": "night out",
-    "editorial": "full baddie glam",
+    "full_glam": "full glam",
 }
 
 
 PLAN_PARTS = ("base", "brows", "eyes", "cheeks", "lips")
-DEFAULT_INTENSITY = {"natural": 3, "night_out": 4, "baddie": 5}
+DEFAULT_INTENSITY = {"soft_glam": 3, "night_out": 4, "full_glam": 5}
 
 
 def plan_text(plan: dict) -> str:
@@ -71,7 +67,7 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
         "Fully cover under-eye darkness, redness and blemishes so the skin looks flawless, luminous and even, while still real skin. "
         "Eyes look bright and awake with full, defined lashes. Blush, bronzer and highlight are clearly visible and blended. "
         "Lips are crisp, even and fully colored. "
-        f"{LOOK_MOODS.get(occasion, '')} Keep the same mouth shape. "
+        f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} Never add a smile or a pout. "
         "Keep the pose, camera angle, framing, background and lighting as they are. "
         f"{IDENTITY}"
     )

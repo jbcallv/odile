@@ -1,5 +1,5 @@
 from app.clients import supabase_client
-from app.models import AnalysisRequest, AnalysisResponse, Report
+from app.models import AnalysisRequest, AnalysisResponse, QuizAnswers, Report
 
 
 def to_response(row: dict) -> AnalysisResponse:
@@ -7,6 +7,7 @@ def to_response(row: dict) -> AnalysisResponse:
         id=row["id"],
         created_at=row["created_at"],
         photo_paths=row["photo_paths"],
+        quiz=QuizAnswers(**{key: value for key, value in (row.get("quiz") or {}).items() if key in QuizAnswers.model_fields}),
         report=Report(**row["report"]),
     )
 

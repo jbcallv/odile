@@ -1,17 +1,25 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 FindingKey = Literal["undertone", "skin_tone", "face_shape", "eyes", "lips", "features"]
-Occasion = Literal["natural", "night_out", "baddie", "everyday", "evening", "editorial"]
+Occasion = Literal["soft_glam", "night_out", "full_glam"]
+LEGACY_OCCASIONS = {"natural": "soft_glam", "everyday": "soft_glam", "evening": "night_out", "baddie": "full_glam", "editorial": "full_glam"}
+
+
+def current_occasion(value: str) -> str:
+    return LEGACY_OCCASIONS.get(value, value)
 Tier = Literal["designed", "consultation"]
 
 
 class QuizAnswers(BaseModel):
-    skin_type: str
-    routine: str
-    look: str
-    budget: str
+    notice: str = ""
+    soften: list[str] = []
+    vibe: str = ""
+    lip: str = ""
+    never: list[str] = []
+    skin_type: str = ""
+    budget: str = ""
 
 
 class AnalysisRequest(BaseModel):
@@ -46,6 +54,12 @@ class Product(BaseModel):
 
 class Look(BaseModel):
     occasion: Occasion
+
+    @field_validator("occasion", mode="before")
+    @classmethod
+    def rename_occasion(cls, value: str) -> str:
+        return current_occasion(value)
+
     name: str
     description: str
     steps: list[str]
@@ -63,6 +77,7 @@ class AnalysisResponse(BaseModel):
     id: str
     created_at: str
     photo_paths: list[str]
+    quiz: QuizAnswers = QuizAnswers()
     report: Report
 
 
@@ -94,6 +109,12 @@ class RegionGeometry(BaseModel):
 class RenderRequest(BaseModel):
     analysis_id: str
     occasion: Occasion
+
+    @field_validator("occasion", mode="before")
+    @classmethod
+    def rename_occasion(cls, value: str) -> str:
+        return current_occasion(value)
+
     regions: dict[Region, RegionGeometry] = {}
     retry: bool = False
 

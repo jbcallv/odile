@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     portrait_size: str = "2K"
     look_size: str = "4K"
     likeness_limit: float = 38.0
-    render_version: int = 9
+    render_version: int = 10
     trial_enforced: bool = True
     free_looks: int = 1
     stripe_secret_key: str
