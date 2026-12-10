@@ -37,7 +37,11 @@ def keep_makeup_only(crop: Image.Image, edited: Image.Image, region: str, geomet
 
 def edit_region(original: Image.Image, region: str, geometry: RegionGeometry, look: Look) -> Image.Image | None:
     crop = prepare_crop(original, geometry)
-    edited = generate_image(region_prompt(look.occasion, region, look.colors.model_dump(), product_names(look, region)), crop)
+    try:
+        edited = generate_image(region_prompt(look.occasion, region, look.colors.model_dump(), product_names(look, region)), crop)
+    except Exception:
+        logger.exception("render %s failed", region)
+        return None
     if edited is None:
         logger.warning("render %s: no image returned", region)
         return None
