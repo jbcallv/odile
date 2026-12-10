@@ -87,7 +87,7 @@
 		<AppStoreButton />
 		<span class="label">Opens the web app until the iPhone app launches</span>
 	</div>
-	<PhotoPlaceholder name="download-v3" alt="A young woman smiling at her phone" />
+	<PhotoPlaceholder name="download-v2" alt="A young woman in a silk robe taking a selfie by a window" />
 </section>
 
 <footer class="wrap section footer">
