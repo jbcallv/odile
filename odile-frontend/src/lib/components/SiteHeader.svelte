@@ -71,6 +71,7 @@
 	.links a,
 	.quiet {
 		position: relative;
+		white-space: nowrap;
 	}
 	.links a::after,
 	.quiet::after {
@@ -98,12 +99,12 @@
 	.store-short {
 		display: none;
 	}
-	@media (max-width: 1180px) {
+	@media (max-width: 1280px) {
 		.links {
-			gap: 24px;
+			gap: 22px;
 		}
 	}
-	@media (max-width: 1020px) {
+	@media (max-width: 1140px) {
 		.links,
 		.quiet {
 			display: none;
