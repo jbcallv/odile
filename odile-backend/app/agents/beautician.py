@@ -40,7 +40,7 @@ PLAN_TOOL = {
     "description": "The makeup plan for one look on this person's face.",
     "input_schema": {
         "type": "object",
-        "required": ["face_read", "focus", "base", "brows", "eyes", "cheeks", "lips", "avoid", "intensity"],
+        "required": ["face_read", "focus", "base", "brows", "eyes", "cheeks", "lips", "avoid", "intensity", "visible_changes"],
         "properties": {
             "face_read": {"type": "string", "description": "The features that matter for this look: undertone, face shape, eye shape, lip shape, skin texture, best feature."},
             "focus": {"type": "string", "description": "The one feature this look leads with, and why it flatters this face."},
@@ -51,6 +51,13 @@ PLAN_TOOL = {
             "lips": {"type": "string", "description": "Exact lip application: liner, shade with hex, finish."},
             "avoid": {"type": "array", "items": {"type": "string"}, "description": "What would look unflattering on this face."},
             "intensity": {"type": "integer", "minimum": 1, "maximum": 5},
+            "visible_changes": {
+                "type": "array",
+                "minItems": 6,
+                "maxItems": 9,
+                "items": {"type": "string"},
+                "description": "For the photo retoucher: the changes that must be obvious when comparing before and after, one short sentence each, with the color and where it goes. Example: 'Dark circles fully gone, under-eyes bright and even.' 'Clearly visible rose-bronze shadow over the whole lid, deeper on the outer corner.'",
+            },
         },
     },
 }

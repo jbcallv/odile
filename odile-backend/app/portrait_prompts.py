@@ -53,6 +53,24 @@ def plan_text(plan: dict) -> str:
 
 def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     name = OCCASION_NAMES[occasion]
+    changes = plan.get("visible_changes") or []
+    if not changes:
+        return detailed_makeup_prompt(occasion, plan, correction)
+    fix = f"Last time these were too faint, so make them stronger: {correction} " if correction else ""
+    return (
+        f"Retouch this photo to show her wearing professionally applied {name} makeup. "
+        "Every change below must be obvious when the before and after are side by side: "
+        + " ".join(f"{index}. {change}" for index, change in enumerate(changes, start=1))
+        + f" {fix}"
+        "Skin looks flawless, even and luminous, still real skin. "
+        f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} "
+        "Keep the pose, framing, background and lighting. "
+        f"{IDENTITY}"
+    )
+
+
+def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
+    name = OCCASION_NAMES[occasion]
     intensity = plan.get("intensity") or DEFAULT_INTENSITY.get(occasion, 3)
     avoid = plan.get("avoid") or []
     lead = f"Lead with: {plan['focus']} " if plan.get("focus") else ""

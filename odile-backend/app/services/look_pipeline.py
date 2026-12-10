@@ -74,7 +74,8 @@ def best_render(portrait: Image.Image, look: Look, quiz: dict, plan: dict) -> tu
             break
         correction = strongest_fix(candidates) if candidates else PUSH_HARDER
         candidates += attempts(portrait, look, quiz, plan, [correction])
-    showable = [item for item in candidates if item[1].get("same_person") and item[1].get("flattering", 0) >= SHOWABLE_SCORE]
+    same_person = [item for item in candidates if item[1].get("same_person")]
+    showable = [item for item in same_person if item[1].get("flattering", 0) >= SHOWABLE_SCORE] or same_person
     if not showable:
         return None, None
     encoded, verdict = max(showable, key=lambda item: review_rank(item[1]))
