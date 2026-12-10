@@ -1,7 +1,8 @@
 <script>
+	import LockIcon from '$lib/components/LockIcon.svelte';
 	import { occasionLabel } from '$lib/occasions.js';
 
-	let { occasions, selected, onselect } = $props();
+	let { occasions, selected, onselect, locked = () => false } = $props();
 </script>
 
 <div class="tabs" role="tablist">
@@ -14,7 +15,7 @@
 			aria-selected={occasion === selected}
 			onclick={() => onselect(occasion)}
 		>
-			{occasionLabel(occasion)}
+			{occasionLabel(occasion)}{#if locked(occasion)}<LockIcon />{/if}
 		</button>
 	{/each}
 </div>
@@ -22,9 +23,12 @@
 <style>
 	.tabs {
 		display: flex;
-		gap: 24px;
+		gap: 20px;
 	}
 	.tab {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
 		background: none;
 		border: 0;
 		padding: 8px 0;

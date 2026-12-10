@@ -28,13 +28,13 @@
 
 <section class="hero">
 	<div class="copy">
-		<h1>
-			<span class="rise" style:--delay="0.1s">Your face,</span>
-			<em class="rise" style:--delay="0.3s">considered.</em>
-		</h1>
-		<div class="side rise" style:--delay="0.6s">
-			<p>Honest, expert advice about what suits your face, shown on you.</p>
-			<a class="button" href="/app">Begin</a>
+		<div class="pitch">
+			<h1>
+				<span class="rise" style:--delay="0.1s">Your face,</span>
+				<em class="rise" style:--delay="0.3s">considered.</em>
+			</h1>
+			<p class="rise" style:--delay="0.5s">Honest, expert advice about what suits your face, shown on you.</p>
+			<a class="button rise" style:--delay="0.65s" href="/app">Begin</a>
 		</div>
 		<div class="caption rise" style:--delay="0.9s">
 			<HeroCaption slide={slides[Math.max(active, 0)]} index={Math.max(active, 0)} count={slides.length} {duration} onPick={pick} />
@@ -50,6 +50,7 @@
 		max-width: 1440px;
 		margin: 0 auto;
 		padding: 24px clamp(24px, 5vw, 80px) 0;
+		overflow-x: clip;
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 		gap: clamp(40px, 6vw, 112px);
@@ -58,12 +59,24 @@
 		padding-bottom: 32px;
 	}
 	.copy {
+		align-self: stretch;
 		display: flex;
 		flex-direction: column;
-		gap: 40px;
+		justify-content: space-between;
+		gap: 48px;
+		height: min(calc(100svh - 88px - 56px), 860px);
 	}
-	.caption {
-		margin-top: 16px;
+	.pitch {
+		margin: auto 0;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+	}
+	.pitch p {
+		margin: 0;
+		max-width: 380px;
+		font-size: 18px;
+		color: var(--ink-muted);
 	}
 	h1 {
 		margin: 0;
@@ -76,17 +89,6 @@
 	h1 span,
 	h1 em {
 		display: block;
-	}
-	.side {
-		display: flex;
-		flex-direction: column;
-		gap: 28px;
-		max-width: 360px;
-	}
-	.side p {
-		margin: 0;
-		font-size: 18px;
-		color: var(--ink-muted);
 	}
 	.button {
 		align-self: flex-start;
@@ -132,8 +134,23 @@
 		.frame {
 			order: -1;
 			height: auto;
-			width: 100%;
+			width: calc(100% + 2 * clamp(24px, 5vw, 80px));
+			max-width: none;
+			margin: -24px calc(-1 * clamp(24px, 5vw, 80px)) 0;
 			justify-self: stretch;
+		}
+		.hero {
+			gap: 24px;
+		}
+		.copy {
+			height: auto;
+			gap: 48px;
+		}
+		.caption {
+			order: -1;
+		}
+		.pitch {
+			margin: 0;
 		}
 	}
 </style>

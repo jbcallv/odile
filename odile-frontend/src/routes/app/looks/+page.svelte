@@ -4,6 +4,9 @@
 	import Button from '$lib/components/Button.svelte';
 	import Headline from '$lib/components/Headline.svelte';
 	import Lead from '$lib/components/Lead.svelte';
+	import LockedLook from '$lib/components/LockedLook.svelte';
+	import LockedRow from '$lib/components/LockedRow.svelte';
+	import PaywallSheet from '$lib/components/PaywallSheet.svelte';
 	import LoadingScene from '$lib/components/LoadingScene.svelte';
 	import ErrorNote from '$lib/components/ErrorNote.svelte';
 	import LookViewer from '$lib/components/LookViewer.svelte';
@@ -11,6 +14,9 @@
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import Screen from '$lib/components/Screen.svelte';
 	import TextLink from '$lib/components/TextLink.svelte';
+	import { page } from '$app/state';
+	import { isLocked, needsChoice } from '$lib/access.js';
+	import { fetchLookAccess } from '$lib/api.js';
 	import { requireUser } from '$lib/auth.js';
 	import { prepareFace } from '$lib/face/prepareFace.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
@@ -27,21 +33,36 @@
 	let previews = $state({});
 	let status = $state({});
 	let showSteps = $state(false);
+	let access = $state(null);
+	let selfie = $state(null);
+	let paywall = $state(false);
 
 	const occasions = $derived(looks.map((look) => look.occasion));
 	const look = $derived(looks.find((item) => item.occasion === occasion));
 	const preview = $derived(previews[occasion]);
 
+	const locked = (target) => isLocked(access, target);
+
 	async function render(target) {
 		status[target.occasion] = 'loading';
-		const rendered = await refinedPreview(analysisId, face, target).catch(() => null);
-		if (rendered) previews[target.occasion] = rendered;
-		status[target.occasion] = rendered ? 'done' : 'failed';
+		try {
+			previews[target.occasion] = await refinedPreview(analysisId, face, target);
+			status[target.occasion] = previews[target.occasion] ? 'done' : 'failed';
+			if (previews[target.occasion] && !access.unlocked.includes(target.occasion)) access.unlocked = [...access.unlocked, target.occasion];
+		} catch (error) {
+			status[target.occasion] = error.status === 402 ? 'locked' : 'failed';
+		}
 	}
 
 	function showLook(target) {
-		if (!face || !target || status[target.occasion] === 'loading' || previews[target.occasion]) return;
+		if (!face || !target || locked(target.occasion) || status[target.occasion] === 'loading' || previews[target.occasion]) return;
 		render(target);
+	}
+
+	function startOccasion() {
+		const asked = page.url.searchParams.get('look');
+		const ready = access.unlocked[0];
+		return occasions.includes(asked) ? asked : (ready ?? occasions[0]);
 	}
 
 	function loadingMessages(label) {
@@ -59,18 +80,23 @@
 		const latest = await loadAnalysis();
 		if (!latest) return goto('/app/quiz');
 		analysisId = latest.id;
+		access = await fetchLookAccess(latest.id);
+		if (needsChoice(access) && !page.url.searchParams.get('look')) return goto('/app/choose');
 		looks = latest.report.looks;
-		occasion = looks[0]?.occasion ?? null;
-		face = await prepareFace(await selfieUrl(latest.photo_paths[0]));
+		occasion = startOccasion();
+		selfie = await selfieUrl(latest.photo_paths[0]);
+		face = await prepareFace(selfie);
 		if (look) showLook(look);
 	});
 </script>
 
-<Screen padded={false}>
+<Screen padded={false} menu>
 	{#snippet header()}
-		<OccasionTabs {occasions} selected={occasion} onselect={selectOccasion} />
+		<OccasionTabs {occasions} selected={occasion} onselect={selectOccasion} {locked} />
 	{/snippet}
-	{#if preview}
+	{#if occasion && (locked(occasion) || status[occasion] === 'locked')}
+		<LockedLook photoUrl={selfie} label={occasionLabel(occasion)} description={look?.description ?? ''} onunlock={() => (paywall = true)} />
+	{:else if preview}
 		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} {labels} />
 	{:else if status[occasion] === 'failed'}
 		<div class="failed">
@@ -93,6 +119,10 @@
 			{:else}
 				<TextLink onclick={() => (showSteps = true)}>How to wear it</TextLink>
 			{/if}
+			<div class="extras">
+				<LockedRow title="Step-by-step on your face" detail="Coming soon" onclick={() => (paywall = true)} />
+				<LockedRow title="Your exact shade match" detail="Coming soon" onclick={() => (paywall = true)} />
+			</div>
 			<div class="products">
 				{#each look.products as product (product.id)}<ProductCard {product} />{/each}
 			</div>
@@ -100,6 +130,8 @@
 	{/if}
 	{#snippet footer()}<Button href="/app/tiers">Have a look designed for you</Button>{/snippet}
 </Screen>
+
+{#if paywall}<PaywallSheet onclose={() => (paywall = false)} />{/if}
 
 <style>
 	.failed {
@@ -124,6 +156,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+	.extras {
+		border-top: 1px solid var(--hairline);
+		margin-top: 8px;
 	}
 	.products {
 		display: grid;

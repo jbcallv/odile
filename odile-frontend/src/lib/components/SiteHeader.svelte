@@ -1,9 +1,11 @@
 <script>
+	import AppStoreButton from '$lib/components/AppStoreButton.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 
 	const links = [
 		{ href: '#how', label: 'How it works' },
 		{ href: '#looks', label: 'Looks' },
+		{ href: '#results', label: 'Results' },
 		{ href: '#artists', label: 'Artists' },
 		{ href: '#pricing', label: 'Pricing' },
 		{ href: '#download', label: 'Download' }
@@ -16,7 +18,7 @@
 
 <header class="site-header" class:scrolled>
 	<div class="inner">
-		<a href="/" aria-label="Odile home"><Wordmark size={40} /></a>
+		<a href="/" aria-label="Odile home"><Wordmark size={21} /></a>
 		<nav class="links">
 			{#each links as link (link.href)}
 				<a href={link.href}>{link.label}</a>
@@ -24,7 +26,8 @@
 		</nav>
 		<div class="actions">
 			<a class="quiet" href="/app/sign-in">Sign in</a>
-			<a class="begin" href="/app">Begin</a>
+			<span class="store-wide"><AppStoreButton compact /></span>
+			<span class="store-short"><AppStoreButton compact label="Get the app" /></span>
 		</div>
 	</div>
 </header>
@@ -91,25 +94,26 @@
 		align-items: center;
 		gap: 28px;
 	}
-	.begin {
-		height: 40px;
-		padding: 0 22px;
-		display: inline-flex;
-		align-items: center;
-		border: 1px solid var(--ink);
-		font-size: 11px;
-		font-weight: 500;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		transition: background 0.4s var(--ease);
+	.store-short {
+		display: none;
 	}
-	.begin:hover {
-		background: var(--paper-warm);
+	@media (max-width: 1180px) {
+		.links {
+			gap: 24px;
+		}
 	}
-	@media (max-width: 900px) {
+	@media (max-width: 1020px) {
 		.links,
 		.quiet {
 			display: none;
+		}
+	}
+	@media (max-width: 560px) {
+		.store-wide {
+			display: none;
+		}
+		.store-short {
+			display: inline;
 		}
 	}
 </style>

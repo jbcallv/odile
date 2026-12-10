@@ -5,8 +5,14 @@
 
 	let { looks, heading, interval = 5000 } = $props();
 
+	const slots = ['main', 'upper', 'lower'];
+
 	let active = $state(0);
 	let stopRotation = () => {};
+
+	function slotFor(index) {
+		return slots[(index - active + looks.length) % looks.length];
+	}
 
 	function rotate() {
 		stopRotation();
@@ -25,24 +31,26 @@
 </script>
 
 <div class="carousel" style:--duration="{interval}ms">
-	<div class="frame">
+	<div class="stage">
 		{#each looks as look, index (look.name)}
-			<img class:active={index === active} src={brandPhotoUrl(look.name)} alt={look.alt} loading="lazy" />
+			<button class="tile {slotFor(index)}" onclick={() => pick(index)} aria-label="Show {look.title}">
+				<img src={brandPhotoUrl(look.name)} alt={look.alt} loading="lazy" />
+			</button>
 		{/each}
 	</div>
 	<div class="side">
-	{@render heading?.()}
-	<ol class="names">
-		{#each looks as look, index (look.name)}
-			<li class:active={index === active}>
-				<button onclick={() => pick(index)}>{look.title}</button>
-				<p>{look.text}</p>
-				{#if index === active}
-					<span class="timer"></span>
-				{/if}
-			</li>
-		{/each}
-	</ol>
+		{@render heading?.()}
+		<ol class="names">
+			{#each looks as look, index (look.name)}
+				<li class:active={index === active}>
+					<button onclick={() => pick(index)}>{look.title}</button>
+					<p>{look.text}</p>
+					{#if index === active}
+						<span class="timer"></span>
+					{/if}
+				</li>
+			{/each}
+		</ol>
 	</div>
 </div>
 
@@ -53,36 +61,58 @@
 		gap: clamp(48px, 6vw, 120px);
 		align-items: center;
 	}
+	.stage {
+		position: relative;
+		aspect-ratio: 5 / 4;
+		max-height: calc(100svh - 176px);
+	}
+	.tile {
+		position: absolute;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		background: var(--photo-ground);
+		cursor: pointer;
+		transition:
+			left 1.2s var(--ease),
+			top 1.2s var(--ease),
+			width 1.2s var(--ease),
+			height 1.2s var(--ease),
+			opacity 1.2s var(--ease);
+	}
+	.tile img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.main {
+		left: 0;
+		top: 0;
+		width: 64%;
+		height: 100%;
+		z-index: 2;
+	}
+	.upper {
+		left: 67%;
+		top: 0;
+		width: 33%;
+		height: 48.5%;
+		opacity: 0.92;
+		z-index: 1;
+	}
+	.lower {
+		left: 67%;
+		top: 51.5%;
+		width: 33%;
+		height: 48.5%;
+		opacity: 0.92;
+		z-index: 1;
+	}
 	.side {
 		display: flex;
 		flex-direction: column;
 		gap: 56px;
-	}
-	.frame {
-		position: relative;
-		aspect-ratio: 4 / 5;
-		max-height: calc(100svh - 176px);
-		overflow: hidden;
-		background: var(--photo-ground);
-	}
-	img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		opacity: 0;
-		transform: scale(1.06);
-		transition:
-			opacity 1.4s var(--ease),
-			transform 0s linear 1.4s;
-	}
-	img.active {
-		opacity: 1;
-		transform: scale(1);
-		transition:
-			opacity 1.4s var(--ease),
-			transform var(--duration) var(--ease);
 	}
 	.names {
 		list-style: none;
@@ -93,18 +123,18 @@
 		gap: 28px;
 	}
 	li {
-		position: relative;
 		color: var(--ink-faint);
 		transition: color 0.8s var(--ease);
 	}
 	li.active {
 		color: var(--ink);
 	}
-	button {
+	li button {
 		padding: 0;
 		border: 0;
 		background: none;
 		cursor: pointer;
+		color: inherit;
 		font-family: var(--font-display);
 		font-size: clamp(36px, 4vw, 60px);
 		line-height: 1;

@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import BrandMark from '$lib/components/BrandMark.svelte';
+	import Wordmark from '$lib/components/Wordmark.svelte';
 
 	let { title, messages, expectedSeconds = 45 } = $props();
 
@@ -16,7 +16,7 @@
 	<div class="halo">
 		<span class="ring"></span>
 		<span class="ring late"></span>
-		<div class="mark"><BrandMark size={96} /></div>
+		<div class="mark"><Wordmark size={30} /></div>
 	</div>
 	{#if title}<h1>{@html title}</h1>{/if}
 	<div class="message">
@@ -39,8 +39,8 @@
 	}
 	.halo {
 		position: relative;
-		width: 200px;
-		height: 200px;
+		width: 220px;
+		height: 220px;
 		display: flex;
 		align-items: center;
 		justify-content: center;

@@ -107,3 +107,10 @@ class RenderResponse(BaseModel):
     occasion: Occasion
     full_url: str | None
     regions: list[RegionRender]
+
+
+class LookAccess(BaseModel):
+    paid: bool
+    free_looks: int
+    unlocked: list[str]
+    renders: dict[str, str]

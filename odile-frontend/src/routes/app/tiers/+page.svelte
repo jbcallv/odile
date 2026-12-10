@@ -28,7 +28,7 @@
 	onMount(requireUser);
 </script>
 
-<Screen>
+<Screen menu>
 	{#snippet header()}<BackLink href="/app/looks" />{/snippet}
 	<Headline>Go <em>further.</em></Headline>
 	<div class="tiers">

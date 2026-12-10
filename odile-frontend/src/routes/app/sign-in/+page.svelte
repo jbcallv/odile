@@ -30,7 +30,7 @@
 
 <Screen centered>
 	{#snippet header()}<BackLink href="/app/welcome" />{/snippet}
-	<Wordmark size={56} />
+	<Wordmark size={26} />
 	{#if emailSent}
 		<Lead>Check your email for a link to sign in.</Lead>
 	{/if}

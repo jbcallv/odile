@@ -20,8 +20,8 @@
 	});
 </script>
 
-<Screen centered>
-	<Wordmark size={40} />
+<Screen centered menu>
+	<Wordmark size={20} />
 	{#if isConsultation}
 		<Headline>Your consultation is <em>booked.</em></Headline>
 		<Lead>We will email you within a day to choose a time with your artist.</Lead>

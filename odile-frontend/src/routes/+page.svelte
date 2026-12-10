@@ -1,14 +1,19 @@
 <script>
+	import AppStoreButton from '$lib/components/AppStoreButton.svelte';
+	import ArtistCard from '$lib/components/ArtistCard.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import LooksCarousel from '$lib/components/LooksCarousel.svelte';
 	import PhotoPlaceholder from '$lib/components/PhotoPlaceholder.svelte';
 	import PriceColumn from '$lib/components/PriceColumn.svelte';
+	import QuoteBand from '$lib/components/QuoteBand.svelte';
+	import ResultsSection from '$lib/components/ResultsSection.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import StepCard from '$lib/components/StepCard.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import { reveal } from '$lib/actions/reveal.js';
 	import { heroSlides } from '$lib/heroSlides.js';
 	import { siteLooks } from '$lib/looks.js';
+	import { artists, quote } from '$lib/editorial.js';
 </script>
 
 <svelte:head><title>Odile · Your face, considered</title></svelte:head>
@@ -35,6 +40,10 @@
 	</LooksCarousel>
 </section>
 
+<section id="results" class="wrap section">
+	<ResultsSection />
+</section>
+
 <section id="artists" class="wrap section two">
 	<PhotoPlaceholder name="designed-v2" alt="Portrait with sheer skin, rose blush and a berry lip" />
 	<div class="stack reveal" use:reveal>
@@ -48,30 +57,42 @@
 		<h2>Our artists work <em>by hand.</em></h2>
 		<p class="lead">Every designed look is made by a working makeup artist, for your face alone.</p>
 	</div>
-	<PhotoPlaceholder name="artistry" alt="A makeup artist blending cream blush on a palette" />
+	<PhotoPlaceholder name="artistry-v2" alt="A makeup artist lining a model's lips" />
 </section>
+
+{#if artists.length}
+	<section class="wrap section">
+		<div class="artists-head"><span class="label">Our artists</span></div>
+		<div class="three">
+			{#each artists as artist (artist.name)}<ArtistCard {artist} />{/each}
+		</div>
+	</section>
+{/if}
 
 <section id="pricing" class="wrap section">
 	<h2 class="reveal" use:reveal>From a boutique to a <em>private appointment.</em></h2>
 	<div class="three prices">
-		<div class="reveal" use:reveal={0}><PriceColumn title="Free" text="Your Face report and recommended looks." action="Begin" href="/app" /></div>
-		<div class="reveal" use:reveal={120}><PriceColumn title="Designed by our team · $59" text="A look designed by hand, on your own face." action="Have it designed" href="/app" /></div>
-		<div class="reveal" use:reveal={240}><PriceColumn title="Private consultation · $149" text="45 minutes by video with your artist." action="Book" href="/app" /></div>
+		<div class="reveal" use:reveal={0}><PriceColumn photo="grid-07" title="Free" text="Your Face report and one look of your choice." action="Begin" href="/app" /></div>
+		<div class="reveal" use:reveal={120}><PriceColumn photo="night-out-2" title="Designed by our team · $59" text="A look designed by hand, on your own face." action="Have it designed" href="/app" /></div>
+		<div class="reveal" use:reveal={240}><PriceColumn photo="grid-06" title="Private consultation · $149" text="45 minutes by video with your artist." action="Book" href="/app" /></div>
 	</div>
 </section>
+
+{#if quote}<QuoteBand {quote} />{/if}
 
 <section id="download" class="wrap section two">
 	<div class="stack reveal" use:reveal>
 		<h2>Begin with <em>three selfies.</em></h2>
-		<p class="lead">Free in your browser, or add Odile to your home screen. Your photos stay private.</p>
-		<a class="button" href="/app">Begin</a>
+		<p class="lead">Free to start. Your photos stay private.</p>
+		<AppStoreButton />
+		<span class="label">Opens the web app until the iPhone app launches</span>
 	</div>
-	<PhotoPlaceholder name="download" alt="Hands holding a phone in morning light" />
+	<PhotoPlaceholder name="download-v2" alt="A young woman in a silk robe taking a selfie by a window" />
 </section>
 
 <footer class="wrap section footer">
-	<Wordmark size={56} />
-	<span class="small">© 2026 Odile</span>
+	<Wordmark size={40} />
+	<span class="label">© 2026 Odile</span>
 </footer>
 
 <style>
@@ -159,7 +180,10 @@
 		align-items: flex-end;
 		padding-bottom: 48px;
 	}
-	.small {
+	.artists-head {
+		margin-bottom: 48px;
+	}
+	.label {
 		font-family: var(--font-mono);
 		font-size: 10px;
 		letter-spacing: 0.16em;

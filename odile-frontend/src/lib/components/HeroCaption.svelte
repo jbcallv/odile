@@ -7,7 +7,7 @@
 <div class="caption">
 	{#key index}
 		<div class="text">
-			<span class="feature">{String(index + 1).padStart(2, '0')} · {slide.feature}</span>
+			<span class="feature">{String(index + 1).padStart(2, '0')} · {slide.feature}<span class="product">&nbsp;· {slide.product}</span></span>
 			<p class="advice">{slide.advice}</p>
 		</div>
 	{/key}
@@ -22,6 +22,9 @@
 		max-width: 360px;
 		padding-top: 28px;
 		border-top: 1px solid var(--hairline);
+	}
+	.product {
+		display: none;
 	}
 	.text {
 		min-height: 96px;
@@ -40,6 +43,19 @@
 		font-size: 24px;
 		line-height: 1.2;
 	}
+	@media (max-width: 900px) {
+		.caption {
+			max-width: none;
+			padding-top: 0;
+			border-top: 0;
+		}
+		.product {
+			display: inline;
+		}
+		.advice {
+			font-size: 22px;
+		}
+	}
 	@keyframes fade {
 		from {
 			opacity: 0;
@@ -51,3 +67,4 @@
 		}
 	}
 </style>
+

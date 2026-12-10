@@ -3,12 +3,14 @@
 	import { goto } from '$app/navigation';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import { currentUser } from '$lib/auth.js';
+	import { loadAnalysis } from '$lib/loadAnalysis.js';
 
 	const splashDuration = 1400;
 
 	async function nextPath() {
 		const user = await currentUser();
-		return user ? '/app/report' : '/app/welcome';
+		if (!user) return '/app/welcome';
+		return (await loadAnalysis()) ? '/app/home' : '/app/quiz';
 	}
 
 	onMount(() => {
@@ -17,7 +19,7 @@
 	});
 </script>
 
-<div class="splash"><Wordmark size={80} /></div>
+<div class="splash"><Wordmark size={34} /></div>
 
 <style>
 	.splash {

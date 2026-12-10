@@ -1,10 +1,15 @@
 <script>
-	let { header, children, footer, centered = false, padded = true } = $props();
+	import MenuLink from '$lib/components/MenuLink.svelte';
+
+	let { header, children, footer, centered = false, padded = true, menu = false } = $props();
 </script>
 
 <section class="screen">
-	{#if header}
-		<div class="header">{@render header()}</div>
+	{#if header || menu}
+		<div class="header">
+			<div class="lead">{@render header?.()}</div>
+			{#if menu}<MenuLink />{/if}
+		</div>
 	{/if}
 	<div class="body" class:centered class:padded>{@render children()}</div>
 	{#if footer}
@@ -26,6 +31,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+	}
+	.lead {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
 	}
 	.body {
 		flex: 1;

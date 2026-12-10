@@ -1,6 +1,8 @@
 from app.config import get_settings
+from app.models import LookAccess
 from app.services.orders_store import has_paid_order
-from app.services.renders_store import rendered_occasions
+from app.services.renders_store import rendered_occasions, saved_full_renders
+from app.services.storage import signed_url
 
 
 def look_is_locked(user_id: str, analysis_id: str, occasion: str) -> bool:
@@ -9,3 +11,15 @@ def look_is_locked(user_id: str, analysis_id: str, occasion: str) -> bool:
         return False
     unlocked = rendered_occasions(analysis_id)
     return occasion not in unlocked and len(unlocked) >= settings.free_looks
+
+
+def look_access(user_id: str, analysis_id: str) -> LookAccess:
+    settings = get_settings()
+    rows = saved_full_renders(analysis_id)
+    paid = has_paid_order(user_id) or not settings.trial_enforced
+    return LookAccess(
+        paid=paid,
+        free_looks=settings.free_looks,
+        unlocked=[row["occasion"] for row in rows],
+        renders={row["occasion"]: signed_url(settings.render_bucket, row["path"]) for row in rows},
+    )

@@ -7,7 +7,7 @@ async function request(path, options = {}) {
 		...options,
 		headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...options.headers }
 	});
-	if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+	if (!response.ok) throw Object.assign(new Error(`Request failed: ${response.status}`), { status: response.status });
 	return response.json();
 }
 
@@ -29,4 +29,8 @@ export function fetchLatestOrder() {
 
 export function requestRenders(analysisId, occasion, regions) {
 	return request('/renders', { method: 'POST', body: JSON.stringify({ analysis_id: analysisId, occasion, regions }) });
+}
+
+export function fetchLookAccess(analysisId) {
+	return request(`/renders/${analysisId}`);
 }

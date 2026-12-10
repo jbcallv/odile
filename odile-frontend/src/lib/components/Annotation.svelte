@@ -16,6 +16,7 @@
 		style:--length="{line.length}cqw"
 		style:--angle="{line.angle}deg"
 	></span>
+	<span class="drop" style:left="{focus.x}%" style:top="{focus.y}%"></span>
 	<div class="tag" class:flip={tagOnLeft} style:left="{tag.x}%" style:top="{tag.y}%">
 		<span class="feature">{feature}</span>
 		<span class="product">{product}</span>
@@ -101,10 +102,31 @@
 			opacity: 1;
 		}
 	}
+	.drop {
+		display: none;
+	}
 	@media (max-width: 900px) {
 		.line,
 		.tag {
 			display: none;
+		}
+		.drop {
+			display: block;
+			position: absolute;
+			bottom: 0;
+			width: 1px;
+			margin-top: 10px;
+			background: #fff;
+			transform-origin: top;
+			animation: fall 0.9s var(--ease) 1.5s both;
+		}
+	}
+	@keyframes fall {
+		from {
+			transform: scaleY(0);
+		}
+		to {
+			transform: scaleY(1);
 		}
 	}
 </style>

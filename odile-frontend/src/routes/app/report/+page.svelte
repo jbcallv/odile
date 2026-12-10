@@ -36,7 +36,7 @@
 
 {#if report}
 	{#if step === 0}
-		<Screen padded={false}>
+		<Screen padded={false} menu>
 			{#if photoUrl}<img class="photo" src={photoUrl} alt="Your front selfie" />{/if}
 			<div class="intro">
 				<Headline>Your face, <em>read.</em></Headline>
@@ -45,7 +45,7 @@
 			{#snippet footer()}<Button onclick={next}>Begin</Button>{/snippet}
 		</Screen>
 	{:else}
-		<Screen centered>
+		<Screen centered menu>
 			{#snippet header()}
 				<BackLink href="/app/report" />
 				<SmallLabel>{step} of {findings.length}</SmallLabel>

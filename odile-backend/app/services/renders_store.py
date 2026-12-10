@@ -42,3 +42,16 @@ def rendered_occasions(analysis_id: str) -> set[str]:
         .execute()
     )
     return {row["occasion"] for row in result.data}
+
+
+def saved_full_renders(analysis_id: str) -> list[dict]:
+    result = (
+        supabase_client()
+        .table("look_renders")
+        .select("occasion, path")
+        .eq("analysis_id", analysis_id)
+        .eq("region", "full")
+        .eq("version", get_settings().render_version)
+        .execute()
+    )
+    return result.data

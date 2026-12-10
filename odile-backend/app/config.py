@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     look_size: str = "4K"
     likeness_limit: float = 38.0
     render_version: int = 4
-    trial_enforced: bool = False
+    trial_enforced: bool = True
     free_looks: int = 1
     stripe_secret_key: str
     stripe_webhook_secret: str

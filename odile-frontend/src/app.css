@@ -13,6 +13,7 @@
 	--font-sans: 'Inter Tight', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 	--font-script: 'Pinyon Script', cursive;
+	--font-mark: 'Cormorant Garamond', Georgia, serif;
 	--font-hand: 'Mrs Saint Delafield', cursive;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
 }
