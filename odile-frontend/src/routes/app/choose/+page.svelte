@@ -9,17 +9,28 @@
 	import { requireUser } from '$lib/auth.js';
 	import { lookChoices } from '$lib/lookChoices.js';
 	import { occasionLabel } from '$lib/occasions.js';
+	import { firstLook } from '$lib/quiz.js';
+	import { loadAnalysis } from '$lib/loadAnalysis.js';
+	import { quizAnswers } from '$lib/stores.js';
 
-	let chosen = $state('night_out');
+	let suggested = $state(firstLook($quizAnswers));
+	let chosen = $state(firstLook($quizAnswers));
+	const ordered = $derived([...lookChoices].sort((first, second) => (second.occasion === suggested) - (first.occasion === suggested)));
 
-	onMount(requireUser);
+	onMount(async () => {
+		if (!(await requireUser())) return;
+		const latest = await loadAnalysis();
+		if (!latest?.quiz?.vibe) return;
+		suggested = firstLook(latest.quiz);
+		chosen = suggested;
+	});
 </script>
 
 <Screen menu>
 	<Headline size={36}>Choose your <em>first look.</em></Headline>
 	<Lead>It's yours free. Unlock the others anytime.</Lead>
 	<div class="choices">
-		{#each lookChoices as look (look.occasion)}
+		{#each ordered as look (look.occasion)}
 			<LookChoice {look} selected={chosen === look.occasion} onselect={() => (chosen = look.occasion)} />
 		{/each}
 	</div>

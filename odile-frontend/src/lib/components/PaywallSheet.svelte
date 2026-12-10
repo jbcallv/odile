@@ -5,7 +5,7 @@
 	let { onclose } = $props();
 
 	const features = [
-		{ title: 'All three looks', detail: 'Natural, Night out and Baddie, designed for your face.', status: 'Included' },
+		{ title: 'All three looks', detail: 'Soft glam, Night out and Full glam, designed for your face.', status: 'Included' },
 		{ title: 'Your exact shade match', detail: 'Foundation and concealer matched across brands.', status: 'Coming soon' },
 		{ title: 'Step-by-step on your face', detail: 'Every look broken into steps you can follow.', status: 'Coming soon' }
 	];

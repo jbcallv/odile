@@ -1,10 +1,14 @@
 <script>
 	let { options, selected = null, onselect } = $props();
+
+	function isSelected(option) {
+		return Array.isArray(selected) ? selected.includes(option) : option === selected;
+	}
 </script>
 
 <div class="options">
 	{#each options as option (option)}
-		<button type="button" class="option" class:selected={option === selected} onclick={() => onselect(option)}>
+		<button type="button" class="option" class:selected={isSelected(option)} aria-pressed={isSelected(option)} onclick={() => onselect(option)}>
 			{option}
 		</button>
 	{/each}

@@ -12,8 +12,8 @@
 			<p>Each look is designed for one face by our beauty team and our AI artist, then checked before you see it.</p>
 		</div>
 		<div class="stack">
-			<div class="first"><PhotoPlaceholder name="natural-2" alt="A natural look result" /></div>
-			<div class="second"><PhotoPlaceholder name="baddie-2" alt="A baddie look result" /></div>
+			<div class="first"><PhotoPlaceholder name="natural-2" alt="A soft glam look result" /></div>
+			<div class="second"><PhotoPlaceholder name="baddie-2" alt="A full glam look result" /></div>
 		</div>
 	</div>
 	<div class="grid"><ResultsGrid faces={resultFaces} /></div>

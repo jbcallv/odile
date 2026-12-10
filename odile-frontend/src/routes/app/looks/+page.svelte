@@ -21,7 +21,7 @@
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
 	import { lookPreview } from '$lib/lookPreview.js';
 	import { selfieUrl } from '$lib/selfies.js';
-	import { occasionLabel } from '$lib/occasions.js';
+	import { currentOccasion, occasionLabel } from '$lib/occasions.js';
 
 	const labels = { full: 'Face', lips: 'Lips', eyes: 'Eyes', cheeks: 'Cheeks' };
 
@@ -59,7 +59,7 @@
 	}
 
 	function startOccasion() {
-		const asked = page.url.searchParams.get('look');
+		const asked = currentOccasion(page.url.searchParams.get('look'));
 		const ready = access.unlocked[0];
 		return occasions.includes(asked) ? asked : (ready ?? occasions[0]);
 	}
