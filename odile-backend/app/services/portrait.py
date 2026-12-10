@@ -4,15 +4,14 @@ import threading
 import numpy as np
 from PIL import Image, ImageFilter
 
-from app.agents.critic import PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, retouch_passes
 from app.config import get_settings
 from app.models import AnalysisResponse
-from app.portrait_prompts import PORTRAIT_PROMPT
 from app.services.gemini import generate_image
+from app.services.heavy import heavy_image_work
 from app.services.imaging import encode_jpeg, open_image
 from app.services.photos import download_photo
 from app.services.storage import download_file, signed_url, upload_jpeg
-from app.services.vision import ask_with_tool
+from app.services.studio import studio_portrait
 
 logger = logging.getLogger("odile.portrait")
 
@@ -49,8 +48,9 @@ def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) 
         if result is None:
             logger.warning("%s attempt %s returned no image", label, attempt)
             continue
-        result = match_shape(result, source)
-        gap = likeness_gap(source, result)
+        with heavy_image_work:
+            result = match_shape(result, source)
+            gap = likeness_gap(source, result)
         logger.warning("%s attempt %s likeness gap %.1f", label, attempt, gap)
         if gap <= get_settings().likeness_limit:
             return result
@@ -66,34 +66,16 @@ def saved_portrait(path: str) -> Image.Image | None:
     return open_image(data) if data else None
 
 
-def retouch_review(selfie: Image.Image, portrait: Image.Image) -> dict:
-    return ask_with_tool(PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, [selfie, portrait], "Compare the retouch with the original selfie.")
-
-
-def retouched_portrait(selfie: Image.Image) -> Image.Image | None:
-    correction = ""
-    for attempt in range(1, ATTEMPTS + 1):
-        prompt = f"{PORTRAIT_PROMPT} Corrections from the last attempt: {correction}" if correction else PORTRAIT_PROMPT
-        try:
-            result = generate_image(prompt, selfie, aspect_ratio=nearest_ratio(selfie), image_size=get_settings().portrait_size)
-        except Exception:
-            logger.exception("portrait attempt %s failed", attempt)
-            continue
-        if result is None:
-            logger.warning("portrait attempt %s returned no image", attempt)
-            continue
-        result = match_shape(result, selfie)
-        review = retouch_review(selfie, result)
-        logger.warning("portrait attempt %s review %s", attempt, review)
-        if retouch_passes(review):
-            return result
-        correction = review["fix"]
-    return None
+def studio_version(selfie: Image.Image) -> Image.Image:
+    with heavy_image_work:
+        result, wall_name = studio_portrait(np.asarray(selfie))
+    logger.warning("portrait on %s wall", wall_name)
+    return Image.fromarray(result)
 
 
 def make_portrait(analysis: AnalysisResponse, path: str) -> Image.Image:
     selfie = open_image(download_photo(analysis.photo_paths[0]))
-    portrait = retouched_portrait(selfie) or selfie
+    portrait = studio_version(selfie)
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(portrait))
     return portrait
 
