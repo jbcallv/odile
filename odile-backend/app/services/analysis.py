@@ -3,6 +3,7 @@ import json
 from app.catalog import catalog_for_prompt, product_colors, products_by_ids
 from app.clients import anthropic_client
 from app.config import get_settings
+from app.services.capacity import guarded
 from app.models import Finding, Look, LookColors, QuizAnswers, Report
 from app.prompts import REPORT_TOOL, SYSTEM_PROMPT, build_user_text
 from app.services.photos import image_block
@@ -11,14 +12,14 @@ from app.services.photos import image_block
 def request_report(photos: list[bytes], quiz: QuizAnswers) -> dict:
     content = [image_block(photo) for photo in photos]
     content.append({"type": "text", "text": build_user_text(quiz.model_dump(), catalog_for_prompt())})
-    message = anthropic_client().messages.create(
+    message = guarded(lambda: anthropic_client().messages.create(
         model=get_settings().anthropic_model,
         max_tokens=4000,
         system=SYSTEM_PROMPT,
         tools=[REPORT_TOOL],
         tool_choice={"type": "auto"},
         messages=[{"role": "user", "content": content}],
-    )
+    ))
     reports = [block.input for block in message.content if block.type == "tool_use"]
     if not reports:
         raise ValueError("The model did not return a report")

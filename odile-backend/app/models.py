@@ -132,7 +132,7 @@ class RegionRender(BaseModel):
     box: list[float]
 
 
-RenderStatus = Literal["done", "pending", "failed"]
+RenderStatus = Literal["done", "pending", "failed", "busy"]
 
 
 class RenderResponse(BaseModel):

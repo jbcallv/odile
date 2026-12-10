@@ -81,7 +81,7 @@
 			status[target.occasion] = previews[target.occasion] ? 'done' : 'failed';
 			if (previews[target.occasion] && !access.unlocked.includes(target.occasion)) access.unlocked = [...access.unlocked, target.occasion];
 		} catch (error) {
-			status[target.occasion] = error.status === 402 ? 'locked' : 'failed';
+			status[target.occasion] = error.status === 402 ? 'locked' : error.busy ? 'busy' : 'failed';
 			if (error.status === 402) access.unlocked = access.unlocked.filter((item) => item !== target.occasion);
 		}
 	}
@@ -96,6 +96,8 @@
 		const ready = access.unlocked[0];
 		return occasions.includes(asked) ? asked : (ready ?? occasions[0]);
 	}
+
+	const busyMessage = 'Odile is very busy right now. Nothing was used up, so try again in a few minutes.';
 
 	function loadingMessages(label) {
 		return ['Reading your features', 'Matching your shades', `Applying your ${label} look`, 'Blending in high resolution', 'Finishing the details'];
@@ -132,9 +134,9 @@
 		<LockedLook photoUrl={selfie} label={occasionLabel(occasion)} description={look?.description ?? ''} onunlock={() => (paywall = true)} />
 	{:else if preview}
 		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} beforeUrl={preview.beforeUrl} {labels} />
-	{:else if status[occasion] === 'failed'}
+	{:else if status[occasion] === 'failed' || status[occasion] === 'busy'}
 		<div class="failed">
-			<ErrorNote message="We couldn't finish this look. Please try again." />
+			<ErrorNote message={status[occasion] === 'busy' ? busyMessage : "We couldn't finish this look. Please try again."} />
 			<TextLink onclick={() => render(look, true)}>Try again</TextLink>
 		</div>
 	{:else}

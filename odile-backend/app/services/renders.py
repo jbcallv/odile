@@ -6,6 +6,7 @@ from app.catalog import products_by_ids
 from app.config import get_settings
 from app.models import AnalysisResponse, Look, RegionRender, RenderRequest, RenderResponse
 from app.services.imaging import encode_jpeg
+from app.services.capacity import has_capacity
 from app.services.jobs import job_state, start_job
 from app.services.look_pipeline import create_look
 from app.services.portrait import base_portrait, portrait_url
@@ -113,7 +114,12 @@ def render_look(user_id: str, analysis: AnalysisResponse, look: Look, request: R
     if cached:
         return to_response(user_id, request.analysis_id, request.occasion, "done", cached, look)
     key = job_key(request.analysis_id, request.occasion)
-    if job_state(key) == "failed" and not request.retry:
+    state = job_state(key)
+    if state == "pending":
+        return to_response(user_id, request.analysis_id, request.occasion, "pending", [])
+    if not has_capacity():
+        return to_response(user_id, request.analysis_id, request.occasion, "busy", [])
+    if state == "failed" and not request.retry:
         return to_response(user_id, request.analysis_id, request.occasion, "failed", [])
     start_job(key, lambda: make_look(user_id, analysis, look, request))
     return to_response(user_id, request.analysis_id, request.occasion, "pending", [])

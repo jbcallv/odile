@@ -5,6 +5,7 @@ from PIL import Image
 
 from app.clients import gemini_client
 from app.config import get_settings
+from app.services.capacity import guarded
 
 
 def image_part(image: Image.Image) -> types.Part:
@@ -28,9 +29,11 @@ def generate_image(
     contents = [image_part(source), prompt] if source else [prompt]
     size = image_size or settings.render_size
     image_config = types.ImageConfig(image_size=size, aspect_ratio=aspect_ratio) if aspect_ratio else types.ImageConfig(image_size=size)
-    response = gemini_client().models.generate_content(
-        model=settings.gemini_image_model,
-        contents=contents,
-        config=types.GenerateContentConfig(response_modalities=["IMAGE"], image_config=image_config),
+    response = guarded(
+        lambda: gemini_client().models.generate_content(
+            model=settings.gemini_image_model,
+            contents=contents,
+            config=types.GenerateContentConfig(response_modalities=["IMAGE"], image_config=image_config),
+        )
     )
     return first_image(response)

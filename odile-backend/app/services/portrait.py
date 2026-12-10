@@ -14,6 +14,7 @@ from app.services.imaging import encode_jpeg, open_image
 from app.services.photos import download_photo
 from app.services.storage import download_file, signed_url, upload_jpeg
 from app.services.studio import studio_portrait
+from app.services.capacity import OutOfCredits
 from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.portrait")
@@ -46,6 +47,8 @@ def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) 
     for attempt in range(1, ATTEMPTS + 1):
         try:
             result = generate_image(prompt, source, aspect_ratio=nearest_ratio(source), image_size=image_size)
+        except OutOfCredits:
+            raise
         except Exception:
             logger.exception("%s attempt %s failed", label, attempt)
             continue
@@ -85,6 +88,8 @@ def retouch_attempt(selfie: Image.Image, correction: str, attempt: int) -> tuple
     prompt = f"{PORTRAIT_PROMPT} Corrections from the last attempt: {correction}" if correction else PORTRAIT_PROMPT
     try:
         result = generate_image(prompt, selfie, aspect_ratio=PORTRAIT_RATIO, image_size=get_settings().portrait_size)
+    except OutOfCredits:
+        raise
     except Exception:
         logger.exception("portrait attempt %s failed", attempt)
         return None

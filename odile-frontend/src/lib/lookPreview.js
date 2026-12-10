@@ -38,6 +38,7 @@ async function cropsOf(fullUrl) {
 
 export async function lookPreview(analysisId, look, { retry = false, isActive = () => true, onCrops = () => {} } = {}) {
 	const render = await finishedRender(analysisId, look.occasion, retry, isActive);
+	if (render.status === 'busy') throw Object.assign(new Error('Busy'), { busy: true });
 	if (render.status !== 'done' || !render.full_url) return null;
 	cropsOf(render.full_url)
 		.then((crops) => onCrops(crops, render.full_url))

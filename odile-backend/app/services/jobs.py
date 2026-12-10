@@ -2,10 +2,13 @@ import logging
 import threading
 from collections.abc import Callable
 
+from app.services.capacity import OutOfCredits
+
 logger = logging.getLogger("odile.jobs")
 
 running: set[str] = set()
 failed: set[str] = set()
+paused: set[str] = set()
 guard = threading.Lock()
 
 
@@ -15,6 +18,8 @@ def job_state(key: str) -> str | None:
             return "pending"
         if key in failed:
             return "failed"
+        if key in paused:
+            return "busy"
     return None
 
 
@@ -40,14 +45,20 @@ def started_occasions(analysis_id: str) -> set[str]:
 
 
 def run_job(key: str, work: Callable[[], bool]) -> None:
+    out_of_credits = False
     try:
         succeeded = work()
+    except OutOfCredits:
+        logger.warning("job %s paused, model provider has no capacity", key)
+        succeeded, out_of_credits = False, True
     except Exception:
         logger.exception("job %s failed", key)
         succeeded = False
     with guard:
         running.discard(key)
-        if not succeeded:
+        if out_of_credits:
+            paused.add(key)
+        elif not succeeded:
             failed.add(key)
 
 
@@ -57,5 +68,6 @@ def start_job(key: str, work: Callable[[], bool]) -> bool:
             return False
         running.add(key)
         failed.discard(key)
+        paused.discard(key)
     threading.Thread(target=run_job, args=(key, work), daemon=True).start()
     return True
