@@ -102,6 +102,38 @@ SITE_SHOTS = {
         "aspect_ratio": "4:5",
         "prompt": f"{MODEL}, 23, in an ivory silk robe, holding her phone up to take a selfie by a tall sunlit window, seen from slightly behind her shoulder, her glowing face in soft profile, natural makeup, phone screen softly out of focus and blank, calm luxurious bedroom with plain walls.",
     },
+    "hero-lips-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty campaign portrait of {MODEL}, 22, fair skin with a few light freckles, long glossy chestnut waves, wearing a cool blue-based red satin lipstick, dewy skin and groomed brows, a soft confident smile, face turned slightly to her left with eyes to the camera, face centered in the frame, cream silk slip top. Plain solid warm ivory wall, soft flattering studio light.",
+    },
+    "hero-eyes-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty campaign portrait of {MODEL}, 24, deep brown skin, long sleek braids pulled back, wearing a warm bronze smoky eye with a fine winged liner, full lashes, glowing skin and a glossy nude lip, a warm smile, straight on to the camera, face centered in the frame, small gold earrings, black top. Plain solid warm taupe wall, soft flattering studio light.",
+    },
+    "hero-cheeks-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty campaign portrait of {MODEL}, 23, light olive skin, long dark hair, laughing softly with eyes closed while a makeup artist's hand sweeps a fluffy brush of peach blush high on her cheekbone, three-quarter view turned to her right, face centered in the frame, glowing skin and a glossy pink lip. Plain solid soft blush pink wall, soft flattering studio light.",
+    },
+    "capture-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 22, glowing natural makeup, holding her phone up at arm's length to take a selfie, seen from slightly behind her shoulder so her face shows in soft three-quarter profile, phone screen blank and softly out of focus, white ribbed tank top. Plain solid warm ivory wall, soft daylight.",
+    },
+    "reading-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Macro beauty close-up of the eye, brow and cheekbone of {MODEL}, 23, warm brown skin, a soft bronze shimmer on the lid, long lashes, brushed-up brow and a glowing highlight on the cheekbone, smooth luminous skin with real texture. Plain solid warm sand background, soft studio light.",
+    },
+    "looks-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Close crop from nose to collarbone of {MODEL}, 22, light olive skin, applying a glossy rose lipstick with a gentle half smile, her hand with a nude manicure holding the open lipstick bullet near her lips. Plain solid soft blush pink wall, soft flattering studio light.",
+    },
+    "designed-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty campaign portrait of {MODEL}, 24, light olive skin, dark hair in a sleek high bun, sheer glowing skin, soft rose blush high on the cheekbones and a satin berry lip, a soft smile, face turned slightly to her right looking past the camera, white silk top. Plain solid warm ivory wall, soft flattering studio light.",
+    },
+    "download-v3": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 23, warm golden-tan skin, sleek long dark hair, glowing night-out makeup, smiling at her phone held in both hands at chest height, phone screen blank and turned away from the camera, black satin cami, three-quarter turn to her left. Plain solid espresso brown wall, warm flattering studio light.",
+    },
     "grid-01": {
         "aspect_ratio": "4:5",
         "prompt": f"{MODEL}, 22, light olive skin, dark curtain-bang waves, natural glowing makeup, rosy balm, soft smile" + ". Natural look. " + RESULT.format(wall="warm ivory", top="white ribbed tank top"),
