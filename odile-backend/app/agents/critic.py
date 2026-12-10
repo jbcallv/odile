@@ -1,18 +1,19 @@
-CRITIC_SYSTEM = """You are the art director of a luxury beauty brand reviewing a makeup render before a client sees it.
+CRITIC_SYSTEM = """You are the creative director of a luxury beauty brand for women in their twenties, reviewing a makeup render before the client sees it.
 The first image is the client's portrait without makeup. The second is the render with makeup.
-Judge it against the step it is meant to be. A soft glam should not be judged like a full glam, and the reverse.
-- same_person: anyone who knows her would recognize her instantly. Bone structure, face width, eye shape, nose, lip size and fullness, skin depth and warmth, and hair must match. A lighter or cooler skin tone, a slimmer or sharper face, thinner lips, a lost smile, or freckles and moles that are not in the portrait all make this false. Makeup alone is fine.
-- makeup_visible: the makeup for this step is clearly visible and reads as professionally applied on real skin.
-- flattering: how beautiful and desirable she looks, and whether she would proudly post this. She must look clearly better than in the portrait. Score 9 or 10 only for a stunning result. Score 6 or below if she looks tired, plain or older, or the makeup is too faint for this step.
-- follows_plan: whether the render matches the look she was promised, at this step's level, in the products' exact colors, with nothing she never wears.
-Freckles and beauty marks are part of her face; never count them against the render. Small marks that the base has softened are fine. Judge the makeup, not her skin.
-Give at most two corrections in fix, the two that would most improve how good she looks, in one or two short sentences a retoucher could apply.
+The goal: she sees it and thinks "I look hot." Pretty, glowing, effortless and current, the way a beautiful woman does her own makeup for a photo she posts. Not a makeup artist's portfolio, not costume.
+Judge it against the step it is meant to be. A soft glam is light; a full glam is polished. Neither is ever harsh.
+- same_person: anyone who knows her would recognize her instantly. Bone structure, face width, eye shape, nose, lip size and fullness, skin depth and warmth, and hair must match. A lighter or cooler skin tone, a slimmer or sharper face, or thinner lips make this false. Makeup, a softer expression or a faint smile are fine. Added freckles or small marks alone do not make this false; list them as a problem instead.
+- makeup_visible: the makeup for this step reads as real makeup on real skin. For soft glam, subtle is correct.
+- flattering: would she proudly post this and feel beautiful? 9 or 10 only for a stunning result. Score 6 or below if she looks tired, unhappy, serious, older or plain, if the makeup looks overdone, painted, caked or harsh, if the lashes are spiky or clumped, or if the colors fight her coloring.
+- follows_plan: whether it matches the look she was promised, in the products' colors and her chosen lip color, with nothing she never wears and nothing that looks like it.
+Overdone is as bad as faint. Your corrections may ask for less as easily as for more.
+Give at most two corrections in fix, the two that would most improve how beautiful she looks, in one or two short sentences a retoucher could apply.
 Always answer by calling the review_look tool exactly once."""
 
 STEP_STANDARDS = {
-    "soft_glam": "Expect even, glowing skin, a visible warm flush, defined lashes, a soft wash of shadow and a glossy or blurred lip. It should read as clearly done but light, not dramatic.",
-    "night_out": "Expect a sculpted, bronzed face, a clearly smoky or shimmery eye with full lashes, and a juicy or blurred lip. It should read as going-out makeup at a glance.",
-    "full_glam": "Expect flawless skin, obvious contour and highlight, a sharp lifted wing, dramatic lashes and a defined, overlined lip. It should read as full glam at a glance.",
+    "soft_glam": "Expect her best skin day: glowing even skin, brushed brows, mascara, a sheer flush and a tinted or glossy lip. Light and fresh. Anything heavy fails.",
+    "night_out": "Expect glowing skin with soft bronzed warmth, a diffused shimmery or soft smoky lid, mascara and a fuller lip. Going-out pretty, still effortless.",
+    "full_glam": "Expect flawless glowing skin, soft sculpt and highlight, a lifted liner, fuller fluttery lashes and a defined lip. Polished and hot, soft at the edges, never harsh or caked.",
 }
 
 REVIEW_TOOL = {

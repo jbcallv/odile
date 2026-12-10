@@ -16,10 +16,22 @@ EXPRESSION = (
 )
 
 LOOK_MOODS = {
-    "soft_glam": "She can look a touch more relaxed and pleased with herself.",
-    "night_out": "She can look a touch more confident, with a slightly softer, sultrier gaze.",
-    "full_glam": "She can look a touch more confident and self-assured.",
+    "soft_glam": "fresh, relaxed and quietly happy",
+    "night_out": "confident and glowing, with a soft, warm gaze",
+    "full_glam": "confident, radiant and self-assured",
 }
+
+LOOK_EXPRESSION = (
+    "She looks like she feels beautiful: her face relaxed, her eyes bright, open and awake, never tired or heavy-lidded, "
+    "with a soft, natural, pleased expression. If she is smiling, keep her smile. If her face is neutral, let it soften into the faintest closed-mouth smile "
+    "that reaches her eyes, small enough that she still looks like herself. Never a frown, a pout or a blank stare."
+)
+
+LOOK_FINISH = (
+    "The makeup is the kind a beautiful woman does herself for a photo she would post: soft, blended and expensive-looking, never painted, caked, harsh or theatrical. "
+    "Skin first: her skin looks like her best skin day, even and glowing with real texture, redness and dark circles quietly gone. "
+    "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking."
+)
 
 PORTRAIT_PROMPT = (
     "Turn this phone selfie into a high-end beauty campaign portrait of the same person, as if she sat for a professional photographer "
@@ -74,15 +86,12 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     changes = change_list(plan.get("visible_changes"))
     if not changes:
         return detailed_makeup_prompt(occasion, plan, correction)
-    fix = f"Last time this was too faint, so push it further: {correction} " if correction else ""
-    colors = f"Use these exact product colors: {plan['colors']} " if plan.get("colors") else ""
+    notes = f"Art director's notes on the last try: {correction} " if correction else ""
+    colors = f"Product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
-        f"Retouch this photo to show her wearing professionally applied {name} makeup. "
-        "Every change below must be obvious when the before and after are side by side: "
-        + " ".join(f"{index}. {change}" for index, change in enumerate(changes, start=1))
-        + f" {colors}{fix}"
-        "Skin looks even and luminous. "
-        f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} "
+        f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
+        "In the after photo: " + " ".join(changes) + f" {colors}{notes}"
+        f"{LOOK_FINISH} {LOOK_EXPRESSION} "
         "Keep the pose, framing, background and lighting. "
         f"{IDENTITY}"
     )
@@ -94,17 +103,11 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
     avoid = plan.get("avoid") or []
     lead = f"Lead with: {plan['focus']} " if plan.get("focus") else ""
     avoid_text = f"Avoid: {'; '.join(avoid if isinstance(avoid, list) else [str(avoid)])}. " if avoid else ""
-    fix = f"Corrections from the art director: {correction} " if correction else ""
+    fix = f"Art director's notes on the last try: {correction} " if correction else ""
     return (
-        f"Apply this {name} makeup, designed for her by a senior makeup artist, at intensity {intensity} of 5. "
-        f"{lead}{plan_text(plan)} {('Use these exact product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
-        "This is the after photo of a makeover: she must look clearly more beautiful, polished and desirable than before, "
-        "like the cover of a beauty campaign she would proudly post. "
-        "Apply the makeup fully and visibly; under-applied makeup is the most common failure. "
-        "The base evens and brightens the skin so it looks luminous and even. "
-        "Eyes look bright and awake with full, defined lashes. Blush, bronzer and highlight are clearly visible and blended. "
-        "Lips are crisp, even and fully colored. "
-        f"Keep her own expression and mouth shape, and keep a smile if she is smiling; {LOOK_MOODS.get(occasion, '').lower()} "
+        f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup at intensity {intensity} of 5, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
+        f"{lead}{plan_text(plan)} {('Product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
+        f"{LOOK_FINISH} {LOOK_EXPRESSION} "
         "Keep the pose, camera angle, framing, background and lighting as they are. "
         f"{IDENTITY}"
     )

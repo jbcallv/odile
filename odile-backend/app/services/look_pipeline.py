@@ -18,9 +18,6 @@ logger = logging.getLogger("odile.pipeline")
 
 MAX_ATTEMPTS = 3
 SHOWABLE_SCORE = 7
-PUSH_HARDER = "The last render was too faint. Apply every step about twice as strongly so each one is obvious at first glance."
-
-
 CATEGORIES = ("eyes", "cheeks", "lips")
 
 
@@ -90,7 +87,7 @@ def attempts(portrait: Image.Image, look: Look, quiz: dict, plan: dict, correcti
 
 def strongest_fix(candidates: list[tuple[bytes, dict, str]]) -> str:
     best = max(candidates, key=lambda item: review_rank(item[1]))
-    return f"{first_sentences(best[1].get('fix', ''), 2)} {PUSH_HARDER}".strip()
+    return first_sentences(best[1].get("fix", ""), 2)
 
 
 def first_sentences(text: str, count: int) -> str:
