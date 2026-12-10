@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from app.auth import current_user_id
 from app.models import LookAccess, RenderRequest, RenderResponse
 from app.services.analyses_store import analysis_for_user
-from app.services.renders import find_look, render_look
+from app.services.renders import find_look, render_look, start_portrait
 from app.services.trial import look_access, look_is_locked
 
 router = APIRouter(prefix="/renders", tags=["renders"])
@@ -24,6 +24,10 @@ def create_render(request: RenderRequest, user_id: str = Depends(current_user_id
 
 @router.get("/{analysis_id}", response_model=LookAccess)
 def read_access(analysis_id: str, user_id: str = Depends(current_user_id)) -> LookAccess:
-    if analysis_for_user(analysis_id, user_id) is None:
+    analysis = analysis_for_user(analysis_id, user_id)
+    if analysis is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Analysis not found")
-    return look_access(user_id, analysis_id)
+    access = look_access(user_id, analysis_id)
+    if access.portrait_url is None:
+        start_portrait(user_id, analysis)
+    return access
