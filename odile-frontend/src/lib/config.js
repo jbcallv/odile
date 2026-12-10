@@ -3,6 +3,7 @@ import { PUBLIC_API_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } 
 export const config = {
 	oauthProviders: [],
 	contactEmail: 'sales@eximotech.com',
+	instagramUrl: 'https://www.instagram.com/hello.odile/',
 	legalUpdated: 'December 10, 2026',
 	apiUrl: PUBLIC_API_URL,
 	supabaseUrl: PUBLIC_SUPABASE_URL,

@@ -1,4 +1,5 @@
 <script>
+	import { config } from '$lib/config.js';
 	import AppStoreButton from '$lib/components/AppStoreButton.svelte';
 	import ArtistCard from '$lib/components/ArtistCard.svelte';
 	import Hero from '$lib/components/Hero.svelte';
@@ -92,7 +93,7 @@
 
 <footer class="wrap section footer">
 	<Wordmark size={40} />
-	<span class="footer-links label"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© 2026 Odile</span></span>
+	<span class="footer-links label"><a href={config.instagramUrl} target="_blank" rel="noopener">Instagram</a><a href={`mailto:${config.contactEmail}`}>Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© 2026 Odile</span></span>
 </footer>
 
 <style>
@@ -176,7 +177,9 @@
 	}
 	.footer-links {
 		display: flex;
-		gap: 20px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 12px 20px;
 	}
 	.footer-links a {
 		color: inherit;
@@ -186,6 +189,7 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-end;
+		gap: 24px;
 		padding-bottom: 48px;
 	}
 	.artists-head {
