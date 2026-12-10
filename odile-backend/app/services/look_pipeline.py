@@ -43,8 +43,8 @@ def best_render(portrait: Image.Image, occasion: str, plan: dict) -> tuple[Image
         candidates.append((render, verdict))
         if passes(verdict):
             break
-        correction = verdict["fix"]
-    acceptable = [item for item in candidates if item[1]["same_person"]]
+        correction = verdict.get("fix", "")
+    acceptable = [item for item in candidates if item[1].get("same_person")]
     if not acceptable:
         return None, None
     return max(acceptable, key=lambda item: review_rank(item[1]))

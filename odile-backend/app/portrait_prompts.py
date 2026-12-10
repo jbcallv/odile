@@ -32,14 +32,24 @@ OCCASION_NAMES = {
 }
 
 
+PLAN_PARTS = ("base", "brows", "eyes", "cheeks", "lips")
+DEFAULT_INTENSITY = {"natural": 2, "night_out": 3, "baddie": 5}
+
+
+def plan_text(plan: dict) -> str:
+    return " ".join(f"{part.capitalize()}: {plan[part]}" for part in PLAN_PARTS if plan.get(part))
+
+
 def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
-    avoid = "; ".join(plan["avoid"])
-    fix = f" Corrections from the art director: {correction}" if correction else ""
+    name = OCCASION_NAMES[occasion]
+    intensity = plan.get("intensity") or DEFAULT_INTENSITY.get(occasion, 3)
+    avoid = plan.get("avoid") or []
+    lead = f"Lead with: {plan['focus']} " if plan.get("focus") else ""
+    avoid_text = f"Avoid: {'; '.join(avoid if isinstance(avoid, list) else [str(avoid)])}. " if avoid else ""
+    fix = f"Corrections from the art director: {correction} " if correction else ""
     return (
-        f"Apply this {OCCASION_NAMES[occasion]} makeup, designed for her by a senior makeup artist, at intensity {plan['intensity']} of 5. "
-        f"Lead with: {plan['focus']} "
-        f"Base: {plan['base']} Brows: {plan['brows']} Eyes: {plan['eyes']} Cheeks: {plan['cheeks']} Lips: {plan['lips']} "
-        f"Avoid: {avoid}.{fix} "
+        f"Apply this {name} makeup, designed for her by a senior makeup artist, at intensity {intensity} of 5. "
+        f"{lead}{plan_text(plan)} {avoid_text}{fix}"
         "The makeup must be clearly visible and look professionally applied on real skin, like a high-resolution beauty photograph. "
         "Keep her expression exactly as it is. "
         f"{KEEP_FRAME} {IDENTITY}"

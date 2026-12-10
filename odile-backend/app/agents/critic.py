@@ -29,11 +29,11 @@ PASSING_SCORE = 7
 
 
 def passes(review: dict) -> bool:
-    return review["same_person"] and review["makeup_visible"] and review["flattering"] >= PASSING_SCORE
+    return bool(review.get("same_person")) and bool(review.get("makeup_visible")) and review.get("flattering", 0) >= PASSING_SCORE
 
 
 def review_rank(review: dict) -> tuple:
-    return (review["same_person"], review["makeup_visible"], review["flattering"], review["follows_plan"])
+    return (bool(review.get("same_person")), bool(review.get("makeup_visible")), review.get("flattering", 0), review.get("follows_plan", 0))
 
 PORTRAIT_CRITIC_SYSTEM = """You check a studio retouch of a client's selfie before they see it.
 The first image is the original selfie. The second is the retouch, which should be a sharper, studio-lit version on a plain wall.
@@ -61,4 +61,4 @@ PASSING_IDENTITY = 8
 
 
 def retouch_passes(review: dict) -> bool:
-    return review["same_person"] and review["identity"] >= PASSING_IDENTITY
+    return bool(review.get("same_person")) and review.get("identity", 0) >= PASSING_IDENTITY

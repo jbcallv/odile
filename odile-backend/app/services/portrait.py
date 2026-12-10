@@ -106,11 +106,11 @@ def retouched_portrait(selfie: Image.Image) -> Image.Image | None:
         candidates.append(outcome)
         if retouch_passes(outcome[1]):
             break
-        correction = outcome[1]["fix"]
-    recognizable = [item for item in candidates if item[1]["same_person"]]
+        correction = outcome[1].get("fix", "")
+    recognizable = [item for item in candidates if item[1].get("same_person")]
     if not recognizable:
         return None
-    return max(recognizable, key=lambda item: item[1]["identity"])[0]
+    return max(recognizable, key=lambda item: item[1].get("identity", 0))[0]
 
 
 def make_portrait(analysis: AnalysisResponse, path: str) -> Image.Image:
