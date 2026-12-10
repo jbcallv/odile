@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     gemini_image_model: str = "gemini-3-pro-image"
     render_size: str = "2K"
     portrait_size: str = "2K"
-    look_size: str = "2K"
+    look_size: str = "4K"
     likeness_limit: float = 38.0
     render_version: int = 10
     trial_enforced: bool = True

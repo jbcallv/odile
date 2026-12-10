@@ -1,5 +1,5 @@
 import logging
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
 
 from PIL import Image
 
@@ -15,7 +15,7 @@ from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.pipeline")
 
-PARALLEL_ATTEMPTS = 2
+FIRST_ATTEMPTS = 2
 CORRECTION_ROUNDS = 2
 SHOWABLE_SCORE = 7
 PUSH_HARDER = "The last render was too faint. Apply every step about twice as strongly so each one is obvious at first glance."
@@ -56,10 +56,14 @@ def attempt(portrait: Image.Image, look: Look, quiz: dict, plan: dict, correctio
     return encoded, verdict, correction
 
 
-def attempts(portrait: Image.Image, look: Look, quiz: dict, plan: dict, corrections: list[str]) -> list[tuple[bytes, dict, str]]:
-    with ThreadPoolExecutor(max_workers=len(corrections)) as pool:
-        results = list(pool.map(lambda correction: attempt(portrait, look, quiz, plan, correction), corrections))
-    return [result for result in results if result]
+def attempts(portrait: Image.Image, look: Look, quiz: dict, plan: dict, corrections: list[str], keep: Callable[[tuple, int], None], done: int) -> list[tuple[bytes, dict, str]]:
+    results = []
+    for correction in corrections:
+        result = attempt(portrait, look, quiz, plan, correction)
+        if result:
+            results.append(result)
+            keep(result, done + len(results))
+    return results
 
 
 def strongest_fix(candidates: list[tuple[bytes, dict, str]]) -> str:
@@ -67,27 +71,23 @@ def strongest_fix(candidates: list[tuple[bytes, dict, str]]) -> str:
     return f"{best[1].get('fix', '')} {PUSH_HARDER}".strip()
 
 
-def best_render(portrait: Image.Image, look: Look, quiz: dict, plan: dict) -> tuple[Image.Image | None, dict | None, list[dict]]:
-    candidates = attempts(portrait, look, quiz, plan, [""] * PARALLEL_ATTEMPTS)
+def best_render(portrait: Image.Image, look: Look, quiz: dict, plan: dict, keep: Callable[[tuple, int], None]) -> tuple[Image.Image | None, dict | None, int | None]:
+    candidates = attempts(portrait, look, quiz, plan, [""] * FIRST_ATTEMPTS, keep, 0)
     for _ in range(CORRECTION_ROUNDS):
         if any(passes(item[1]) for item in candidates):
             break
         correction = strongest_fix(candidates) if candidates else PUSH_HARDER
-        candidates += attempts(portrait, look, quiz, plan, [correction])
+        candidates += attempts(portrait, look, quiz, plan, [correction], keep, len(candidates))
     same_person = [item for item in candidates if item[1].get("same_person")]
     showable = [item for item in same_person if item[1].get("flattering", 0) >= SHOWABLE_SCORE] or same_person
-    chosen = max(showable, key=lambda item: review_rank(item[1])) if showable else None
-    history = [
-        {"attempt": number, "image": item[0], "review": item[1], "correction": item[2], "shown": item is chosen}
-        for number, item in enumerate(candidates, start=1)
-    ]
-    if chosen is None:
-        return None, None, history
-    return open_image(chosen[0]), chosen[1], history
+    if not showable:
+        return None, None, None
+    chosen = max(showable, key=lambda item: review_rank(item[1]))
+    return open_image(chosen[0]), chosen[1], candidates.index(chosen) + 1
 
 
-def create_look(portrait: Image.Image, analysis: AnalysisResponse, look: Look) -> tuple[Image.Image | None, dict, list[dict]]:
+def create_look(portrait: Image.Image, analysis: AnalysisResponse, look: Look, keep: Callable[[tuple, int, dict], None]) -> tuple[Image.Image | None, dict, int | None]:
     plan = design_plan(portrait, analysis, look)
     logger.warning("look %s plan %s", look.occasion, plan)
-    render, verdict, history = best_render(portrait, look, analysis.quiz.model_dump(), plan)
-    return render, {"plan": plan, "review": verdict}, history
+    render, verdict, shown = best_render(portrait, look, analysis.quiz.model_dump(), plan, lambda result, number: keep(result, number, plan))
+    return render, {"plan": plan, "review": verdict}, shown

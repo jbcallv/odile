@@ -57,6 +57,19 @@ def saved_full_renders(analysis_id: str) -> list[dict]:
     return result.data
 
 
+def mark_attempt_shown(analysis_id: str, occasion: str, attempt: int, run_tag: str) -> None:
+    (
+        supabase_client()
+        .table("render_attempts")
+        .update({"shown": True})
+        .eq("analysis_id", analysis_id)
+        .eq("occasion", occasion)
+        .eq("attempt", attempt)
+        .like("path", f"%{run_tag}%")
+        .execute()
+    )
+
+
 def save_attempt(user_id: str, analysis_id: str, occasion: str, entry: dict, path: str, plan: dict) -> None:
     row = {
         "user_id": user_id,
@@ -68,6 +81,6 @@ def save_attempt(user_id: str, analysis_id: str, occasion: str, entry: dict, pat
         "correction": entry["correction"] or None,
         "plan": plan,
         "review": entry["review"],
-        "shown": entry["shown"],
+        "shown": False,
     }
     supabase_client().table("render_attempts").insert(row).execute()
