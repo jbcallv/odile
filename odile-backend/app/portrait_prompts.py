@@ -19,31 +19,24 @@ PORTRAIT_PROMPT = (
     f"{IDENTITY}"
 )
 
-LOOK_STYLES = {
-    "natural": (
-        "a natural look: a sheer, fresh, glowing base that still shows her skin, a soft flush of blush in {cheeks} on the apples of the cheeks, "
-        "a barely-there wash of {eyes} on the lids with softly defined lashes, groomed brows, and a sheer tinted balm in {lips} with a soft sheen."
-    ),
-    "night_out": (
-        "a hot night-out look: a luminous base, shimmery softly smoked lids in {eyes} deepened at the outer corners, defined dark lashes, "
-        "warm bronzer under the cheekbones with blush in {cheeks} high on the cheeks and a glowing highlight on the cheekbones, "
-        "and a juicy, glossy lip in {lips}."
-    ),
-    "baddie": (
-        "full baddie glam: a flawless but real-looking base, a snatched contour under the cheekbones, blush in {cheeks} and a bright highlight "
-        "on the cheekbones, a smoky lid in {eyes} with a deep outer corner, a sharp black winged liner and full dark lashes, "
-        "sculpted brows, and a defined, very slightly overlined lip in {lips}."
-    ),
+OCCASION_NAMES = {
+    "natural": "natural",
+    "night_out": "night out",
+    "baddie": "full baddie glam",
+    "everyday": "natural",
+    "evening": "night out",
+    "editorial": "full baddie glam",
 }
 
-LEGACY_OCCASIONS = {"everyday": "natural", "evening": "night_out", "editorial": "baddie"}
 
-
-def look_prompt(occasion: str, colors: dict, product_names: list[str]) -> str:
-    style = LOOK_STYLES[LEGACY_OCCASIONS.get(occasion, occasion)].format(**colors)
-    products = f" Use the look of these products: {', '.join(product_names)}." if product_names else ""
+def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
+    avoid = "; ".join(plan["avoid"])
+    fix = f" Corrections from the art director: {correction}" if correction else ""
     return (
-        f"Apply professional makeup to her face: {style}{products} "
+        f"Apply this {OCCASION_NAMES[occasion]} makeup, designed for her by a senior makeup artist, at intensity {plan['intensity']} of 5. "
+        f"Lead with: {plan['focus']} "
+        f"Base: {plan['base']} Brows: {plan['brows']} Eyes: {plan['eyes']} Cheeks: {plan['cheeks']} Lips: {plan['lips']} "
+        f"Avoid: {avoid}.{fix} "
         "The makeup must be clearly visible and look professionally applied on real skin, like a high-resolution beauty photograph. "
         "Keep her expression exactly as it is. "
         f"{KEEP_FRAME} {IDENTITY}"

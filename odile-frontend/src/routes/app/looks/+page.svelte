@@ -79,7 +79,7 @@
 		</div>
 	{:else}
 		{#key occasion}
-			<LoadingScene title="Your <em>{occasionLabel(occasion ?? '')}</em> look" messages={loadingMessages(occasionLabel(occasion ?? ''))} expectedSeconds={65} />
+			<LoadingScene title="Your <em>{occasionLabel(occasion ?? '')}</em> look" messages={loadingMessages(occasionLabel(occasion ?? ''))} expectedSeconds={90} />
 		{/key}
 	{/if}
 	{#if look}

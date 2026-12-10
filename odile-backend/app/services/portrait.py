@@ -5,8 +5,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 from app.config import get_settings
-from app.models import AnalysisResponse, Look
-from app.portrait_prompts import PORTRAIT_PROMPT, look_prompt
+from app.models import AnalysisResponse
+from app.portrait_prompts import PORTRAIT_PROMPT
 from app.services.gemini import generate_image
 from app.services.imaging import encode_jpeg, open_image
 from app.services.photos import download_photo
@@ -93,11 +93,3 @@ def base_portrait(user_id: str, analysis: AnalysisResponse) -> Image.Image:
     with lock:
         return saved_portrait(path) or make_portrait(analysis, path)
 
-
-def product_names(look: Look) -> list[str]:
-    return [f"{product.brand} {product.name} in {product.shade}" for product in look.products]
-
-
-def made_up_portrait(portrait: Image.Image, look: Look) -> Image.Image | None:
-    prompt = look_prompt(look.occasion, look.colors.model_dump(), product_names(look))
-    return checked_edit(prompt, portrait, get_settings().look_size, f"look {look.occasion}")

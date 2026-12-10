@@ -3,7 +3,8 @@ import gc
 from app.config import get_settings
 from app.models import AnalysisResponse, Look, RegionRender, RenderRequest, RenderResponse
 from app.services.imaging import encode_jpeg
-from app.services.portrait import base_portrait, made_up_portrait
+from app.services.look_pipeline import create_look
+from app.services.portrait import base_portrait
 from app.services.renders_store import save_render, saved_renders
 from app.services.storage import signed_url, upload_jpeg
 
@@ -27,20 +28,20 @@ def to_response(occasion: str, rows: list[dict]) -> RenderResponse:
     return RenderResponse(occasion=occasion, full_url=signed_url(bucket, full["path"]) if full else None, regions=regions)
 
 
-def store_render(user_id: str, request: RenderRequest, region: str, image, box) -> None:
+def store_render(user_id: str, request: RenderRequest, region: str, image, box, details: dict | None = None) -> None:
     path = render_path(user_id, request.analysis_id, request.occasion, region)
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(image))
-    save_render(user_id, request.analysis_id, request.occasion, region, path, box)
+    save_render(user_id, request.analysis_id, request.occasion, region, path, box, details)
 
 
 def render_look(user_id: str, analysis: AnalysisResponse, look: Look, request: RenderRequest) -> RenderResponse:
     cached = saved_renders(request.analysis_id, request.occasion)
     if cached:
         return to_response(request.occasion, cached)
-    made_up = made_up_portrait(base_portrait(user_id, analysis), look)
+    made_up, details = create_look(base_portrait(user_id, analysis), analysis, look)
     if made_up is None:
         return RenderResponse(occasion=request.occasion, full_url=None, regions=[])
-    store_render(user_id, request, "full", made_up, None)
+    store_render(user_id, request, "full", made_up, None, details)
     del made_up
     gc.collect()
     return to_response(request.occasion, saved_renders(request.analysis_id, request.occasion))

@@ -6,9 +6,8 @@ import { loadImage } from '$lib/images.js';
 
 const regionOrder = ['lips', 'eyes', 'cheeks'];
 
-async function whiteUrl(source) {
-	const canvas = await onWhite(source).catch(() => null);
-	return canvas ? canvas.toDataURL('image/jpeg', 0.92) : null;
+async function whiteCanvas(source) {
+	return (await onWhite(source).catch(() => null)) ?? source;
 }
 
 function previewFrom(canvas, face) {
@@ -19,6 +18,7 @@ export async function refinedPreview(analysisId, face, look) {
 	const renders = await requestRenders(analysisId, look.occasion, face.regions);
 	if (!renders.full_url) return null;
 	const madeUp = await prepareFace(renders.full_url);
-	const image = madeUp?.image ?? (await loadImage(renders.full_url));
-	return { fullUrl: (await whiteUrl(image)) ?? renders.full_url, crops: madeUp ? previewFrom(image, madeUp) : [] };
+	const source = await whiteCanvas(madeUp?.image ?? (await loadImage(renders.full_url)));
+	const fullUrl = source.toDataURL ? source.toDataURL('image/jpeg', 0.92) : renders.full_url;
+	return { fullUrl, crops: madeUp ? previewFrom(source, madeUp) : [] };
 }

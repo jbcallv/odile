@@ -15,7 +15,9 @@ def saved_renders(analysis_id: str, occasion: str) -> list[dict]:
     return result.data
 
 
-def save_render(user_id: str, analysis_id: str, occasion: str, region: str, path: str, box: list[float] | None) -> None:
+def save_render(
+    user_id: str, analysis_id: str, occasion: str, region: str, path: str, box: list[float] | None, details: dict | None = None
+) -> None:
     row = {
         "user_id": user_id,
         "analysis_id": analysis_id,
@@ -24,5 +26,19 @@ def save_render(user_id: str, analysis_id: str, occasion: str, region: str, path
         "path": path,
         "box": box,
         "version": get_settings().render_version,
+        "details": details,
     }
     supabase_client().table("look_renders").upsert(row, on_conflict="analysis_id,occasion,region").execute()
+
+
+def rendered_occasions(analysis_id: str) -> set[str]:
+    result = (
+        supabase_client()
+        .table("look_renders")
+        .select("occasion")
+        .eq("analysis_id", analysis_id)
+        .eq("region", "full")
+        .eq("version", get_settings().render_version)
+        .execute()
+    )
+    return {row["occasion"] for row in result.data}

@@ -17,8 +17,8 @@
 	const views = $derived([{ key: 'full', box: [0, 0, 1, 1] }, ...crops]);
 	const target = $derived(views[zoomIndex] ?? views[0]);
 	const scale = $derived(1 / target.box[2]);
-	const originX = $derived(target.box[2] < 1 ? (target.box[0] / (1 - target.box[2])) * 100 : 50);
-	const originY = $derived(target.box[3] < 1 ? (target.box[1] / (1 - target.box[3])) * 100 : 50);
+	const shiftX = $derived(-target.box[0] * scale * 100);
+	const shiftY = $derived(-target.box[1] * scale * 100);
 
 	function clearTimers() {
 		timers.forEach(clearTimeout);
@@ -58,8 +58,7 @@
 			src={fullUrl}
 			alt="Your face with the look applied"
 			draggable="false"
-			style:transform-origin="{originX}% {originY}%"
-			style:transform="scale({scale})"
+			style:transform="translate({shiftX}%, {shiftY}%) scale({scale})"
 			style:transition-duration="{zoomDuration}ms"
 		/>
 		{#each crops as crop, cropIndex (crop.key)}
@@ -100,8 +99,10 @@
 		object-fit: cover;
 	}
 	.full {
-		transition-property: transform, transform-origin;
+		transform-origin: 0 0;
+		transition-property: transform;
 		transition-timing-function: var(--ease);
+		will-change: transform;
 	}
 	.crop {
 		opacity: 0;
