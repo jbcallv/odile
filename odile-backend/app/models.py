@@ -35,9 +35,9 @@ class Finding(BaseModel):
 
 
 class LookColors(BaseModel):
-    lips: str
-    cheeks: str
-    eyes: str
+    lips: str = "#B5736A"
+    cheeks: str = "#D9887A"
+    eyes: str = "#B48477"
 
 
 class Product(BaseModel):

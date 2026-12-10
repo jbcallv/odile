@@ -36,13 +36,13 @@ def structured(value):
 
 def build_look(raw_look: dict) -> Look:
     raw_look = structured(raw_look)
-    products = products_by_ids(structured(raw_look["product_ids"]))
-    colors = {**structured(raw_look["colors"]), **product_colors(products)}
+    products = products_by_ids(structured(raw_look.get("product_ids")) or [])
+    colors = {**(structured(raw_look.get("colors")) or {}), **product_colors(products)}
     return Look(
         occasion=raw_look["occasion"],
         name=raw_look["name"],
         description=raw_look["description"],
-        steps=raw_look["steps"],
+        steps=structured(raw_look.get("steps")) or [],
         colors=LookColors(**colors),
         products=products,
     )
