@@ -34,3 +34,31 @@ def passes(review: dict) -> bool:
 
 def review_rank(review: dict) -> tuple:
     return (review["same_person"], review["makeup_visible"], review["flattering"], review["follows_plan"])
+
+PORTRAIT_CRITIC_SYSTEM = """You check a studio retouch of a client's selfie before they see it.
+The first image is the original selfie. The second is the retouch, which should be a sharper, studio-lit version on a plain wall.
+A new background, better lighting, sharper detail and a slightly straighter head are expected.
+Judge only whether the person is still unmistakably the same: face shape, features, skin tone, marks, hair and clothing.
+Score identity from 1 (a different person) to 10 (identical). Small drift that a friend would never notice scores 8 or more.
+Always answer by calling the review_retouch tool exactly once."""
+
+RETOUCH_TOOL = {
+    "name": "review_retouch",
+    "description": "Review of one portrait retouch.",
+    "input_schema": {
+        "type": "object",
+        "required": ["same_person", "identity", "problems", "fix"],
+        "properties": {
+            "same_person": {"type": "boolean"},
+            "identity": {"type": "integer", "minimum": 1, "maximum": 10},
+            "problems": {"type": "array", "items": {"type": "string"}},
+            "fix": {"type": "string"},
+        },
+    },
+}
+
+PASSING_IDENTITY = 8
+
+
+def retouch_passes(review: dict) -> bool:
+    return review["same_person"] and review["identity"] >= PASSING_IDENTITY

@@ -4,20 +4,24 @@ import threading
 import numpy as np
 from PIL import Image, ImageFilter
 
+from app.agents.critic import PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, retouch_passes
 from app.config import get_settings
 from app.models import AnalysisResponse
+from app.portrait_prompts import PORTRAIT_PROMPT
 from app.services.gemini import generate_image
 from app.services.heavy import heavy_image_work
 from app.services.imaging import encode_jpeg, open_image
 from app.services.photos import download_photo
 from app.services.storage import download_file, signed_url, upload_jpeg
 from app.services.studio import studio_portrait
+from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.portrait")
 
 RATIOS = {"1:1": 1, "2:3": 2 / 3, "3:2": 3 / 2, "3:4": 3 / 4, "4:3": 4 / 3, "4:5": 4 / 5, "5:4": 5 / 4, "9:16": 9 / 16, "16:9": 16 / 9}
 LIKENESS_EDGE = 128
 ATTEMPTS = 2
+PORTRAIT_RATIO = "3:4"
 portrait_locks: dict[str, threading.Lock] = {}
 
 
@@ -73,9 +77,45 @@ def studio_version(selfie: Image.Image) -> Image.Image:
     return Image.fromarray(result)
 
 
+def retouch_review(selfie: Image.Image, portrait: Image.Image) -> dict:
+    return ask_with_tool(PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, [selfie, portrait], "Compare the retouch with the original selfie.")
+
+
+def retouch_attempt(selfie: Image.Image, correction: str, attempt: int) -> tuple[Image.Image, dict] | None:
+    prompt = f"{PORTRAIT_PROMPT} Corrections from the last attempt: {correction}" if correction else PORTRAIT_PROMPT
+    try:
+        result = generate_image(prompt, selfie, aspect_ratio=PORTRAIT_RATIO, image_size=get_settings().portrait_size)
+    except Exception:
+        logger.exception("portrait attempt %s failed", attempt)
+        return None
+    if result is None:
+        logger.warning("portrait attempt %s returned no image", attempt)
+        return None
+    review = retouch_review(selfie, result)
+    logger.warning("portrait attempt %s review %s", attempt, review)
+    return result, review
+
+
+def retouched_portrait(selfie: Image.Image) -> Image.Image | None:
+    candidates = []
+    correction = ""
+    for attempt in range(1, ATTEMPTS + 1):
+        outcome = retouch_attempt(selfie, correction, attempt)
+        if outcome is None:
+            continue
+        candidates.append(outcome)
+        if retouch_passes(outcome[1]):
+            break
+        correction = outcome[1]["fix"]
+    recognizable = [item for item in candidates if item[1]["same_person"]]
+    if not recognizable:
+        return None
+    return max(recognizable, key=lambda item: item[1]["identity"])[0]
+
+
 def make_portrait(analysis: AnalysisResponse, path: str) -> Image.Image:
     selfie = open_image(download_photo(analysis.photo_paths[0]))
-    portrait = studio_version(selfie)
+    portrait = retouched_portrait(selfie) or studio_version(selfie)
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(portrait))
     return portrait
 
