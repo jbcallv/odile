@@ -1,20 +1,20 @@
 export const siteLooks = [
 	{
 		name: 'look-everyday-v2',
-		title: 'Everyday',
-		text: 'Sheer skin, a pink cream flush, a rose balm.',
-		alt: 'A woman in an everyday look with sheer skin and pink blush'
+		title: 'Natural',
+		text: 'Fresh skin, a pink flush, a glossy rose lip.',
+		alt: 'A smiling woman in a natural look with glowing skin and a rose lip'
 	},
 	{
-		name: 'look-evening-v2',
-		title: 'Evening',
-		text: 'Softly smoked charcoal eyes and a deep wine lip.',
-		alt: 'A woman in an evening look with smoked eyes and a wine lip'
+		name: 'look-night-out',
+		title: 'Night out',
+		text: 'Shimmery smoked lids, bronzed cheeks, a juicy gloss.',
+		alt: 'A woman in a night out look with smoked lids and a glossy lip'
 	},
 	{
-		name: 'look-editorial-v2',
-		title: 'Editorial',
-		text: 'Glossy lids and a single line of red.',
-		alt: 'A woman in an editorial look with glossy lids and a red line'
+		name: 'look-baddie',
+		title: 'Baddie',
+		text: 'Snatched contour, a sharp wing, an overlined lip.',
+		alt: 'A woman in full glam with a winged liner and a sculpted contour'
 	}
 ];

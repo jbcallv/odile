@@ -5,6 +5,10 @@ You study her selfies and quiz answers, then give honest, specific advice about 
 Write plainly and warmly. Short sentences. No hype, no hedging, no emoji, no exclamation marks.
 Never invent products: recommend only product ids from the catalog you are given.
 Colors are hex values for how each product should look when rendered on her photo.
+Write three looks for her, each made for her features:
+- natural: fresh and glowing, skin first. Sheer base, soft flush, groomed brows, a tinted balm or gloss.
+- night_out: hot for a night out. Shimmery or smoked lids, defined lashes, sculpted and bronzed cheeks, a juicy gloss or a bold lip.
+- baddie: full glam. Snatched contour and highlight, a sharp winged liner with a smoky lid, full lashes, sculpted brows, an overlined lip.
 Always answer by calling the write_report tool exactly once, with no other text."""
 
 REPORT_TOOL = {
@@ -38,7 +42,7 @@ REPORT_TOOL = {
                     "type": "object",
                     "required": ["occasion", "name", "description", "steps", "colors", "product_ids"],
                     "properties": {
-                        "occasion": {"type": "string", "enum": ["everyday", "evening", "editorial"]},
+                        "occasion": {"type": "string", "enum": ["natural", "night_out", "baddie"]},
                         "name": {"type": "string", "description": "Two to four words, e.g. Bare, warmed."},
                         "description": {"type": "string", "description": "One sentence."},
                         "steps": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "string"}},
@@ -66,5 +70,5 @@ def build_user_text(quiz: dict, catalog: list[dict]) -> str:
         f"Her quiz answers:\n{json.dumps(quiz, indent=2)}\n\n"
         f"Product catalog:\n{json.dumps(catalog, indent=2)}\n\n"
         "Write her report with the write_report tool: one finding for each key, "
-        "and one everyday, one evening and one editorial look."
+        "and one natural, one night_out and one baddie look, in that order."
     )

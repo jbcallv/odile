@@ -10,10 +10,18 @@ async function whiteUrl(source) {
 	return canvas ? canvas.toDataURL('image/jpeg', 0.92) : null;
 }
 
+function previewFrom(canvas, face) {
+	return regionOrder.map((key) => ({ key, box: face.regions[key].box, url: cropToUrl(canvas, face.regions[key].box) }));
+}
+
+export async function barePreview(face) {
+	const canvas = drawLook(face.image, null, null);
+	return { fullUrl: (await whiteUrl(canvas)) ?? canvas.toDataURL('image/jpeg', 0.92), crops: previewFrom(canvas, face) };
+}
+
 export async function quickPreview(face, look) {
 	const canvas = drawLook(face.image, face.landmarks, look.colors);
-	const crops = regionOrder.map((key) => ({ key, box: face.regions[key].box, url: cropToUrl(canvas, face.regions[key].box) }));
-	return { fullUrl: (await whiteUrl(canvas)) ?? canvas.toDataURL('image/jpeg', 0.92), crops };
+	return { fullUrl: (await whiteUrl(canvas)) ?? canvas.toDataURL('image/jpeg', 0.92), crops: previewFrom(canvas, face) };
 }
 
 function orderedCrops(renders, fallback) {

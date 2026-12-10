@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 FindingKey = Literal["undertone", "skin_tone", "face_shape", "eyes", "lips", "features"]
-Occasion = Literal["everyday", "evening", "editorial"]
+Occasion = Literal["natural", "night_out", "baddie", "everyday", "evening", "editorial"]
 Tier = Literal["designed", "consultation"]
 
 

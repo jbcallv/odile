@@ -53,6 +53,14 @@ SITE_SHOTS = {
         "aspect_ratio": "4:5",
         "prompt": f"Beauty portrait of {MODEL}, 23, with deep brown skin and a sleek short haircut, wearing editorial makeup: glossy lids, a single graphic line of glossy red along the upper lash line and glowing bare skin, a gentle smile, looking at the camera, cream knit, clean soft studio light, plain light grey background.",
     },
+    "look-night-out": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 23, with warm olive skin and long glossy dark blowout waves, wearing a hot night-out look: shimmery bronze smoked lids, full fluttery lashes, sculpted bronzed cheekbones with a glowing highlight and a juicy glossy rose-nude lip, a confident flirty half smile, thin gold chain necklace, black satin slip, warm city-night lamplight with soft bokeh behind her.",
+    },
+    "look-baddie": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 24, with rich medium brown skin and a sleek high snatched ponytail, wearing full baddie glam: a sharp black winged liner over a smoky brown lid, full lashes, sculpted brows, a snatched contour with a bright highlight on the cheekbones and a slightly overlined glossy brown-nude lip, a bold confident look into the camera, small gold hoops, black fitted top, clean flattering studio light on a warm taupe background.",
+    },
     "designed-v2": {
         "aspect_ratio": "4:5",
         "prompt": f"Beauty portrait of {MODEL}, 24, with light olive skin and dark hair in a sleek high bun, wearing sheer skin, a soft rose blush high on the cheekbones and a satin berry lip, a soft smile, looking slightly away from the camera, white silk top, soft window light, plain warm off-white wall.",

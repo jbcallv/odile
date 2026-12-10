@@ -1,4 +1,6 @@
 <script>
+	import { occasionLabel } from '$lib/occasions.js';
+
 	let { occasions, selected, onselect } = $props();
 </script>
 
@@ -12,7 +14,7 @@
 			aria-selected={occasion === selected}
 			onclick={() => onselect(occasion)}
 		>
-			{occasion}
+			{occasionLabel(occasion)}
 		</button>
 	{/each}
 </div>
