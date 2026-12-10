@@ -1,6 +1,7 @@
 import { PUBLIC_API_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public';
 
 export const config = {
+	oauthProviders: [],
 	apiUrl: PUBLIC_API_URL,
 	supabaseUrl: PUBLIC_SUPABASE_URL,
 	supabaseKey: PUBLIC_SUPABASE_PUBLISHABLE_KEY,
