@@ -1,3 +1,6 @@
+import json
+import re
+
 IDENTITY = (
     "Keep her exact identity so anyone who knows her recognizes her instantly: the same bone structure, face shape, "
     "eye shape and color, nose, lip shape, brow shape, ears, skin tone, beauty marks, hairline, hair and clothing. "
@@ -51,9 +54,24 @@ def plan_text(plan: dict) -> str:
     return " ".join(f"{part.capitalize()}: {plan[part]}" for part in PLAN_PARTS if plan.get(part))
 
 
+def change_list(value) -> list[str]:
+    if isinstance(value, list):
+        return [str(item).strip() for item in value if str(item).strip()]
+    if not isinstance(value, str):
+        return []
+    try:
+        parsed = json.loads(value)
+        if isinstance(parsed, list):
+            return change_list(parsed)
+    except json.JSONDecodeError:
+        pass
+    lines = [re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", line).strip() for line in value.splitlines()]
+    return [line for line in lines if line]
+
+
 def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     name = OCCASION_NAMES[occasion]
-    changes = plan.get("visible_changes") or []
+    changes = change_list(plan.get("visible_changes"))
     if not changes:
         return detailed_makeup_prompt(occasion, plan, correction)
     fix = f"Last time these were too faint, so make them stronger: {correction} " if correction else ""
