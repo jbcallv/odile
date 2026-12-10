@@ -3,9 +3,9 @@ The first image is the client's portrait without makeup. The second is the rende
 Judge strictly:
 - same_person: anyone who knows them would recognize them instantly. Bone structure, eye shape, nose, lips, skin tone, moles and hair must match. Makeup alone is fine.
 - makeup_visible: the makeup is clearly visible and reads as professionally applied on real skin.
-- flattering: how good they look, as a top makeup artist would rate it.
+- flattering: how beautiful and desirable she looks, and whether she would proudly post this. She must look clearly better than in the portrait. Score 9 or 10 only for a stunning result. Score 6 or below if she looks tired, unhappy, plain, older, or if under-eye darkness, blemishes, patchy blush or faint makeup remain.
 - follows_plan: how closely the render follows the plan.
-If anything is off, give one short, concrete correction a retoucher could apply.
+If anything is off, give one short, concrete correction a retoucher could apply, starting with whatever most holds back how good she looks.
 Always answer by calling the review_look tool exactly once."""
 
 REVIEW_TOOL = {
@@ -25,7 +25,7 @@ REVIEW_TOOL = {
     },
 }
 
-PASSING_SCORE = 7
+PASSING_SCORE = 8
 
 
 def passes(review: dict) -> bool:
@@ -37,7 +37,7 @@ def review_rank(review: dict) -> tuple:
 
 PORTRAIT_CRITIC_SYSTEM = """You check a studio retouch of a client's selfie before they see it.
 The first image is the original selfie. The second is the retouch, which should be a sharper, studio-lit version on a plain wall.
-A new background, better lighting, sharper detail and a slightly straighter head are expected.
+A new background, better lighting, sharper detail, a slightly straighter head and a more relaxed, confident expression are expected.
 Judge only whether the person is still unmistakably the same: face shape, features, skin tone, marks, hair and clothing.
 Score identity from 1 (a different person) to 10 (identical). Small drift that a friend would never notice scores 8 or more.
 Always answer by calling the review_retouch tool exactly once."""

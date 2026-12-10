@@ -1,8 +1,20 @@
 IDENTITY = (
     "Keep her exact identity so anyone who knows her recognizes her instantly: the same bone structure, face shape, "
-    "eye shape and color, nose, lips, brows, ears, skin tone, moles, freckles, hairline, hair and clothing. "
-    "Do not slim, reshape, smooth or beautify anything. Keep natural skin texture."
+    "eye shape and color, nose, lip shape, brow shape, ears, skin tone, beauty marks, hairline, hair and clothing. "
+    "Do not slim or reshape her face or features. Makeup may perfect her skin, but it must still read as real skin."
 )
+
+EXPRESSION = (
+    "Give her a relaxed, confident, attractive expression even if the selfie looks tired, tense or flat: soft relaxed brows, "
+    "bright engaged eyes looking into the lens with clear catchlights, relaxed jaw, and lips gently closed with the faint hint of a smile. "
+    "Keep the same mouth and teeth shape; only the mood changes. She should look like she feels good about herself."
+)
+
+LOOK_MOODS = {
+    "natural": "Expression: warm and fresh, a soft hint of a smile, glowing and approachable.",
+    "night_out": "Expression: confident and sultry, a soft knowing gaze, lips relaxed and slightly parted or a faint smile.",
+    "baddie": "Expression: fierce and confident, chin a touch down, intense gaze into the lens, a soft pout.",
+}
 
 PORTRAIT_PROMPT = (
     "Turn this phone selfie into a high-end beauty campaign portrait, as if the same person sat for a professional photographer "
@@ -16,8 +28,11 @@ PORTRAIT_PROMPT = (
     "the same face shape and width, jawline, chin, cheekbones, nose shape and width, eye shape, eye spacing and eye color, eyelids, brows, "
     "lip shape and fullness, ears, skin tone and undertone, every mole, freckle and mark in the same place, and any facial hair exactly as it is. "
     "Keep her hair exactly: the same style, length, color, parting, fringe, texture and volume. Keep the same clothing and accessories. "
-    "Keep her expression. Do not slim, smooth, reshape, de-age, beautify or idealize her in any way, and do not add makeup. "
-    "Only the photo quality, the lighting and the background should change."
+    "Do not slim, reshape, de-age or idealize her features, and do not add makeup. "
+    "Flattering light is expected: a soft beauty-dish key light with gentle fill that lifts under-eye shadows, catchlights in both eyes, "
+    "and skin that looks healthy and even while keeping real texture. "
+    f"{EXPRESSION} "
+    "Only the photo quality, the lighting, the background and her mood should change."
 )
 
 KEEP_FRAME = "Keep the pose, camera angle, framing, background and lighting exactly as they are."
@@ -33,7 +48,7 @@ OCCASION_NAMES = {
 
 
 PLAN_PARTS = ("base", "brows", "eyes", "cheeks", "lips")
-DEFAULT_INTENSITY = {"natural": 2, "night_out": 3, "baddie": 5}
+DEFAULT_INTENSITY = {"natural": 3, "night_out": 4, "baddie": 5}
 
 
 def plan_text(plan: dict) -> str:
@@ -50,7 +65,13 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     return (
         f"Apply this {name} makeup, designed for her by a senior makeup artist, at intensity {intensity} of 5. "
         f"{lead}{plan_text(plan)} {avoid_text}{fix}"
-        "The makeup must be clearly visible and look professionally applied on real skin, like a high-resolution beauty photograph. "
-        "Keep her expression exactly as it is. "
-        f"{KEEP_FRAME} {IDENTITY}"
+        "This is the after photo of a makeover: she must look clearly more beautiful, polished and desirable than before, "
+        "like the cover of a beauty campaign she would proudly post. "
+        "Apply the makeup fully and visibly; under-applied makeup is the most common failure. "
+        "Fully cover under-eye darkness, redness and blemishes so the skin looks flawless, luminous and even, while still real skin. "
+        "Eyes look bright and awake with full, defined lashes. Blush, bronzer and highlight are clearly visible and blended. "
+        "Lips are crisp, even and fully colored. "
+        f"{LOOK_MOODS.get(occasion, '')} Keep the same mouth shape. "
+        "Keep the pose, camera angle, framing, background and lighting as they are. "
+        f"{IDENTITY}"
     )
