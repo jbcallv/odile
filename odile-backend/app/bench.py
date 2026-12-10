@@ -12,7 +12,7 @@ from app.services.imaging import encode_jpeg, open_image
 from app.services.jobs import hold_awake
 from app.services.look_pipeline import create_look
 from app.services.portrait import retouched_portrait, studio_version
-from app.services.storage import upload_jpeg
+from app.services.storage import download_file, upload_jpeg
 
 logger = logging.getLogger("odile.bench")
 
@@ -45,7 +45,7 @@ def update_case(case_id: str, values: dict) -> None:
 
 def run_case(case: dict) -> None:
     case_id = case["id"]
-    photo = base64.b64decode(case["image_b64"])
+    photo = base64.b64decode(case["image_b64"]) if case.get("image_b64") else download_file(case["image_bucket"], case["image_path"])
     quiz = QuizAnswers(**{key: value for key, value in (case.get("quiz") or {}).items() if key in QuizAnswers.model_fields})
     report = analyze_face([photo], quiz)
     update_case(case_id, {"report": report.model_dump()})
