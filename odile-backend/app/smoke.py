@@ -1,3 +1,4 @@
+import os
 import logging
 import threading
 
@@ -35,4 +36,5 @@ def check_agents() -> None:
 
 
 def check_agents_in_background() -> None:
-    threading.Thread(target=check_agents, daemon=True).start()
+    if os.environ.get("SMOKE_CHECK"):
+        threading.Thread(target=check_agents, daemon=True).start()

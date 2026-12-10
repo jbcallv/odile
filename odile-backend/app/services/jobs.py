@@ -18,6 +18,20 @@ def job_state(key: str) -> str | None:
     return None
 
 
+extra_work = 0
+
+
+def busy() -> bool:
+    with guard:
+        return bool(running) or extra_work > 0
+
+
+def hold_awake(delta: int) -> None:
+    global extra_work
+    with guard:
+        extra_work += delta
+
+
 def started_occasions(analysis_id: str) -> set[str]:
     prefix = f"{analysis_id}:"
     with guard:

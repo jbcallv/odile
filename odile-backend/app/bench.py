@@ -9,6 +9,7 @@ from app.config import get_settings
 from app.models import AnalysisResponse, QuizAnswers
 from app.services.analysis import analyze_face
 from app.services.imaging import encode_jpeg, open_image
+from app.services.jobs import hold_awake
 from app.services.look_pipeline import create_look
 from app.services.portrait import retouched_portrait, studio_version
 from app.services.storage import upload_jpeg
@@ -71,12 +72,15 @@ def poll_forever() -> None:
             if case:
                 update_case(case["id"], {"status": "running"})
                 logger.warning("bench case %s started", case["label"])
+                hold_awake(1)
                 try:
                     run_case(case)
                     update_case(case["id"], {"status": "done", "finished_at": now()})
                 except Exception as error:
                     logger.exception("bench case %s failed", case["label"])
                     update_case(case["id"], {"status": "failed", "error": str(error)[:500], "finished_at": now()})
+                finally:
+                    hold_awake(-1)
                 continue
         except Exception:
             logger.exception("bench poll failed")
