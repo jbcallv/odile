@@ -8,6 +8,11 @@ FILM_STYLE = (
 
 MODEL = "a strikingly beautiful, conventionally attractive young model"
 
+RESULT = (
+    "Studio beauty headshot as delivered by a makeup app: she faces the camera straight on, head level, eyes into the lens, centered, head and shoulders, "
+    "soft even daylight, plain seamless {wall} background, wearing a simple {top}."
+)
+
 SITE_SHOTS = {
     "capture": {
         "aspect_ratio": "4:5",
@@ -64,6 +69,74 @@ SITE_SHOTS = {
     "designed-v2": {
         "aspect_ratio": "4:5",
         "prompt": f"Beauty portrait of {MODEL}, 24, with light olive skin and dark hair in a sleek high bun, wearing sheer skin, a soft rose blush high on the cheekbones and a satin berry lip, a soft smile, looking slightly away from the camera, white silk top, soft window light, plain warm off-white wall.",
+    },
+    "look-natural": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 22, warm golden-tan skin, sleek long dark hair tucked behind one ear, natural makeup: sheer glowing skin, pink cream flush, brushed-up brows, glossy rose lip. Soft genuine smile, body turned slightly to her left with her face toward the camera. White ribbed tank top. Plain solid warm ivory wall, soft window light.",
+    },
+    "look-night-out-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 23, warm olive skin, glossy dark blowout waves over one shoulder, night-out makeup: shimmery bronze smoked lids, full lashes, bronzed sculpted cheekbones with a glowing highlight, juicy glossy rose-nude lip. Confident flirty half smile, three-quarter turn to her right, chin slightly down, eyes to the camera. Black satin slip, thin gold chain. Plain solid deep espresso brown wall, warm directional light.",
+    },
+    "look-baddie-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Beauty portrait of {MODEL}, 24, rich medium brown skin, sleek high snatched ponytail, full baddie glam: sharp black winged liner over a smoky brown lid, full lashes, sculpted brows, snatched contour with a bright cheekbone highlight, slightly overlined glossy brown-nude lip. Bold confident look straight into the camera, face turned a little to her left. Small gold hoops, black fitted top. Plain solid warm taupe wall, clean flattering studio light.",
+    },
+    "natural-2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Close beauty portrait of {MODEL}, 21, fair skin with light freckles, strawberry blonde loose waves, fresh natural makeup with dewy skin, peach flush and clear gloss, laughing softly, looking just past the camera to the left. Cream knit. Plain solid soft blush pink wall, soft daylight.",
+    },
+    "night-out-2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Close beauty portrait of {MODEL}, 24, East Asian, porcelain skin, sleek glass-straight black hair, night-out makeup: champagne shimmer lids, soft smoky lower lash line, rosy flush, glossy cherry lip. Slight smile, face turned three-quarter to her right. Black off-shoulder top. Plain solid charcoal grey wall, soft warm key light.",
+    },
+    "baddie-2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"Close beauty portrait of {MODEL}, 23, deep brown skin, long sleek middle-part bone straight hair, baddie glam: bronze cut crease, long wing, full lashes, sculpted contour, gold highlight, overlined glossy espresso lip. Confident slight smile, straight on. Gold necklace, black top. Plain solid warm sand wall, glamorous studio light.",
+    },
+    "artistry-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"A makeup artist's hand holding a fine lip brush, carefully lining the full lips of {MODEL}, 22, who sits calmly with eyes softly closed, close crop from nose to chin and the artist's hand and wrist, warm brown skin, glossy berry lip, soft window light, plain warm ivory background.",
+    },
+    "download-v2": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 23, in an ivory silk robe, holding her phone up to take a selfie by a tall sunlit window, seen from slightly behind her shoulder, her glowing face in soft profile, natural makeup, phone screen softly out of focus and blank, calm luxurious bedroom with plain walls.",
+    },
+    "grid-01": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 22, light olive skin, dark curtain-bang waves, natural glowing makeup, rosy balm, soft smile" + ". Natural look. " + RESULT.format(wall="warm ivory", top="white ribbed tank top"),
+    },
+    "grid-02": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 24, deep brown skin, sleek bun, baddie glam with sharp wing, snatched contour and glossy overlined nude lip, confident" + ". Baddie look. " + RESULT.format(wall="warm taupe", top="black fitted top"),
+    },
+    "grid-03": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 23, fair skin, platinum blonde blowout, night-out makeup with shimmery rose-gold lids, flushed cheeks and juicy pink gloss, slight smile" + ". Night out look. " + RESULT.format(wall="soft blush pink", top="black satin slip"),
+    },
+    "grid-04": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 21, East Asian, glass skin, straight black hair, natural makeup with peach flush and clear gloss, gentle smile" + ". Natural look. " + RESULT.format(wall="light grey", top="cream knit"),
+    },
+    "grid-05": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 24, warm brown skin, long box braids, night-out makeup with gold shimmer lids, bronzed cheeks and glossy brown lip, smiling" + ". Night out look. " + RESULT.format(wall="warm sand", top="black off-shoulder top"),
+    },
+    "grid-06": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 23, Latina, golden tan skin, long dark waves, baddie glam with smoky brown eyes, full lashes, sculpted cheeks and matte mauve overlined lip" + ". Baddie look. " + RESULT.format(wall="espresso brown", top="black corset top"),
+    },
+    "grid-07": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 22, fair freckled skin, copper red hair, natural makeup with sheer skin, coral flush and tinted balm, soft smile" + ". Natural look. " + RESULT.format(wall="warm ivory", top="white tee"),
+    },
+    "grid-08": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 25, South Asian, warm medium skin, glossy dark waves, night-out makeup with smoky plum lids, defined lashes, glowing highlight and berry gloss" + ". Night out look. " + RESULT.format(wall="charcoal grey", top="black satin cami"),
+    },
+    "grid-09": {
+        "aspect_ratio": "4:5",
+        "prompt": f"{MODEL}, 22, mixed race, light brown skin, slicked-back curls, baddie glam with graphic wing, contour, gold highlight and glossy brick-red lip" + ". Baddie look. " + RESULT.format(wall="warm taupe", top="black halter top"),
     },
 }
 
