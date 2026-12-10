@@ -14,3 +14,10 @@ def signed_url(bucket: str, path: str) -> str:
 
 def public_url(bucket: str, path: str) -> str:
     return supabase_client().storage.from_(bucket).get_public_url(path)
+
+
+def download_file(bucket: str, path: str) -> bytes | None:
+    try:
+        return supabase_client().storage.from_(bucket).download(path)
+    except Exception:
+        return None

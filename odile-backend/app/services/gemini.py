@@ -21,10 +21,13 @@ def first_image(response) -> Image.Image | None:
     return None
 
 
-def generate_image(prompt: str, source: Image.Image | None = None, aspect_ratio: str | None = None) -> Image.Image | None:
+def generate_image(
+    prompt: str, source: Image.Image | None = None, aspect_ratio: str | None = None, image_size: str | None = None
+) -> Image.Image | None:
     settings = get_settings()
     contents = [image_part(source), prompt] if source else [prompt]
-    image_config = types.ImageConfig(image_size=settings.render_size, aspect_ratio=aspect_ratio) if aspect_ratio else types.ImageConfig(image_size=settings.render_size)
+    size = image_size or settings.render_size
+    image_config = types.ImageConfig(image_size=size, aspect_ratio=aspect_ratio) if aspect_ratio else types.ImageConfig(image_size=size)
     response = gemini_client().models.generate_content(
         model=settings.gemini_image_model,
         contents=contents,

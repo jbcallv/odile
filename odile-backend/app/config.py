@@ -13,7 +13,10 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_image_model: str = "gemini-3-pro-image"
     render_size: str = "2K"
-    identity_drift_limit: float = 14.0
+    portrait_size: str = "2K"
+    look_size: str = "4K"
+    likeness_limit: float = 38.0
+    render_version: int = 2
     stripe_secret_key: str
     stripe_webhook_secret: str
     frontend_url: str = "http://localhost:5173"
