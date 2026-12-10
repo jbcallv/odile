@@ -1,3 +1,5 @@
+import json
+
 from app.catalog import catalog_for_prompt, products_by_ids
 from app.clients import anthropic_client
 from app.config import get_settings
@@ -23,22 +25,32 @@ def request_report(photos: list[bytes], quiz: QuizAnswers) -> dict:
     return reports[0]
 
 
+def structured(value):
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return value
+    return value
+
+
 def build_look(raw_look: dict) -> Look:
+    raw_look = structured(raw_look)
     return Look(
         occasion=raw_look["occasion"],
         name=raw_look["name"],
         description=raw_look["description"],
         steps=raw_look["steps"],
-        colors=LookColors(**raw_look["colors"]),
-        products=products_by_ids(raw_look["product_ids"]),
+        colors=LookColors(**structured(raw_look["colors"])),
+        products=products_by_ids(structured(raw_look["product_ids"])),
     )
 
 
 def build_report(raw_report: dict) -> Report:
     return Report(
         summary=raw_report["summary"],
-        findings=[Finding(**finding) for finding in raw_report["findings"]],
-        looks=[build_look(look) for look in raw_report["looks"]],
+        findings=[Finding(**structured(finding)) for finding in structured(raw_report["findings"])],
+        looks=[build_look(look) for look in structured(raw_report["looks"])],
     )
 
 
