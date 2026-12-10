@@ -59,18 +59,23 @@
 		padding-bottom: 32px;
 	}
 	.copy {
-		align-self: stretch;
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
-		gap: 48px;
+		justify-content: center;
 		height: min(calc(100svh - 88px - 56px), 860px);
 	}
 	.pitch {
-		margin: auto 0;
 		display: flex;
 		flex-direction: column;
 		gap: 28px;
+		padding-bottom: 24px;
+	}
+	.caption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
 	}
 	.pitch p {
 		margin: 0;
@@ -147,6 +152,7 @@
 			gap: 48px;
 		}
 		.caption {
+			position: static;
 			order: -1;
 		}
 		.pitch {

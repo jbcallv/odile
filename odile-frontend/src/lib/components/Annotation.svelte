@@ -31,18 +31,18 @@
 	}
 	.ring {
 		position: absolute;
-		width: 20px;
-		height: 20px;
-		margin: -10px 0 0 -10px;
+		width: 11px;
+		height: 11px;
+		margin: -5.5px 0 0 -5.5px;
 		border: 1px solid #fff;
 		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.16);
-		box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14);
+		background: rgba(255, 255, 255, 0.2);
+		box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
 		animation: ring 0.9s var(--ease) 1.1s both;
 	}
 	.line {
 		position: absolute;
-		width: calc(var(--length) - 10px);
+		width: calc(var(--length) - 6px);
 		height: 1px;
 		background: #fff;
 		transform-origin: left center;
@@ -88,10 +88,10 @@
 	}
 	@keyframes draw {
 		from {
-			transform: rotate(var(--angle)) translateX(10px) scaleX(0);
+			transform: rotate(var(--angle)) translateX(6px) scaleX(0);
 		}
 		to {
-			transform: rotate(var(--angle)) translateX(10px) scaleX(1);
+			transform: rotate(var(--angle)) translateX(6px) scaleX(1);
 		}
 	}
 	@keyframes settle {
@@ -115,7 +115,7 @@
 			position: absolute;
 			bottom: 0;
 			width: 1px;
-			margin-top: 10px;
+			margin-top: 6px;
 			background: #fff;
 			transform-origin: top;
 			animation: fall 0.9s var(--ease) 1.5s both;

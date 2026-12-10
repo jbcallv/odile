@@ -53,9 +53,9 @@
 		max-width: 1440px;
 		margin: 0 auto;
 		padding: 0 clamp(24px, 5vw, 80px);
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
-		justify-content: space-between;
 		gap: 24px;
 		height: 88px;
 		font-size: 13px;
@@ -90,6 +90,7 @@
 		transform: scaleX(1);
 	}
 	.actions {
+		justify-self: end;
 		display: flex;
 		align-items: center;
 		gap: 28px;
@@ -106,6 +107,9 @@
 		.links,
 		.quiet {
 			display: none;
+		}
+		.inner {
+			grid-template-columns: 1fr auto;
 		}
 	}
 	@media (max-width: 560px) {

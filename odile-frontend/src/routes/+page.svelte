@@ -27,9 +27,9 @@
 </section>
 
 <section id="how" class="wrap section three">
-	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoName="capture" photoAlt="Hands holding a phone by a sunlit window" />
-	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading-v2" photoAlt="Close-up of an eye and brow in soft light" offset={56} />
-	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks" photoAlt="A hand holding a red lipstick on linen" offset={112} />
+	<StepCard title="Three selfies" text="At home, by a window. About two minutes." photoName="capture-v3" photoAlt="Hands holding a phone by a sunlit window" />
+	<StepCard title="An honest reading" text="Undertone, skin, face shape and features." photoName="reading-v3" photoAlt="Close-up of an eye and brow in soft light" offset={56} />
+	<StepCard title="Looks that suit you" text="Shown on your own face, with real products." photoName="looks-v3" photoAlt="A hand holding a red lipstick on linen" offset={112} />
 </section>
 
 <section id="looks" class="wrap section">
@@ -45,7 +45,7 @@
 </section>
 
 <section id="artists" class="wrap section two">
-	<PhotoPlaceholder name="designed-v2" alt="Portrait with sheer skin, rose blush and a berry lip" />
+	<PhotoPlaceholder name="designed-v3" alt="Portrait with sheer skin, rose blush and a berry lip" />
 	<div class="stack reveal" use:reveal>
 		<h2>A look designed for you, <em>by hand.</em></h2>
 		<p class="note">Keep the base sheer, let the lip do the work.</p>
@@ -87,7 +87,7 @@
 		<AppStoreButton />
 		<span class="label">Opens the web app until the iPhone app launches</span>
 	</div>
-	<PhotoPlaceholder name="download-v2" alt="A young woman in a silk robe taking a selfie by a window" />
+	<PhotoPlaceholder name="download-v3" alt="A young woman smiling at her phone" />
 </section>
 
 <footer class="wrap section footer">
