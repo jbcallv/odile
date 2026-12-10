@@ -32,6 +32,7 @@ def create_checkout_session(user_id: str, request: CheckoutRequest):
     success_url, cancel_url = return_urls(request)
     return stripe_api().checkout.Session.create(
         mode="payment",
+        allow_promotion_codes=True,
         client_reference_id=user_id,
         metadata={"tier": request.tier, "analysis_id": request.analysis_id or "", "occasion": request.occasion or ""},
         line_items=[

@@ -1,5 +1,6 @@
 from app.clients import supabase_client
 from app.models import FULL_TIERS, CheckoutRequest, OrderResponse
+from app.services.comps import is_comped
 
 
 def create_order(user_id: str, request: CheckoutRequest, session_id: str) -> None:
@@ -41,7 +42,7 @@ def has_paid_order(user_id: str) -> bool:
         .limit(1)
         .execute()
     )
-    return bool(result.data)
+    return bool(result.data) or is_comped(user_id)
 
 
 def purchased_occasions(user_id: str, analysis_id: str) -> set[str]:
