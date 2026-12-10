@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routes import analyses, orders, renders, webhooks
+from app.routes import account, analyses, orders, renders, webhooks
 from app.services.site_photos import seed_in_background
 from app.bench import bench_in_background
 from app.services.keepalive import keepalive_in_background
@@ -28,6 +28,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    application.include_router(account.router)
     application.include_router(analyses.router)
     application.include_router(orders.router)
     application.include_router(renders.router)

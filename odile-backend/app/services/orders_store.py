@@ -1,9 +1,15 @@
 from app.clients import supabase_client
-from app.models import OrderResponse, Tier
+from app.models import FULL_TIERS, CheckoutRequest, OrderResponse
 
 
-def create_order(user_id: str, tier: Tier, analysis_id: str | None, session_id: str) -> None:
-    row = {"user_id": user_id, "tier": tier, "analysis_id": analysis_id, "stripe_session_id": session_id}
+def create_order(user_id: str, request: CheckoutRequest, session_id: str) -> None:
+    row = {
+        "user_id": user_id,
+        "tier": request.tier,
+        "analysis_id": request.analysis_id,
+        "occasion": request.occasion,
+        "stripe_session_id": session_id,
+    }
     supabase_client().table("orders").insert(row).execute()
 
 
@@ -25,5 +31,28 @@ def latest_order(user_id: str) -> OrderResponse | None:
 
 
 def has_paid_order(user_id: str) -> bool:
-    result = supabase_client().table("orders").select("id").eq("user_id", user_id).eq("status", "paid").limit(1).execute()
+    result = (
+        supabase_client()
+        .table("orders")
+        .select("id")
+        .eq("user_id", user_id)
+        .eq("status", "paid")
+        .in_("tier", list(FULL_TIERS))
+        .limit(1)
+        .execute()
+    )
     return bool(result.data)
+
+
+def purchased_occasions(user_id: str, analysis_id: str) -> set[str]:
+    result = (
+        supabase_client()
+        .table("orders")
+        .select("occasion")
+        .eq("user_id", user_id)
+        .eq("analysis_id", analysis_id)
+        .eq("tier", "look")
+        .eq("status", "paid")
+        .execute()
+    )
+    return {row["occasion"] for row in result.data if row.get("occasion")}

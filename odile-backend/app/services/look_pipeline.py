@@ -16,8 +16,7 @@ from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.pipeline")
 
-FIRST_ATTEMPTS = 2
-CORRECTION_ROUNDS = 2
+MAX_ATTEMPTS = 3
 SHOWABLE_SCORE = 7
 PUSH_HARDER = "The last render was too faint. Apply every step about twice as strongly so each one is obvious at first glance."
 
@@ -100,11 +99,11 @@ def first_sentences(text: str, count: int) -> str:
 
 
 def best_render(portrait: Image.Image, look: Look, quiz: dict, plan: dict, keep: Callable[[tuple, int], None]) -> tuple[Image.Image | None, dict | None, int | None]:
-    candidates = attempts(portrait, look, quiz, plan, [""] * FIRST_ATTEMPTS, keep, 0)
-    for _ in range(CORRECTION_ROUNDS):
+    candidates = []
+    for _ in range(MAX_ATTEMPTS):
         if any(passes(item[1]) for item in candidates):
             break
-        correction = strongest_fix(candidates) if candidates else PUSH_HARDER
+        correction = strongest_fix(candidates) if candidates else ""
         candidates += attempts(portrait, look, quiz, plan, [correction], keep, len(candidates))
     same_person = [item for item in candidates if item[1].get("same_person")]
     showable = [item for item in same_person if item[1].get("flattering", 0) >= SHOWABLE_SCORE] or same_person

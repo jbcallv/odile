@@ -9,7 +9,8 @@ LEGACY_OCCASIONS = {"natural": "soft_glam", "everyday": "soft_glam", "evening": 
 
 def current_occasion(value: str) -> str:
     return LEGACY_OCCASIONS.get(value, value)
-Tier = Literal["designed", "consultation"]
+Tier = Literal["look", "designed", "consultation"]
+FULL_TIERS = ("designed", "consultation")
 
 
 class QuizAnswers(BaseModel):
@@ -84,6 +85,12 @@ class AnalysisResponse(BaseModel):
 class CheckoutRequest(BaseModel):
     tier: Tier
     analysis_id: str | None = None
+    occasion: Occasion | None = None
+
+    @field_validator("occasion", mode="before")
+    @classmethod
+    def rename_occasion(cls, value: str | None) -> str | None:
+        return current_occasion(value) if value else value
 
 
 class CheckoutResponse(BaseModel):
@@ -132,6 +139,7 @@ class RenderResponse(BaseModel):
     occasion: Occasion
     status: RenderStatus
     full_url: str | None
+    display_url: str | None = None
     portrait_url: str | None
     regions: list[RegionRender]
     products: list[Product] = []
@@ -142,4 +150,6 @@ class LookAccess(BaseModel):
     paid: bool
     free_looks: int
     unlocked: list[str]
+    purchased: list[str] = []
+    look_price_cents: int = 499
     renders: dict[str, str]

@@ -10,8 +10,10 @@ router = APIRouter(tags=["orders"])
 
 @router.post("/checkout", response_model=CheckoutResponse)
 def start_checkout(request: CheckoutRequest, user_id: str = Depends(current_user_id)) -> CheckoutResponse:
-    session = create_checkout_session(user_id, request.tier)
-    create_order(user_id, request.tier, request.analysis_id, session.id)
+    if request.tier == "look" and not (request.analysis_id and request.occasion):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Choose a look to unlock")
+    session = create_checkout_session(user_id, request)
+    create_order(user_id, request, session.id)
     return CheckoutResponse(url=session.url)
 
 

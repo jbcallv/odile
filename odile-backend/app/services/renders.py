@@ -13,6 +13,7 @@ from app.services.renders_store import mark_attempt_shown, save_attempt, save_re
 from app.services.storage import signed_url, upload_jpeg
 
 logger = logging.getLogger("odile.renders")
+DISPLAY_SIZE = 1600
 
 
 def find_look(analysis: AnalysisResponse, occasion: str) -> Look | None:
@@ -46,15 +47,35 @@ def to_response(user_id: str, analysis_id: str, occasion: str, status: str, rows
         occasion=occasion,
         status=status,
         full_url=signed_url(bucket, full["path"]) if full else None,
+        display_url=display_url(full["path"]) if full else None,
         portrait_url=portrait_url(user_id, analysis_id) if full else None,
         regions=regions,
         products=painted_products(full, look) if full else [],
     )
 
 
+def display_path(path: str) -> str:
+    return path.removesuffix(".jpg") + "-display.jpg"
+
+
+def display_jpeg(image) -> bytes:
+    copy = image.copy()
+    copy.thumbnail((DISPLAY_SIZE, DISPLAY_SIZE))
+    return encode_jpeg(copy)
+
+
+def display_url(path: str) -> str | None:
+    try:
+        return signed_url(get_settings().render_bucket, display_path(path))
+    except Exception:
+        return None
+
+
 def store_render(user_id: str, request: RenderRequest, region: str, image, box, details: dict | None = None) -> None:
     path = render_path(user_id, request.analysis_id, request.occasion, region)
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(image))
+    if region == "full":
+        upload_jpeg(get_settings().render_bucket, display_path(path), display_jpeg(image))
     save_render(user_id, request.analysis_id, request.occasion, region, path, box, details)
 
 

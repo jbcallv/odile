@@ -22,8 +22,9 @@ class Settings(BaseSettings):
     stripe_secret_key: str
     stripe_webhook_secret: str
     frontend_url: str = "http://localhost:5173"
-    designed_price_cents: int = 5900
-    consultation_price_cents: int = 14900
+    look_price_cents: int = 499
+    designed_price_cents: int = 14900
+    consultation_price_cents: int = 40000
     currency: str = "usd"
     selfie_bucket: str = "selfies"
     render_bucket: str = "renders"

@@ -3,8 +3,9 @@ from app.clients import supabase_client
 SIGNED_URL_SECONDS = 3600
 
 
-def upload_jpeg(bucket: str, path: str, data: bytes) -> str:
-    supabase_client().storage.from_(bucket).upload(path, data, {"content-type": "image/jpeg", "upsert": "true"})
+def upload_jpeg(bucket: str, path: str, data: bytes, cache_seconds: int = 3600) -> str:
+    options = {"content-type": "image/jpeg", "upsert": "true", "cache-control": str(cache_seconds)}
+    supabase_client().storage.from_(bucket).upload(path, data, options)
     return path
 
 

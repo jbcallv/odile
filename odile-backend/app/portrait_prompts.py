@@ -2,13 +2,17 @@ import json
 import re
 
 IDENTITY = (
-    "She must stay instantly recognizable: the same face shape, bone structure, eye shape and color, nose, lip shape, brow shape, "
-    "skin tone, freckles, beauty marks, hair and clothing. Do not slim or reshape anything. Makeup evens and glows the skin but it still reads as real skin."
+    "She must stay instantly recognizable: the same face shape and width, jaw, cheek fullness, bone structure, eye shape and color, nose, "
+    "lip size, fullness and shape, brow shape, hair and clothing. Do not slim, narrow, sharpen or reshape anything; lipstick follows her own lip line. "
+    "Keep her exact skin depth, warmth and undertone. Never lighten, whiten, cool or wash out her skin. "
+    "Keep the freckles and beauty marks she has, and never add freckles, moles or marks that are not in the photo. "
+    "Makeup evens and glows the skin but it still reads as real skin."
 )
 
 EXPRESSION = (
-    "Keep her own expression. Only if her face looks tense or tired, relax it very slightly: soften a furrowed brow and let her eyes look awake. "
-    "Do not add a smile, do not change her mouth, and do not change how she is looking at the camera."
+    "Keep her own expression. If she is smiling, keep the same smile, including how her eyes smile. "
+    "Only if her face looks tense or tired, relax it very slightly: soften a furrowed brow and let her eyes look awake. "
+    "Never add a smile that is not there, and do not change how she is looking at the camera."
 )
 
 LOOK_MOODS = {
@@ -26,7 +30,7 @@ PORTRAIT_PROMPT = (
     "from: warm ivory, soft blush pink, warm sand, warm taupe, deep espresso brown or soft charcoal grey. "
     "Frame her head and shoulders, centered, with her head level. "
     "Identity is the top priority. Copy her face exactly: the same face shape and width, jawline, chin, cheekbones, nose shape and width, "
-    "eye shape, spacing and color, eyelids, brows, lip shape and fullness, ears, skin tone and undertone, and every freckle and beauty mark in place. "
+    "eye shape, spacing and color, eyelids, brows, lip shape and fullness, ears, and the exact depth, warmth and undertone of her skin, never lighter or cooler. Keep the freckles and beauty marks she has and never add new ones. "
     "Keep her hair exactly: style, length, color, parting, fringe, texture and volume. Keep the same clothing and accessories. "
     "Do not slim, reshape, de-age or idealize her, and do not add makeup. "
     f"{EXPRESSION} "
@@ -100,7 +104,7 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
         "The base evens and brightens the skin so it looks luminous and even. "
         "Eyes look bright and awake with full, defined lashes. Blush, bronzer and highlight are clearly visible and blended. "
         "Lips are crisp, even and fully colored. "
-        f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} Never add a smile or a pout. "
+        f"Keep her own expression and mouth shape, and keep a smile if she is smiling; {LOOK_MOODS.get(occasion, '').lower()} "
         "Keep the pose, camera angle, framing, background and lighting as they are. "
         f"{IDENTITY}"
     )

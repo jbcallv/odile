@@ -1,7 +1,7 @@
 CRITIC_SYSTEM = """You are the art director of a luxury beauty brand reviewing a makeup render before a client sees it.
 The first image is the client's portrait without makeup. The second is the render with makeup.
 Judge it against the step it is meant to be. A soft glam should not be judged like a full glam, and the reverse.
-- same_person: anyone who knows her would recognize her instantly. Bone structure, eye shape, nose, lips, skin tone and hair must match. Makeup alone is fine.
+- same_person: anyone who knows her would recognize her instantly. Bone structure, face width, eye shape, nose, lip size and fullness, skin depth and warmth, and hair must match. A lighter or cooler skin tone, a slimmer or sharper face, thinner lips, a lost smile, or freckles and moles that are not in the portrait all make this false. Makeup alone is fine.
 - makeup_visible: the makeup for this step is clearly visible and reads as professionally applied on real skin.
 - flattering: how beautiful and desirable she looks, and whether she would proudly post this. She must look clearly better than in the portrait. Score 9 or 10 only for a stunning result. Score 6 or below if she looks tired, plain or older, or the makeup is too faint for this step.
 - follows_plan: whether the render matches the look she was promised, at this step's level, in the products' exact colors, with nothing she never wears.
@@ -32,7 +32,7 @@ REVIEW_TOOL = {
     },
 }
 
-PASSING_SCORE = 8
+PASSING_SCORE = 7
 
 
 def passes(review: dict) -> bool:
