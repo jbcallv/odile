@@ -1,4 +1,6 @@
 import gc
+import logging
+from uuid import uuid4
 
 from app.config import get_settings
 from app.models import AnalysisResponse, Look, RegionRender, RenderRequest, RenderResponse
@@ -6,8 +8,10 @@ from app.services.imaging import encode_jpeg
 from app.services.jobs import job_state, start_job
 from app.services.look_pipeline import create_look
 from app.services.portrait import base_portrait, portrait_url
-from app.services.renders_store import save_render, saved_renders
+from app.services.renders_store import save_attempt, save_render, saved_renders
 from app.services.storage import signed_url, upload_jpeg
+
+logger = logging.getLogger("odile.renders")
 
 
 def find_look(analysis: AnalysisResponse, occasion: str) -> Look | None:
@@ -45,8 +49,24 @@ def store_render(user_id: str, request: RenderRequest, region: str, image, box, 
     save_render(user_id, request.analysis_id, request.occasion, region, path, box, details)
 
 
+def attempt_path(user_id: str, analysis_id: str, occasion: str, attempt: int) -> str:
+    return f"{user_id}/{analysis_id}/attempts/v{get_settings().render_version}-{occasion}-{uuid4().hex[:8]}-{attempt}.jpg"
+
+
+def keep_attempts(user_id: str, request: RenderRequest, history: list[dict], plan: dict) -> None:
+    for entry in history:
+        try:
+            path = attempt_path(user_id, request.analysis_id, request.occasion, entry["attempt"])
+            upload_jpeg(get_settings().render_bucket, path, entry["image"])
+            save_attempt(user_id, request.analysis_id, request.occasion, entry, path, plan)
+        except Exception:
+            logger.exception("could not keep attempt %s", entry["attempt"])
+
+
 def make_look(user_id: str, analysis: AnalysisResponse, look: Look, request: RenderRequest) -> bool:
-    made_up, details = create_look(base_portrait(user_id, analysis), analysis, look)
+    made_up, details, history = create_look(base_portrait(user_id, analysis), analysis, look)
+    keep_attempts(user_id, request, history, details["plan"])
+    del history
     if made_up is None:
         return False
     store_render(user_id, request, "full", made_up, None, details)

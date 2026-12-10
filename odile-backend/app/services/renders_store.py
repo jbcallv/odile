@@ -55,3 +55,19 @@ def saved_full_renders(analysis_id: str) -> list[dict]:
         .execute()
     )
     return result.data
+
+
+def save_attempt(user_id: str, analysis_id: str, occasion: str, entry: dict, path: str, plan: dict) -> None:
+    row = {
+        "user_id": user_id,
+        "analysis_id": analysis_id,
+        "occasion": occasion,
+        "version": get_settings().render_version,
+        "attempt": entry["attempt"],
+        "path": path,
+        "correction": entry["correction"] or None,
+        "plan": plan,
+        "review": entry["review"],
+        "shown": entry["shown"],
+    }
+    supabase_client().table("render_attempts").insert(row).execute()
