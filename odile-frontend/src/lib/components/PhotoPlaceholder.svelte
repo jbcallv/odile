@@ -1,6 +1,6 @@
 <script>
 	import { parallax } from '$lib/actions/parallax.js';
-	import { brandPhotoUrl } from '$lib/sitePhotos.js';
+	import { brandPhotoSrcset, brandPhotoUrl } from '$lib/sitePhotos.js';
 
 	let { name, alt, ratio = '4 / 5', drift = 0.06 } = $props();
 
@@ -10,7 +10,7 @@
 <div class="photo" style:aspect-ratio={ratio}>
 	{#if !missing}
 		<div class="drift" use:parallax={drift}>
-			<img src={brandPhotoUrl(name)} {alt} loading="lazy" onerror={() => (missing = true)} />
+			<img src={brandPhotoUrl(name)} srcset={brandPhotoSrcset(name)} sizes="(max-width: 700px) 100vw, 50vw" {alt} loading="lazy" onerror={() => (missing = true)} />
 		</div>
 	{/if}
 </div>

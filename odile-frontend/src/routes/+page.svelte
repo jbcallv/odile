@@ -72,9 +72,9 @@
 <section id="pricing" class="wrap section">
 	<h2 class="reveal" use:reveal>From a boutique to a <em>private appointment.</em></h2>
 	<div class="three prices">
-		<div class="reveal" use:reveal={0}><PriceColumn photo="grid-07" title="Free" text="Your Face report and one look of your choice." action="Begin" href="/app" /></div>
-		<div class="reveal" use:reveal={120}><PriceColumn photo="night-out-2" title="Designed by our team · $59" text="A look designed by hand, on your own face." action="Have it designed" href="/app" /></div>
-		<div class="reveal" use:reveal={240}><PriceColumn photo="grid-06" title="Private consultation · $149" text="45 minutes by video with your artist." action="Book" href="/app" /></div>
+		<div class="reveal" use:reveal={0}><PriceColumn photo="grid-07" title="Free" text="Your Face report and one look of your choice. Each extra look is $4.99." action="Begin" href="/app" /></div>
+		<div class="reveal" use:reveal={120}><PriceColumn photo="night-out-2" title="Designed by our team · $149" text="A look designed by hand, on your own face." action="Have it designed" href="/app" /></div>
+		<div class="reveal" use:reveal={240}><PriceColumn photo="grid-06" title="Private consultation · $399" text="45 minutes by video with your artist." action="Book" href="/app" /></div>
 	</div>
 </section>
 
@@ -92,7 +92,7 @@
 
 <footer class="wrap section footer">
 	<Wordmark size={40} />
-	<span class="label">© 2026 Odile</span>
+	<span class="footer-links label"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© 2026 Odile</span></span>
 </footer>
 
 <style>
@@ -173,6 +173,14 @@
 	}
 	.prices {
 		margin-top: 72px;
+	}
+	.footer-links {
+		display: flex;
+		gap: 20px;
+	}
+	.footer-links a {
+		color: inherit;
+		text-decoration: none;
 	}
 	.footer {
 		display: flex;

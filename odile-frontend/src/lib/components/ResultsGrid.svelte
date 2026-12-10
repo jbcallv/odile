@@ -1,6 +1,6 @@
 <script>
 	import { inView } from '$lib/actions/inView.js';
-	import { brandPhotoUrl } from '$lib/sitePhotos.js';
+	import { brandPhotoSrcset, brandPhotoUrl } from '$lib/sitePhotos.js';
 
 	let { faces, columns = 3 } = $props();
 
@@ -12,7 +12,7 @@
 <div class="grid" style:--columns={columns} use:inView>
 	{#each faces as face, index (face.name)}
 		<figure class="cell" style:--delay="{delay(index)}ms">
-			<img src={brandPhotoUrl(face.name)} alt="An Odile {face.look.toLowerCase()} result" loading="lazy" />
+			<img src={brandPhotoUrl(face.name)} srcset={brandPhotoSrcset(face.name)} sizes="(max-width: 700px) 33vw, 22vw" alt="An Odile {face.look.toLowerCase()} result" loading="lazy" />
 			<figcaption>{face.look}</figcaption>
 		</figure>
 	{/each}

@@ -5,7 +5,7 @@
 </script>
 
 <button type="button" class="choice" class:selected onclick={onselect} aria-pressed={selected}>
-	<img src={brandPhotoUrl(look.name)} alt="" />
+	<img src={brandPhotoUrl(look.name, 640)} alt="" />
 	<span class="text">
 		<span class="title">{look.title}</span>
 		<span class="detail">{look.text}</span>

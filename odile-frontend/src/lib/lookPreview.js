@@ -1,7 +1,6 @@
 import { requestRender } from '$lib/api.js';
 import { cropToUrl } from '$lib/face/renderLook.js';
 import { prepareFace } from '$lib/face/prepareFace.js';
-import { loadImage } from '$lib/images.js';
 
 const regionOrder = ['lips', 'eyes', 'cheeks'];
 const pollInterval = 4000;
@@ -31,19 +30,22 @@ async function finishedRender(analysisId, occasion, retry, isActive) {
 	return render;
 }
 
-async function previewOf(render) {
-	const madeUp = await prepareFace(render.full_url);
-	const source = toCanvas(madeUp?.image ?? (await loadImage(render.full_url)));
-	return {
-		fullUrl: source.toDataURL('image/jpeg', 0.92),
-		beforeUrl: render.portrait_url,
-		products: render.products ?? [],
-		crops: madeUp ? previewFrom(source, madeUp) : []
-	};
+async function cropsOf(fullUrl) {
+	const madeUp = await prepareFace(fullUrl);
+	if (!madeUp) return [];
+	return previewFrom(toCanvas(madeUp.image), madeUp);
 }
 
-export async function lookPreview(analysisId, look, { retry = false, isActive = () => true } = {}) {
+export async function lookPreview(analysisId, look, { retry = false, isActive = () => true, onCrops = () => {} } = {}) {
 	const render = await finishedRender(analysisId, look.occasion, retry, isActive);
 	if (render.status !== 'done' || !render.full_url) return null;
-	return previewOf(render);
+	cropsOf(render.full_url)
+		.then((crops) => onCrops(crops, render.full_url))
+		.catch(() => onCrops([], null));
+	return {
+		fullUrl: render.display_url ?? render.full_url,
+		beforeUrl: render.portrait_url,
+		products: render.products ?? [],
+		crops: []
+	};
 }

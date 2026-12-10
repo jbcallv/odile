@@ -16,7 +16,7 @@
 	import TextLink from '$lib/components/TextLink.svelte';
 	import { page } from '$app/state';
 	import { isLocked, needsChoice } from '$lib/access.js';
-	import { fetchLookAccess } from '$lib/api.js';
+	import { fetchLookAccess, startCheckout } from '$lib/api.js';
 	import { requireUser } from '$lib/auth.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
 	import { lookPreview } from '$lib/lookPreview.js';
@@ -35,6 +35,7 @@
 	let access = $state(null);
 	let selfie = $state(null);
 	let paywall = $state(false);
+	let buying = $state(false);
 
 	const occasions = $derived(looks.map((look) => look.occasion));
 	const look = $derived(looks.find((item) => item.occasion === occasion));
@@ -44,14 +45,39 @@
 	const locked = (target) => isLocked(access, target);
 
 	function claim(occasion) {
-		if (!access.paid && !access.unlocked.includes(occasion)) access.unlocked = [...access.unlocked, occasion];
+		if (!access.paid && !access.purchased?.includes(occasion) && !access.unlocked.includes(occasion)) access.unlocked = [...access.unlocked, occasion];
+	}
+
+	async function buyLook() {
+		buying = true;
+		try {
+			const { url } = await startCheckout('look', analysisId, occasion);
+			window.location.href = url;
+		} catch {
+			buying = false;
+		}
+	}
+
+	async function waitForPurchase(target) {
+		for (let tries = 0; tries < 15 && active; tries += 1) {
+			if (access.purchased?.includes(target) || access.paid) return;
+			await new Promise((resolve) => setTimeout(resolve, 2000));
+			access = await fetchLookAccess(analysisId);
+		}
 	}
 
 	async function render(target, retry = false) {
 		status[target.occasion] = 'loading';
 		claim(target.occasion);
 		try {
-			previews[target.occasion] = await lookPreview(analysisId, target, { retry, isActive: () => active });
+			previews[target.occasion] = await lookPreview(analysisId, target, {
+				retry,
+				isActive: () => active,
+				onCrops: (crops, sharpUrl) => {
+					const current = previews[target.occasion];
+					if (current) previews[target.occasion] = { ...current, crops, fullUrl: sharpUrl ?? current.fullUrl };
+				}
+			});
 			status[target.occasion] = previews[target.occasion] ? 'done' : 'failed';
 			if (previews[target.occasion] && !access.unlocked.includes(target.occasion)) access.unlocked = [...access.unlocked, target.occasion];
 		} catch (error) {
@@ -92,6 +118,7 @@
 		if (needsChoice(access) && !page.url.searchParams.get('look')) return goto('/app/choose');
 		looks = latest.report.looks;
 		occasion = startOccasion();
+		if (page.url.searchParams.get('paid')) await waitForPurchase(occasion);
 		selfie = access.portrait_url ?? (await selfieUrl(latest.photo_paths[0]));
 		if (look) showLook(look);
 	});
@@ -127,8 +154,8 @@
 				<TextLink onclick={() => (showSteps = true)}>How to wear it</TextLink>
 			{/if}
 			<div class="extras">
-				<LockedRow title="Step-by-step on your face" detail="Coming soon" onclick={() => (paywall = true)} />
-				<LockedRow title="Your exact shade match" detail="Coming soon" onclick={() => (paywall = true)} />
+				<LockedRow title="Step-by-step on your face" detail="Coming soon" />
+				<LockedRow title="Your exact shade match" detail="Coming soon" />
 			</div>
 			<div class="products">
 				{#each shownProducts as product (product.id)}<ProductCard {product} />{/each}
@@ -138,7 +165,7 @@
 	{#snippet footer()}<Button href="/app/tiers">Have a look designed for you</Button>{/snippet}
 </Screen>
 
-{#if paywall}<PaywallSheet onclose={() => (paywall = false)} />{/if}
+{#if paywall}<PaywallSheet label={occasionLabel(occasion)} priceCents={access?.look_price_cents ?? 499} busy={buying} onbuy={buyLook} onclose={() => (paywall = false)} />{/if}
 
 <style>
 	.failed {

@@ -1,21 +1,22 @@
 <script>
 	import Button from '$lib/components/Button.svelte';
 	import TextLink from '$lib/components/TextLink.svelte';
+	import { formatPrice } from '$lib/money.js';
 
-	let { onclose } = $props();
+	let { label, priceCents, busy = false, onbuy, onclose } = $props();
 
-	const features = [
-		{ title: 'All three looks', detail: 'Soft glam, Night out and Full glam, designed for your face.', status: 'Included' },
-		{ title: 'Your exact shade match', detail: 'Foundation and concealer matched across brands.', status: 'Coming soon' },
-		{ title: 'Step-by-step on your face', detail: 'Every look broken into steps you can follow.', status: 'Coming soon' }
-	];
+	const features = $derived([
+		{ title: `Your ${label} look`, detail: 'Designed for your face and shown on you, in high resolution.', status: 'Included' },
+		{ title: 'The exact products', detail: 'Every shade used on you, with where to buy it.', status: 'Included' },
+		{ title: 'Before and after', detail: 'Slide between your portrait and the finished look.', status: 'Included' }
+	]);
 </script>
 
 <div class="scrim" role="presentation" onclick={onclose}></div>
-<div class="sheet" role="dialog" aria-modal="true" aria-label="Unlock Odile">
+<div class="sheet" role="dialog" aria-modal="true" aria-label={`Unlock ${label}`}>
 	<span class="handle"></span>
-	<span class="label">Odile, unlocked</span>
-	<h2>Everything we know about <em>your face.</em></h2>
+	<span class="label">Unlock one look</span>
+	<h2>See yourself in <em>{label}.</em></h2>
 	<ul>
 		{#each features as feature (feature.title)}
 			<li>
@@ -25,9 +26,12 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="note">Included with any Odile plan.</p>
-	<Button href="/app/tiers">See plans</Button>
-	<div class="later"><TextLink onclick={onclose}>Maybe later</TextLink></div>
+	<p class="note">One-time payment. Yours to keep.</p>
+	<Button onclick={onbuy} disabled={busy}>{busy ? 'Opening checkout' : `Unlock ${label} · ${formatPrice(priceCents)}`}</Button>
+	<div class="later">
+		<TextLink href="/app/tiers">Or have a look designed by our team</TextLink>
+		<TextLink onclick={onclose}>Maybe later</TextLink>
+	</div>
 </div>
 
 <style>
@@ -122,6 +126,10 @@
 	}
 	.later {
 		align-self: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
 	}
 	@keyframes rise {
 		from {

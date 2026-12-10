@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { nextIndex, startRotation } from '$lib/actions/rotation.js';
-	import { brandPhotoUrl } from '$lib/sitePhotos.js';
+	import { brandPhotoSrcset, brandPhotoUrl } from '$lib/sitePhotos.js';
 
 	let { looks, heading, interval = 5000 } = $props();
 
@@ -34,7 +34,7 @@
 	<div class="stage">
 		{#each looks as look, index (look.name)}
 			<button class="tile {slotFor(index)}" onclick={() => pick(index)} aria-label="Show {look.title}">
-				<img src={brandPhotoUrl(look.name)} alt={look.alt} loading="lazy" />
+				<img src={brandPhotoUrl(look.name)} srcset={brandPhotoSrcset(look.name)} sizes="(max-width: 700px) 70vw, 35vw" alt={look.alt} loading="lazy" />
 			</button>
 		{/each}
 	</div>

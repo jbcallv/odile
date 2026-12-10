@@ -2,6 +2,8 @@ import { PUBLIC_API_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } 
 
 export const config = {
 	oauthProviders: [],
+	contactEmail: 'sales@eximotech.com',
+	legalUpdated: 'December 10, 2026',
 	apiUrl: PUBLIC_API_URL,
 	supabaseUrl: PUBLIC_SUPABASE_URL,
 	supabaseKey: PUBLIC_SUPABASE_PUBLISHABLE_KEY,

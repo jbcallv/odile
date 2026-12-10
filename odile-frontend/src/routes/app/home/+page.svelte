@@ -46,7 +46,7 @@
 	<div class="rows">
 		<NavRow href="/app/report" title="Your Face report" detail="Undertone · Face shape · Features" />
 		<NavRow href="/app/looks" title="Your exact shade match" detail="Coming soon" />
-		<NavRow href="/app/tiers" title="Have a look designed" detail="By our artists · $59" />
+		<NavRow href="/app/tiers" title="Have a look designed" detail="By our artists · $149" />
 		<NavRow href="/app/capture" title="New selfies" detail="Start a new reading" />
 	</div>
 </Screen>

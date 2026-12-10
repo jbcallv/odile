@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:5173"
     look_price_cents: int = 499
     designed_price_cents: int = 14900
-    consultation_price_cents: int = 40000
+    consultation_price_cents: int = 39900
     currency: str = "usd"
     selfie_bucket: str = "selfies"
     render_bucket: str = "renders"

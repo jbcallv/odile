@@ -24,10 +24,23 @@
 		<Lead>About two minutes, at home, by a window.</Lead>
 	{:else}
 		<Headline>Your photos stay <em>private.</em></Headline>
-		<Lead>Never shared or sold. Delete them whenever you like.</Lead>
+		<Lead>Never sold, only used to design your looks. Delete them whenever you like.</Lead>
+		<p class="consent">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, including the use of your selfies to read your features and design your looks.</p>
 	{/if}
 	{#snippet footer()}
-		<Button onclick={next}>{step === lastStep ? 'Begin' : 'Continue'}</Button>
+		<Button onclick={next}>{step === lastStep ? 'Agree and begin' : 'Continue'}</Button>
 		<TextLink href="/app/sign-in">I have an account</TextLink>
 	{/snippet}
 </Screen>
+
+<style>
+	.consent {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--ink-muted);
+	}
+	.consent a {
+		color: inherit;
+	}
+</style>

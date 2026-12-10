@@ -19,8 +19,8 @@ export function fetchLatestAnalysis() {
 	return request('/analyses/latest');
 }
 
-export function startCheckout(tier, analysisId) {
-	return request('/checkout', { method: 'POST', body: JSON.stringify({ tier, analysis_id: analysisId }) });
+export function startCheckout(tier, analysisId, occasion = null) {
+	return request('/checkout', { method: 'POST', body: JSON.stringify({ tier, analysis_id: analysisId, occasion }) });
 }
 
 export function fetchLatestOrder() {
@@ -33,4 +33,8 @@ export function requestRender(analysisId, occasion, retry = false) {
 
 export function fetchLookAccess(analysisId) {
 	return request(`/renders/${analysisId}`);
+}
+
+export function deleteAccount() {
+	return request('/me', { method: 'DELETE' });
 }

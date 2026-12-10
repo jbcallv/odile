@@ -1,6 +1,6 @@
 <script>
 	import Annotation from '$lib/components/Annotation.svelte';
-	import { brandPhotoUrl } from '$lib/sitePhotos.js';
+	import { brandPhotoSrcset, brandPhotoUrl } from '$lib/sitePhotos.js';
 
 	let { slides, active, duration } = $props();
 
@@ -17,7 +17,7 @@
 				style:--y="{slide.focus.y}%"
 				style:--zoom={slide.zoom}
 			>
-				<img src={brandPhotoUrl(slide.name)} alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'auto'} />
+				<img src={brandPhotoUrl(slide.name)} srcset={brandPhotoSrcset(slide.name)} sizes="(max-width: 700px) 100vw, 50vw" alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'auto'} />
 			</figure>
 		{/each}
 	</div>
