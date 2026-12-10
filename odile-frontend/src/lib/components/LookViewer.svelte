@@ -1,8 +1,11 @@
 <script>
 	import { onDestroy } from 'svelte';
+	import BeforeAfter from '$lib/components/BeforeAfter.svelte';
 	import ViewerControls from '$lib/components/ViewerControls.svelte';
 
-	let { fullUrl, crops, labels } = $props();
+	let { fullUrl, crops, labels, beforeUrl = null } = $props();
+
+	let comparing = $state(false);
 
 	const zoomDuration = 900;
 	const fadeDelay = 650;
@@ -52,6 +55,9 @@
 </script>
 
 <div class="viewer">
+	{#if comparing}
+		<BeforeAfter {beforeUrl} afterUrl={fullUrl} />
+	{:else}
 	<div class="stage" role="group" aria-label="Look viewer" onpointerdown={startSwipe} onpointerup={endSwipe}>
 		<img
 			class="full"
@@ -78,9 +84,38 @@
 		onprevious={() => goTo(index - 1)}
 		onnext={() => goTo(index + 1)}
 	/>
+	{/if}
+	{#if beforeUrl}
+		<div class="modes">
+			<button type="button" class:on={!comparing} onclick={() => (comparing = false)}>Look</button>
+			<button type="button" class:on={comparing} onclick={() => { comparing = true; goTo(0); }}>Before / after</button>
+		</div>
+	{/if}
 </div>
 
 <style>
+	.modes {
+		display: flex;
+		justify-content: center;
+		gap: 24px;
+		padding: 4px 0 8px;
+	}
+	.modes button {
+		padding: 8px 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+	}
+	.modes .on {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 6px;
+	}
 	.stage {
 		position: relative;
 		width: 100%;

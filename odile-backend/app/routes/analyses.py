@@ -5,6 +5,7 @@ from app.models import AnalysisRequest, AnalysisResponse
 from app.services.analyses_store import latest_analysis, save_analysis
 from app.services.analysis import analyze_face
 from app.services.photos import download_photo, photo_belongs_to_user
+from app.services.renders import start_portrait
 
 router = APIRouter(prefix="/analyses", tags=["analyses"])
 
@@ -15,7 +16,9 @@ def create_analysis(request: AnalysisRequest, user_id: str = Depends(current_use
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Photo does not belong to you")
     photos = [download_photo(path) for path in request.photo_paths]
     report = analyze_face(photos, request.quiz)
-    return save_analysis(user_id, request, report)
+    analysis = save_analysis(user_id, request, report)
+    start_portrait(user_id, analysis)
+    return analysis
 
 
 @router.get("/latest", response_model=AnalysisResponse)

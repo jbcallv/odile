@@ -1,5 +1,5 @@
 <script>
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import Button from '$lib/components/Button.svelte';
 	import Headline from '$lib/components/Headline.svelte';
@@ -18,16 +18,15 @@
 	import { isLocked, needsChoice } from '$lib/access.js';
 	import { fetchLookAccess } from '$lib/api.js';
 	import { requireUser } from '$lib/auth.js';
-	import { prepareFace } from '$lib/face/prepareFace.js';
 	import { loadAnalysis } from '$lib/loadAnalysis.js';
-	import { refinedPreview } from '$lib/lookPreview.js';
+	import { lookPreview } from '$lib/lookPreview.js';
 	import { selfieUrl } from '$lib/selfies.js';
 	import { occasionLabel } from '$lib/occasions.js';
 
 	const labels = { full: 'Face', lips: 'Lips', eyes: 'Eyes', cheeks: 'Cheeks' };
 
 	let analysisId = null;
-	let face = null;
+	let active = true;
 	let looks = $state([]);
 	let occasion = $state(null);
 	let previews = $state({});
@@ -43,10 +42,10 @@
 
 	const locked = (target) => isLocked(access, target);
 
-	async function render(target) {
+	async function render(target, retry = false) {
 		status[target.occasion] = 'loading';
 		try {
-			previews[target.occasion] = await refinedPreview(analysisId, face, target);
+			previews[target.occasion] = await lookPreview(analysisId, target, { retry, isActive: () => active });
 			status[target.occasion] = previews[target.occasion] ? 'done' : 'failed';
 			if (previews[target.occasion] && !access.unlocked.includes(target.occasion)) access.unlocked = [...access.unlocked, target.occasion];
 		} catch (error) {
@@ -55,7 +54,7 @@
 	}
 
 	function showLook(target) {
-		if (!face || !target || locked(target.occasion) || status[target.occasion] === 'loading' || previews[target.occasion]) return;
+		if (!analysisId || !target || locked(target.occasion) || status[target.occasion] === 'loading' || previews[target.occasion]) return;
 		render(target);
 	}
 
@@ -75,6 +74,8 @@
 		showLook(looks.find((item) => item.occasion === next));
 	}
 
+	onDestroy(() => (active = false));
+
 	onMount(async () => {
 		if (!(await requireUser())) return;
 		const latest = await loadAnalysis();
@@ -84,8 +85,7 @@
 		if (needsChoice(access) && !page.url.searchParams.get('look')) return goto('/app/choose');
 		looks = latest.report.looks;
 		occasion = startOccasion();
-		selfie = await selfieUrl(latest.photo_paths[0]);
-		face = await prepareFace(selfie);
+		selfie = access.portrait_url ?? (await selfieUrl(latest.photo_paths[0]));
 		if (look) showLook(look);
 	});
 </script>
@@ -97,11 +97,11 @@
 	{#if occasion && (locked(occasion) || status[occasion] === 'locked')}
 		<LockedLook photoUrl={selfie} label={occasionLabel(occasion)} description={look?.description ?? ''} onunlock={() => (paywall = true)} />
 	{:else if preview}
-		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} {labels} />
+		<LookViewer fullUrl={preview.fullUrl} crops={preview.crops} beforeUrl={preview.beforeUrl} {labels} />
 	{:else if status[occasion] === 'failed'}
 		<div class="failed">
 			<ErrorNote message="We couldn't finish this look. Please try again." />
-			<TextLink onclick={() => render(look)}>Try again</TextLink>
+			<TextLink onclick={() => render(look, true)}>Try again</TextLink>
 		</div>
 	{:else}
 		{#key occasion}

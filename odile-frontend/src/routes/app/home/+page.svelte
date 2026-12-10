@@ -18,7 +18,7 @@
 	let selfie = $state(null);
 
 	function cardPhoto(occasion) {
-		return access?.renders[occasion] ?? selfie;
+		return access?.renders[occasion] ?? access?.portrait_url ?? selfie;
 	}
 
 	onMount(async () => {

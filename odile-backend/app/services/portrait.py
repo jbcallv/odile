@@ -4,13 +4,15 @@ import threading
 import numpy as np
 from PIL import Image, ImageFilter
 
+from app.agents.critic import PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, retouch_passes
 from app.config import get_settings
 from app.models import AnalysisResponse
 from app.portrait_prompts import PORTRAIT_PROMPT
 from app.services.gemini import generate_image
 from app.services.imaging import encode_jpeg, open_image
 from app.services.photos import download_photo
-from app.services.storage import download_file, upload_jpeg
+from app.services.storage import download_file, signed_url, upload_jpeg
+from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.portrait")
 
@@ -35,9 +37,6 @@ def likeness_gap(first: Image.Image, second: Image.Image) -> float:
     size = (LIKENESS_EDGE, round(LIKENESS_EDGE * first.height / first.width))
     small = [np.asarray(image.convert("L").resize(size, Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)), dtype=np.int16) for image in (first, second)]
     return float(np.abs(small[0] - small[1]).mean())
-
-
-PORTRAIT_RATIO = "3:4"
 
 
 def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) -> Image.Image | None:
@@ -67,22 +66,34 @@ def saved_portrait(path: str) -> Image.Image | None:
     return open_image(data) if data else None
 
 
-def posed_portrait(selfie: Image.Image) -> Image.Image | None:
+def retouch_review(selfie: Image.Image, portrait: Image.Image) -> dict:
+    return ask_with_tool(PORTRAIT_CRITIC_SYSTEM, RETOUCH_TOOL, [selfie, portrait], "Compare the retouch with the original selfie.")
+
+
+def retouched_portrait(selfie: Image.Image) -> Image.Image | None:
+    correction = ""
     for attempt in range(1, ATTEMPTS + 1):
+        prompt = f"{PORTRAIT_PROMPT} Corrections from the last attempt: {correction}" if correction else PORTRAIT_PROMPT
         try:
-            result = generate_image(PORTRAIT_PROMPT, selfie, aspect_ratio=PORTRAIT_RATIO, image_size=get_settings().portrait_size)
+            result = generate_image(prompt, selfie, aspect_ratio=nearest_ratio(selfie), image_size=get_settings().portrait_size)
         except Exception:
             logger.exception("portrait attempt %s failed", attempt)
             continue
-        if result is not None:
+        if result is None:
+            logger.warning("portrait attempt %s returned no image", attempt)
+            continue
+        result = match_shape(result, selfie)
+        review = retouch_review(selfie, result)
+        logger.warning("portrait attempt %s review %s", attempt, review)
+        if retouch_passes(review):
             return result
-        logger.warning("portrait attempt %s returned no image", attempt)
+        correction = review["fix"]
     return None
 
 
 def make_portrait(analysis: AnalysisResponse, path: str) -> Image.Image:
     selfie = open_image(download_photo(analysis.photo_paths[0]))
-    portrait = posed_portrait(selfie) or selfie
+    portrait = retouched_portrait(selfie) or selfie
     upload_jpeg(get_settings().render_bucket, path, encode_jpeg(portrait))
     return portrait
 
@@ -93,3 +104,10 @@ def base_portrait(user_id: str, analysis: AnalysisResponse) -> Image.Image:
     with lock:
         return saved_portrait(path) or make_portrait(analysis, path)
 
+
+
+def portrait_url(user_id: str, analysis_id: str) -> str | None:
+    try:
+        return signed_url(get_settings().render_bucket, portrait_path(user_id, analysis_id))
+    except Exception:
+        return None

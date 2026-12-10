@@ -1,6 +1,7 @@
 from app.config import get_settings
 from app.models import LookAccess
 from app.services.orders_store import has_paid_order
+from app.services.portrait import portrait_url
 from app.services.renders_store import rendered_occasions, saved_full_renders
 from app.services.storage import signed_url
 
@@ -18,6 +19,7 @@ def look_access(user_id: str, analysis_id: str) -> LookAccess:
     rows = saved_full_renders(analysis_id)
     paid = has_paid_order(user_id) or not settings.trial_enforced
     return LookAccess(
+        portrait_url=portrait_url(user_id, analysis_id),
         paid=paid,
         free_looks=settings.free_looks,
         unlocked=[row["occasion"] for row in rows],

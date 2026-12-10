@@ -7,18 +7,14 @@ IDENTITY = (
 KEEP_FRAME = "Keep the pose, camera angle, framing, background and lighting exactly as they are."
 
 PORTRAIT_PROMPT = (
-    "Turn this phone selfie into a sharp, clean, high-resolution head-and-shoulders portrait as if it were shot on a good camera in soft daylight. "
-    "Pose her facing the camera straight on: head level and upright, eyes level and looking into the lens, face centered horizontally, "
-    "the top of her head just below the top of the frame and her shoulders square and visible at the bottom. "
-    "Replace the background with a plain, seamless studio wall in one solid color, softly and evenly lit, like a professional beauty campaign. "
+    "Retouch this phone selfie into a clean, sharp, high-resolution portrait, as a careful photo retoucher would. "
+    "Change only three things: remove blur, noise and compression so fine detail in the eyes, brows, lashes, lips and skin is clear; "
+    "relight her face with soft, even, flattering studio light; and replace the background with a plain, seamless studio wall in one solid color. "
     "Choose the wall color that best flatters her skin tone, hair and outfit from: warm ivory, soft blush pink, warm sand, warm taupe, deep espresso brown or soft charcoal grey. "
-    "Light her face with soft, flattering studio light that matches the new wall. "
-    "Remove blur, noise, compression artifacts and color casts, gently balance exposure and white balance, and recover fine detail "
-    "in the eyes, brows, lashes, lips and skin. "
-    "If her expression looks serious, tense or tired, relax it into a soft, pleasant, approachable expression with the faintest "
-    "natural lift at the corners of the mouth and relaxed eyes. If she is already smiling or relaxed, keep her expression exactly. "
-    "Never add a big smile or show teeth that are not already showing. Do not add or change any makeup. "
-    f"{IDENTITY}"
+    "Everything else must stay exactly as it is in the selfie: her pose, head angle, framing and crop, her expression, "
+    "her hair (style, length, color, parting, flyaways), her clothing and accessories, her face shape, jaw, cheekbones, nose, eyes, lips, brows, "
+    "skin tone, moles and freckles. Do not add makeup. Do not slim, reshape, smooth or beautify anything. "
+    "The result must look like the same photo taken with a better camera in a studio."
 )
 
 OCCASION_NAMES = {

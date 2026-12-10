@@ -27,8 +27,8 @@ export function fetchLatestOrder() {
 	return request('/orders/latest');
 }
 
-export function requestRenders(analysisId, occasion, regions) {
-	return request('/renders', { method: 'POST', body: JSON.stringify({ analysis_id: analysisId, occasion, regions }) });
+export function requestRender(analysisId, occasion, retry = false) {
+	return request('/renders', { method: 'POST', body: JSON.stringify({ analysis_id: analysisId, occasion, retry }) });
 }
 
 export function fetchLookAccess(analysisId) {

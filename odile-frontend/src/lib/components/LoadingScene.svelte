@@ -1,8 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
-	import Wordmark from '$lib/components/Wordmark.svelte';
 
 	let { title, messages, expectedSeconds = 45 } = $props();
+
+	const letters = ['O', 'D', 'I', 'L', 'E'];
 
 	let index = $state(0);
 
@@ -13,11 +14,13 @@
 </script>
 
 <div class="scene" style:--expected="{expectedSeconds}s">
-	<div class="halo">
-		<span class="ring"></span>
-		<span class="ring late"></span>
-		<div class="mark"><Wordmark size={30} /></div>
+	<div class="mark" aria-label="Odile" role="img">
+		{#each letters as letter, position (position)}
+			<span class="letter" style:--order={position}>{letter}</span>
+		{/each}
+		<span class="sheen" aria-hidden="true"></span>
 	</div>
+	<span class="rule"></span>
 	{#if title}<h1>{@html title}</h1>{/if}
 	<div class="message">
 		{#key index}<p>{messages[index]}</p>{/key}
@@ -33,36 +36,46 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 36px;
+		gap: 28px;
 		padding: 48px 32px;
 		text-align: center;
 	}
-	.halo {
-		position: relative;
-		width: 220px;
-		height: 220px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.ring {
-		position: absolute;
-		inset: 0;
-		border: 1px solid var(--hairline);
-		border-radius: 50%;
-		animation: pulse 3.6s var(--ease) infinite;
-	}
-	.ring.late {
-		animation-delay: 1.8s;
-	}
 	.mark {
-		animation: breathe 3.6s ease-in-out infinite;
+		position: relative;
+		display: flex;
+		gap: 0.42em;
+		padding-left: 0.42em;
+		overflow: hidden;
+		font-family: var(--font-mark);
+		font-weight: 300;
+		font-size: 40px;
+		line-height: 1.2;
+		color: var(--ink);
+	}
+	.letter {
+		display: inline-block;
+		animation: write 5.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+		animation-delay: calc(var(--order) * 0.14s);
+	}
+	.sheen {
+		position: absolute;
+		inset: -20% auto -20% 0;
+		width: 40%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+		animation: sweep 5.6s ease-in-out infinite;
+	}
+	.rule {
+		width: 72px;
+		height: 1px;
+		background: var(--ink);
+		transform-origin: center;
+		animation: rule 5.6s cubic-bezier(0.2, 0, 0, 1) infinite;
 	}
 	h1 {
-		margin: 0;
+		margin: 12px 0 0;
 		font-family: var(--font-display);
 		font-weight: 400;
-		font-size: 34px;
+		font-size: 32px;
 		line-height: 1.1;
 		letter-spacing: -0.01em;
 	}
@@ -91,23 +104,49 @@
 		transform-origin: left;
 		animation: progress var(--expected) cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
 	}
-	@keyframes pulse {
-		from {
-			transform: scale(0.55);
+	@keyframes write {
+		0% {
 			opacity: 0;
+			transform: translateY(0.35em);
+			filter: blur(6px);
 		}
-		30% {
+		14%,
+		78% {
 			opacity: 1;
+			transform: none;
+			filter: blur(0);
 		}
-		to {
-			transform: scale(1.15);
+		92%,
+		100% {
 			opacity: 0;
+			transform: translateY(-0.2em);
+			filter: blur(4px);
 		}
 	}
-	@keyframes breathe {
-		50% {
-			transform: scale(1.04);
-			opacity: 0.82;
+	@keyframes sweep {
+		0%,
+		30% {
+			transform: translateX(-120%);
+		}
+		60%,
+		100% {
+			transform: translateX(320%);
+		}
+	}
+	@keyframes rule {
+		0% {
+			transform: scaleX(0);
+			opacity: 0;
+		}
+		20%,
+		78% {
+			transform: scaleX(1);
+			opacity: 1;
+		}
+		92%,
+		100% {
+			transform: scaleX(0);
+			opacity: 0;
 		}
 	}
 	@keyframes swap {

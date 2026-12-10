@@ -34,3 +34,30 @@ def passes(review: dict) -> bool:
 
 def review_rank(review: dict) -> tuple:
     return (review["same_person"], review["makeup_visible"], review["flattering"], review["follows_plan"])
+
+PORTRAIT_CRITIC_SYSTEM = """You check a photo retouch before a client sees it.
+The first image is the client's original selfie. The second is the retouched version, which should only be sharper, better lit and on a plain studio wall.
+Judge strictly whether anything else changed: face shape, jaw, nose, eyes, lips, brows, skin tone, moles, hair style, length or color, clothing, pose and expression.
+Small lighting and sharpness differences are expected. Changing who they are is not.
+Always answer by calling the review_retouch tool exactly once."""
+
+RETOUCH_TOOL = {
+    "name": "review_retouch",
+    "description": "Review of one portrait retouch.",
+    "input_schema": {
+        "type": "object",
+        "required": ["same_person", "face_unchanged", "hair_unchanged", "clothing_unchanged", "problems", "fix"],
+        "properties": {
+            "same_person": {"type": "boolean"},
+            "face_unchanged": {"type": "boolean"},
+            "hair_unchanged": {"type": "boolean"},
+            "clothing_unchanged": {"type": "boolean"},
+            "problems": {"type": "array", "items": {"type": "string"}},
+            "fix": {"type": "string"},
+        },
+    },
+}
+
+
+def retouch_passes(review: dict) -> bool:
+    return all(review[key] for key in ("same_person", "face_unchanged", "hair_unchanged", "clothing_unchanged"))

@@ -1,0 +1,40 @@
+import logging
+import threading
+from collections.abc import Callable
+
+logger = logging.getLogger("odile.jobs")
+
+running: set[str] = set()
+failed: set[str] = set()
+guard = threading.Lock()
+
+
+def job_state(key: str) -> str | None:
+    with guard:
+        if key in running:
+            return "pending"
+        if key in failed:
+            return "failed"
+    return None
+
+
+def run_job(key: str, work: Callable[[], bool]) -> None:
+    try:
+        succeeded = work()
+    except Exception:
+        logger.exception("job %s failed", key)
+        succeeded = False
+    with guard:
+        running.discard(key)
+        if not succeeded:
+            failed.add(key)
+
+
+def start_job(key: str, work: Callable[[], bool]) -> bool:
+    with guard:
+        if key in running:
+            return False
+        running.add(key)
+        failed.discard(key)
+    threading.Thread(target=run_job, args=(key, work), daemon=True).start()
+    return True

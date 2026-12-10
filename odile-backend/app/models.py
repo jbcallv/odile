@@ -94,7 +94,8 @@ class RegionGeometry(BaseModel):
 class RenderRequest(BaseModel):
     analysis_id: str
     occasion: Occasion
-    regions: dict[Region, RegionGeometry]
+    regions: dict[Region, RegionGeometry] = {}
+    retry: bool = False
 
 
 class RegionRender(BaseModel):
@@ -103,13 +104,19 @@ class RegionRender(BaseModel):
     box: list[float]
 
 
+RenderStatus = Literal["done", "pending", "failed"]
+
+
 class RenderResponse(BaseModel):
     occasion: Occasion
+    status: RenderStatus
     full_url: str | None
+    portrait_url: str | None
     regions: list[RegionRender]
 
 
 class LookAccess(BaseModel):
+    portrait_url: str | None
     paid: bool
     free_looks: int
     unlocked: list[str]

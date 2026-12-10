@@ -44,13 +44,13 @@
 			{#each looks as look, index (look.name)}
 				<li class:active={index === active}>
 					<button onclick={() => pick(index)}>{look.title}</button>
-					<p>{look.text}</p>
-					{#if index === active}
-						<span class="timer"></span>
-					{/if}
 				</li>
 			{/each}
 		</ol>
+		<div class="caption">
+			{#key active}<p>{looks[active].text}</p>{/key}
+			{#key active}<span class="timer"></span>{/key}
+		</div>
 	</div>
 </div>
 
@@ -112,7 +112,7 @@
 	.side {
 		display: flex;
 		flex-direction: column;
-		gap: 56px;
+		gap: 40px;
 	}
 	.names {
 		list-style: none;
@@ -140,23 +140,25 @@
 		line-height: 1;
 		letter-spacing: -0.02em;
 	}
-	p {
-		margin: 12px 0 0;
-		max-height: 0;
-		overflow: hidden;
-		opacity: 0;
-		color: var(--ink-muted);
-		transition:
-			max-height 0.8s var(--ease),
-			opacity 0.8s var(--ease);
+	.caption {
+		min-height: 72px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
 	}
-	.active p {
-		max-height: 80px;
-		opacity: 1;
+	p {
+		margin: 0;
+		color: var(--ink-muted);
+		animation: appear 0.8s var(--ease) both;
+	}
+	@keyframes appear {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
 	}
 	.timer {
 		display: block;
-		margin-top: 20px;
 		width: 120px;
 		height: 1px;
 		background: var(--ink);
