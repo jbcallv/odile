@@ -2,9 +2,8 @@ import json
 import re
 
 IDENTITY = (
-    "Keep her exact identity so anyone who knows her recognizes her instantly: the same bone structure, face shape, "
-    "eye shape and color, nose, lip shape, brow shape, ears, skin tone, beauty marks, hairline, hair and clothing. "
-    "Do not slim or reshape her face or features. Makeup may perfect her skin, but it must still read as real skin."
+    "She must stay instantly recognizable: the same face shape, bone structure, eye shape and color, nose, lip shape, brow shape, "
+    "skin tone, freckles, beauty marks, hair and clothing. Do not slim or reshape anything. Makeup evens and glows the skin but it still reads as real skin."
 )
 
 EXPRESSION = (
@@ -19,20 +18,17 @@ LOOK_MOODS = {
 }
 
 PORTRAIT_PROMPT = (
-    "Turn this phone selfie into a high-end beauty campaign portrait, as if the same person sat for a professional photographer "
-    "with a full-frame DSLR, an 85mm lens and soft studio lighting. "
+    "Turn this phone selfie into a high-end beauty campaign portrait of the same person, as if she sat for a professional photographer "
+    "with a full-frame DSLR, an 85mm lens and soft studio light. "
     "Make it crisp and high resolution with fine, real detail in the eyes, lashes, brows, lips, hair and skin texture. Remove blur, noise, "
-    "compression and color casts. Light the face with soft, flattering, even studio light. "
+    "compression and color casts. Light her with a soft beauty-dish key light and gentle fill that lifts under-eye shadows, with catchlights in both eyes. "
     "Replace the background with a plain, seamless studio wall in one solid color, softly lit, chosen to flatter her skin tone, hair and outfit "
     "from: warm ivory, soft blush pink, warm sand, warm taupe, deep espresso brown or soft charcoal grey. "
     "Frame her head and shoulders, centered, with her head level. "
-    "IDENTITY IS THE TOP PRIORITY. She must be instantly recognizable as exactly the same person. Copy her face exactly from the photo: "
-    "the same face shape and width, jawline, chin, cheekbones, nose shape and width, eye shape, eye spacing and eye color, eyelids, brows, "
-    "lip shape and fullness, ears, skin tone and undertone, every mole, freckle and mark in the same place, and any facial hair exactly as it is. "
-    "Keep her hair exactly: the same style, length, color, parting, fringe, texture and volume. Keep the same clothing and accessories. "
-    "Do not slim, reshape, de-age or idealize her features, and do not add makeup. "
-    "Flattering light is expected: a soft beauty-dish key light with gentle fill that lifts under-eye shadows, catchlights in both eyes, "
-    "and skin that looks healthy and even while keeping real texture. "
+    "Identity is the top priority. Copy her face exactly: the same face shape and width, jawline, chin, cheekbones, nose shape and width, "
+    "eye shape, spacing and color, eyelids, brows, lip shape and fullness, ears, skin tone and undertone, and every freckle and beauty mark in place. "
+    "Keep her hair exactly: style, length, color, parting, fringe, texture and volume. Keep the same clothing and accessories. "
+    "Do not slim, reshape, de-age or idealize her, and do not add makeup. "
     f"{EXPRESSION} "
     "Only the photo quality, the lighting and the background should change."
 )
@@ -74,13 +70,14 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     changes = change_list(plan.get("visible_changes"))
     if not changes:
         return detailed_makeup_prompt(occasion, plan, correction)
-    fix = f"Last time these were too faint, so make them stronger: {correction} " if correction else ""
+    fix = f"Last time this was too faint, so push it further: {correction} " if correction else ""
+    colors = f"Use these exact product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
         f"Retouch this photo to show her wearing professionally applied {name} makeup. "
         "Every change below must be obvious when the before and after are side by side: "
         + " ".join(f"{index}. {change}" for index, change in enumerate(changes, start=1))
-        + f" {fix}"
-        "Skin looks flawless, even and luminous, still real skin. "
+        + f" {colors}{fix}"
+        "Skin looks even and luminous. "
         f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} "
         "Keep the pose, framing, background and lighting. "
         f"{IDENTITY}"
@@ -96,11 +93,11 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
     fix = f"Corrections from the art director: {correction} " if correction else ""
     return (
         f"Apply this {name} makeup, designed for her by a senior makeup artist, at intensity {intensity} of 5. "
-        f"{lead}{plan_text(plan)} {avoid_text}{fix}"
+        f"{lead}{plan_text(plan)} {('Use these exact product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
         "This is the after photo of a makeover: she must look clearly more beautiful, polished and desirable than before, "
         "like the cover of a beauty campaign she would proudly post. "
         "Apply the makeup fully and visibly; under-applied makeup is the most common failure. "
-        "Fully cover under-eye darkness, redness and blemishes so the skin looks flawless, luminous and even, while still real skin. "
+        "The base evens and brightens the skin so it looks luminous and even. "
         "Eyes look bright and awake with full, defined lashes. Blush, bronzer and highlight are clearly visible and blended. "
         "Lips are crisp, even and fully colored. "
         f"Keep her own expression and mouth shape; {LOOK_MOODS.get(occasion, '').lower()} Never add a smile or a pout. "

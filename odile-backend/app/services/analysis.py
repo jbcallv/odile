@@ -1,6 +1,6 @@
 import json
 
-from app.catalog import catalog_for_prompt, products_by_ids
+from app.catalog import catalog_for_prompt, product_colors, products_by_ids
 from app.clients import anthropic_client
 from app.config import get_settings
 from app.models import Finding, Look, LookColors, QuizAnswers, Report
@@ -36,13 +36,15 @@ def structured(value):
 
 def build_look(raw_look: dict) -> Look:
     raw_look = structured(raw_look)
+    products = products_by_ids(structured(raw_look["product_ids"]))
+    colors = {**structured(raw_look["colors"]), **product_colors(products)}
     return Look(
         occasion=raw_look["occasion"],
         name=raw_look["name"],
         description=raw_look["description"],
         steps=raw_look["steps"],
-        colors=LookColors(**structured(raw_look["colors"])),
-        products=products_by_ids(structured(raw_look["product_ids"])),
+        colors=LookColors(**colors),
+        products=products,
     )
 
 

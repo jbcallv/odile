@@ -39,17 +39,24 @@
 	const occasions = $derived(looks.map((look) => look.occasion));
 	const look = $derived(looks.find((item) => item.occasion === occasion));
 	const preview = $derived(previews[occasion]);
+	const shownProducts = $derived(preview?.products?.length ? preview.products : (look?.products ?? []));
 
 	const locked = (target) => isLocked(access, target);
 
+	function claim(occasion) {
+		if (!access.paid && !access.unlocked.includes(occasion)) access.unlocked = [...access.unlocked, occasion];
+	}
+
 	async function render(target, retry = false) {
 		status[target.occasion] = 'loading';
+		claim(target.occasion);
 		try {
 			previews[target.occasion] = await lookPreview(analysisId, target, { retry, isActive: () => active });
 			status[target.occasion] = previews[target.occasion] ? 'done' : 'failed';
 			if (previews[target.occasion] && !access.unlocked.includes(target.occasion)) access.unlocked = [...access.unlocked, target.occasion];
 		} catch (error) {
 			status[target.occasion] = error.status === 402 ? 'locked' : 'failed';
+			if (error.status === 402) access.unlocked = access.unlocked.filter((item) => item !== target.occasion);
 		}
 	}
 
@@ -124,7 +131,7 @@
 				<LockedRow title="Your exact shade match" detail="Coming soon" onclick={() => (paywall = true)} />
 			</div>
 			<div class="products">
-				{#each look.products as product (product.id)}<ProductCard {product} />{/each}
+				{#each shownProducts as product (product.id)}<ProductCard {product} />{/each}
 			</div>
 		</div>
 	{/if}

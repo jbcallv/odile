@@ -18,6 +18,13 @@ def job_state(key: str) -> str | None:
     return None
 
 
+def started_occasions(analysis_id: str) -> set[str]:
+    prefix = f"{analysis_id}:"
+    with guard:
+        keys = running | failed
+    return {key[len(prefix):] for key in keys if key.startswith(prefix) and not key.endswith(":portrait")}
+
+
 def run_job(key: str, work: Callable[[], bool]) -> None:
     try:
         succeeded = work()

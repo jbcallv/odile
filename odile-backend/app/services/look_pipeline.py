@@ -4,10 +4,11 @@ from collections.abc import Callable
 from PIL import Image
 
 from app.agents.beautician import BEAUTICIAN_SYSTEM, MINIMUM_INTENSITY, PLAN_TOOL, plan_request_text
-from app.agents.critic import CRITIC_SYSTEM, REVIEW_TOOL, passes, review_rank
+from app.agents.critic import CRITIC_SYSTEM, REVIEW_TOOL, STEP_STANDARDS, passes, review_rank
 from app.config import get_settings
-from app.models import AnalysisResponse, Look
-from app.portrait_prompts import makeup_prompt
+from app.catalog import catalog_lines, load_catalog, product_line
+from app.models import AnalysisResponse, Look, Product
+from app.portrait_prompts import OCCASION_NAMES, makeup_prompt
 from app.services.heavy import heavy_image_work
 from app.services.imaging import encode_jpeg, open_image
 from app.services.portrait import checked_edit
@@ -21,23 +22,45 @@ SHOWABLE_SCORE = 7
 PUSH_HARDER = "The last render was too faint. Apply every step about twice as strongly so each one is obvious at first glance."
 
 
-def product_names(look: Look) -> list[str]:
-    return [f"{product.brand} {product.name} in {product.shade}" for product in look.products]
+CATEGORIES = ("eyes", "cheeks", "lips")
+
+
+def chosen_products(plan: dict, look: Look) -> dict[str, Product]:
+    catalog = load_catalog()
+    recommended = {product.category: product for product in look.products}
+    picks = plan.get("products") if isinstance(plan.get("products"), dict) else {}
+    chosen = {}
+    for category in CATEGORIES:
+        pick = catalog.get(str(picks.get(category, "")))
+        if category in recommended:
+            chosen[category] = recommended[category]
+        elif pick and pick.category == category:
+            chosen[category] = pick
+    return chosen
+
+
+def product_colors_text(products: dict[str, Product]) -> str:
+    return " ".join(f"{category.capitalize()}: {product.brand} {product.name} in {product.shade}, color {product.hex}." for category, product in products.items())
 
 
 def design_plan(portrait: Image.Image, analysis: AnalysisResponse, look: Look) -> dict:
-    look_brief = {"name": look.name, "description": look.description, "steps": look.steps, "colors": look.colors.model_dump(), "products": product_names(look)}
+    missing = {category for category in CATEGORIES} - {product.category for product in look.products}
+    look_brief = {"name": look.name, "description": look.description, "steps": look.steps, "products": [product_line(product) for product in look.products]}
     findings = [finding.model_dump() for finding in analysis.report.findings]
-    text = plan_request_text(look.occasion, look_brief, findings, analysis.quiz.model_dump())
+    text = plan_request_text(look.occasion, look_brief, findings, analysis.quiz.model_dump(), catalog_lines(missing))
     plan = ask_with_tool(BEAUTICIAN_SYSTEM, PLAN_TOOL, [portrait], text)
     plan["intensity"] = max(plan.get("intensity") or 0, MINIMUM_INTENSITY[look.occasion])
+    plan["products"] = {category: product.id for category, product in chosen_products(plan, look).items()}
+    plan["colors"] = product_colors_text(chosen_products(plan, look))
     return plan
 
 
 def review(portrait: Image.Image, render: Image.Image, plan: dict, look: Look, quiz: dict) -> dict:
+    step = f"This is the {OCCASION_NAMES[look.occasion]} look. {STEP_STANDARDS[look.occasion]}"
     promised = f"The look she was promised: {look.name}: {look.description} Steps: {' '.join(look.steps)}"
+    colors = f"The products and their exact colors: {plan.get('colors') or 'not set'}"
     never = f"She never wears: {', '.join(quiz.get('never') or []) or 'nothing listed'}."
-    return ask_with_tool(CRITIC_SYSTEM, REVIEW_TOOL, [portrait, render], f"{promised}\n{never}\nThe plan:\n{plan}")
+    return ask_with_tool(CRITIC_SYSTEM, REVIEW_TOOL, [portrait, render], f"{step}\n{promised}\n{colors}\n{never}")
 
 
 def apply_plan(portrait: Image.Image, occasion: str, plan: dict, correction: str = "") -> Image.Image | None:
@@ -68,7 +91,12 @@ def attempts(portrait: Image.Image, look: Look, quiz: dict, plan: dict, correcti
 
 def strongest_fix(candidates: list[tuple[bytes, dict, str]]) -> str:
     best = max(candidates, key=lambda item: review_rank(item[1]))
-    return f"{best[1].get('fix', '')} {PUSH_HARDER}".strip()
+    return f"{first_sentences(best[1].get('fix', ''), 2)} {PUSH_HARDER}".strip()
+
+
+def first_sentences(text: str, count: int) -> str:
+    sentences = [sentence.strip() for sentence in text.replace("\n", " ").split(". ") if sentence.strip()]
+    return ". ".join(sentences[:count]).rstrip(".") + "." if sentences else ""
 
 
 def best_render(portrait: Image.Image, look: Look, quiz: dict, plan: dict, keep: Callable[[tuple, int], None]) -> tuple[Image.Image | None, dict | None, int | None]:

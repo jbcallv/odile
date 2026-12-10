@@ -134,6 +134,7 @@ class RenderResponse(BaseModel):
     full_url: str | None
     portrait_url: str | None
     regions: list[RegionRender]
+    products: list[Product] = []
 
 
 class LookAccess(BaseModel):

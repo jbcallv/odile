@@ -24,7 +24,23 @@ def load_catalog() -> dict[str, Product]:
 
 
 def catalog_for_prompt() -> list[dict]:
-    return [product.model_dump(include={"id", "brand", "name", "category", "shade"}) for product in load_catalog().values()]
+    return [product.model_dump(include={"id", "brand", "name", "category", "shade", "hex", "price_cents"}) for product in load_catalog().values()]
+
+
+def product_line(product: Product) -> str:
+    price = f", ${product.price_cents / 100:.0f}" if product.price_cents else ""
+    return f"{product.id}: {product.brand} {product.name} in {product.shade} ({product.category}, color {product.hex}{price})"
+
+
+def catalog_lines(categories: set[str]) -> list[str]:
+    return [product_line(product) for product in load_catalog().values() if product.category in categories]
+
+
+def product_colors(products: list[Product]) -> dict[str, str]:
+    colors = {}
+    for product in products:
+        colors.setdefault(product.category, product.hex)
+    return colors
 
 
 def products_by_ids(product_ids: list[str]) -> list[Product]:

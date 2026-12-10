@@ -6,11 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.routes import analyses, orders, renders, webhooks
 from app.services.site_photos import seed_in_background
+from app.smoke import check_agents_in_background
 
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     seed_in_background()
+    check_agents_in_background()
     yield
 
 

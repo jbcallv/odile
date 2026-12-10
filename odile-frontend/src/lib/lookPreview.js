@@ -37,6 +37,7 @@ async function previewOf(render) {
 	return {
 		fullUrl: source.toDataURL('image/jpeg', 0.92),
 		beforeUrl: render.portrait_url,
+		products: render.products ?? [],
 		crops: madeUp ? previewFrom(source, madeUp) : []
 	};
 }

@@ -2,6 +2,7 @@ import gc
 import logging
 from uuid import uuid4
 
+from app.catalog import products_by_ids
 from app.config import get_settings
 from app.models import AnalysisResponse, Look, RegionRender, RenderRequest, RenderResponse
 from app.services.imaging import encode_jpeg
@@ -26,7 +27,14 @@ def job_key(analysis_id: str, occasion: str) -> str:
     return f"{analysis_id}:{occasion}"
 
 
-def to_response(user_id: str, analysis_id: str, occasion: str, status: str, rows: list[dict]) -> RenderResponse:
+def painted_products(full: dict | None, look: Look | None) -> list:
+    picks = ((full or {}).get("details") or {}).get("plan", {}).get("products") or {}
+    painted = products_by_ids(list(picks.values())) if isinstance(picks, dict) else []
+    recommended = look.products if look else []
+    return recommended + [product for product in painted if product.id not in {item.id for item in recommended}]
+
+
+def to_response(user_id: str, analysis_id: str, occasion: str, status: str, rows: list[dict], look: Look | None = None) -> RenderResponse:
     bucket = get_settings().render_bucket
     full = next((row for row in rows if row["region"] == "full"), None)
     regions = [
@@ -40,6 +48,7 @@ def to_response(user_id: str, analysis_id: str, occasion: str, status: str, rows
         full_url=signed_url(bucket, full["path"]) if full else None,
         portrait_url=portrait_url(user_id, analysis_id) if full else None,
         regions=regions,
+        products=painted_products(full, look) if full else [],
     )
 
 
@@ -81,7 +90,7 @@ def make_look(user_id: str, analysis: AnalysisResponse, look: Look, request: Ren
 def render_look(user_id: str, analysis: AnalysisResponse, look: Look, request: RenderRequest) -> RenderResponse:
     cached = saved_renders(request.analysis_id, request.occasion)
     if cached:
-        return to_response(user_id, request.analysis_id, request.occasion, "done", cached)
+        return to_response(user_id, request.analysis_id, request.occasion, "done", cached, look)
     key = job_key(request.analysis_id, request.occasion)
     if job_state(key) == "failed" and not request.retry:
         return to_response(user_id, request.analysis_id, request.occasion, "failed", [])

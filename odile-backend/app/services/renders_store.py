@@ -6,7 +6,7 @@ def saved_renders(analysis_id: str, occasion: str) -> list[dict]:
     result = (
         supabase_client()
         .table("look_renders")
-        .select("region, path, box")
+        .select("region, path, box, details")
         .eq("analysis_id", analysis_id)
         .eq("occasion", occasion)
         .eq("version", get_settings().render_version)
