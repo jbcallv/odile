@@ -94,5 +94,6 @@ def plan_request_text(occasion: str, look: dict, findings: list[dict], quiz: dic
         f"Colors: lips {look['colors']['lips']}, cheeks {look['colors']['cheeks']}, eyes {look['colors']['eyes']}.\n"
         f"Products: {', '.join(look['products']) or 'none'}.\n\n"
         f"Her quiz answers (binding):\n{quiz_text(quiz)}\n\n"
-        f"Consultation findings: {'; '.join(f'{item['label']}: {item['value']}' for item in findings)}."
+        f"Consultation findings: {'; '.join(f'{item['label']}: {item['value']}' for item in findings)}.\n\n"
+        "Fill in every field of design_look, including visible_changes: 6 to 9 short lines a photo retoucher can follow."
     )

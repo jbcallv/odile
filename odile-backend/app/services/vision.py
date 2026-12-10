@@ -23,7 +23,7 @@ def ask_with_tool(system: str, tool: dict, images: list[Image.Image], text: str)
         max_tokens=2000,
         system=system,
         tools=[tool],
-        tool_choice={"type": "tool", "name": tool["name"]},
+        tool_choice={"type": "auto"},
         messages=[{"role": "user", "content": content}],
     )
     answers = [block.input for block in message.content if block.type == "tool_use"]
