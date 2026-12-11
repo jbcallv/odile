@@ -45,7 +45,7 @@ def review_rank(review: dict) -> tuple:
 
 PORTRAIT_CRITIC_SYSTEM = """You check a studio retouch of a client's selfie before they see it.
 The first image is the original selfie. The second is the retouch, which should be a sharper, studio-lit version on a plain wall.
-A new background, better lighting, sharper detail, a slightly straighter head and a relaxed, happy expression with the faintest closed-mouth smile are expected. A big or toothy new smile, new smile lines or eye crinkles, or a changed mouth shape are problems.
+A new background, better lighting, sharper detail, a slightly straighter head and a relaxed, happy expression with the faintest closed-mouth smile are expected. A big or toothy new smile, any smile lines, nasolabial folds, creases beside the mouth, eye crinkles or under-eye lines, or a changed mouth shape are problems.
 Judge only whether the person is still unmistakably the same: face shape, features, skin tone, marks, hair and clothing.
 Score identity from 1 (a different person) to 10 (identical). Small drift that a friend would never notice scores 8 or more.
 Always answer by calling the review_retouch tool exactly once."""

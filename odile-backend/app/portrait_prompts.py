@@ -20,21 +20,22 @@ LOOK_IDENTITY = (
 YOUTH = (
     "Retouch her skin the way a high-end beauty retoucher would for a campaign: she looks young, fresh and well-rested, her real age or younger, never older. "
     "Soften fine lines, under-eye creases and hollows, smile lines and forehead lines, plump and smooth the under-eyes and cheeks, and even out texture, "
-    "pores and shadows that age her, while keeping real skin and her exact features. Never add lines, creases or wrinkles that are not in the photo. "
+    "pores and shadows that age her, while keeping real skin and her exact features. Never add lines, creases or wrinkles that are not in the photo, and smooth away any smile lines, nasolabial folds and lines around the mouth and eyes. "
     "No sagging, no heavy shadows under the eyes or around the mouth."
 )
 
 EXPRESSION = (
     "Give her the relaxed, quietly confident, happy look of a beauty campaign model: eyes bright, open and awake, a soft warm gaze, "
     "and the faintest closed-mouth smile, just a slight lift at the corners of the lips. If she is already smiling, keep her smile and soften it toward this. "
-    "The smile is so gentle that it adds no smile lines, eye crinkles, creases or wrinkles anywhere; her under-eyes stay smooth. "
+    "The smile lives only in the corners of her lips and a brightness in her eyes. It adds no smile lines, no nasolabial folds, no creases beside the mouth or on the cheeks, "
+    "no eye crinkles or crow's feet, and no lines under the eyes; her cheeks, under-eyes and the skin around her mouth stay as smooth as with a neutral face. "
     "Never a frown, a pout, a blank or tired stare, or a big toothy grin, and do not change how she is looking at the camera."
 )
 
 LOOK_FINISH = (
     "The makeup is the kind a beautiful woman does herself for a photo she would post: soft, blended and expensive-looking, never painted, caked, harsh or theatrical. "
-    "Skin first, the way a great makeup artist and a beauty retoucher would do it: concealer and color correction fully hide her dark circles and under-eye bags, "
-    "the under-eyes look smooth, bright and rested; blemishes, spots, acne marks, redness and uneven patches are covered; her whole face looks well-rested, fresh and even, "
+    "Skin first, the way a great makeup artist and a beauty retoucher would do it: a brightening, peach-toned concealer under each eye, from the inner corner out along the bags, "
+    "fully hides her dark circles, under-eye bags and hollows, so there is no dark or shadowed area under the eyes at all and the under-eyes look smooth, bright, lifted and rested; blemishes, spots, acne marks, redness and uneven patches are covered; her whole face looks well-rested, fresh and even, "
     "glowing with real skin texture. She never looks tired. "
     "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking. "
     "Soft does not mean faint: the makeup is clearly visible at a glance, and her lips are clearly in the lip product's color."
