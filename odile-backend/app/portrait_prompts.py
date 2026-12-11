@@ -16,13 +16,25 @@ LOOK_IDENTITY = (
     "Keep her hair color, length and texture. Keep her natural freckles and beauty marks, and never add any that are not in the photo; blemishes, spots and dark circles are not beauty marks and are covered."
 )
 
+YOUTH = (
+    "Retouch her skin the way a high-end beauty retoucher would for a campaign: she looks young, fresh and well-rested, her real age or younger, never older. "
+    "Soften fine lines, under-eye creases and hollows, smile lines and forehead lines, plump and smooth the under-eyes and cheeks, and even out texture, "
+    "pores and shadows that age her, while keeping real skin and her exact features. No sagging, no heavy shadows under the eyes or around the mouth."
+)
+
+EDITORIAL = (
+    "Photograph her as a polished, flattering beauty portrait, as beautiful as a campaign model while still unmistakably her. "
+    "Soft, warm, flattering light from the front, a catchlight in each eye. Keep her clothing, the backdrop and her hair style as they are in the photo; "
+    "her hair can look a little glossier and smoother. Head and shoulders, face centered, facing the camera as she does in the photo. Photorealistic. No text, no logos."
+)
+
 CAMPAIGN = (
     "Photograph her as the model in a beauty campaign for a modern luxury cosmetics house aimed at women in their twenties, "
     "as beautiful as a campaign model while still unmistakably her. "
     "Shot on Kodak Portra 400 35mm film with an 85mm lens, soft natural grain, gentle halation in the highlights. "
     "Soft, warm window light from the front side, a catchlight in each eye, flattering and dimensional. "
     "Retouched like a beauty campaign: luminous, healthy, glowing skin with real natural texture, smooth and clean, even tone, "
-    "under-eyes bright, no visible facial hair or peach fuzz. "
+    "under-eyes bright, no visible facial hair or peach fuzz, retouched to look youthful and fresh. "
     "Her hair is glossy, smooth and polished, styled the way a campaign stylist would style her own hair. "
     "She wears a simple top in a warm neutral, like a silk slip or a fine knit, against a plain seamless warm ivory background. "
     "Head and shoulders, face centered, facing the camera as she does in the photo. Muted warm neutrals, calm and minimal. "
@@ -110,6 +122,10 @@ def change_list(value) -> list[str]:
     return [line for line in lines if line]
 
 
+def styling(occasion: str) -> str:
+    return CAMPAIGN if occasion == "full_glam" else EDITORIAL
+
+
 def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     name = OCCASION_NAMES[occasion]
     changes = change_list(plan.get("visible_changes"))
@@ -118,10 +134,10 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     notes = f"Art director's notes on the last try: {correction} " if correction else ""
     colors = f"Product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
-        f"{CAMPAIGN} "
+        f"{styling(occasion)} "
         f"She wears {name} makeup and looks {LOOK_MOODS.get(occasion, 'beautiful')}. {STEP_LOOKS.get(occasion, '')} "
         "Her makeup: " + " ".join(changes) + f" {colors}{notes}"
-        f"{LOOK_FINISH} {LOOK_EXPRESSION} "
+        f"{LOOK_FINISH} {YOUTH} {LOOK_EXPRESSION} "
         f"{LOOK_IDENTITY}"
     )
 
@@ -136,7 +152,7 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
     return (
         f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup at intensity {intensity} of 5, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
         f"{lead}{plan_text(plan)} {('Product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
-        f"{LOOK_FINISH} {LOOK_EXPRESSION} "
-        f"{CAMPAIGN} "
+        f"{LOOK_FINISH} {YOUTH} {LOOK_EXPRESSION} "
+        f"{styling(occasion)} "
         f"{LOOK_IDENTITY}"
     )

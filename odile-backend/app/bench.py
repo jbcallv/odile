@@ -43,7 +43,25 @@ def update_case(case_id: str, values: dict) -> None:
     supabase_client().table("bench_cases").update(values).eq("id", case_id).execute()
 
 
-def run_case(case: dict) -> None:
+def earlier_portrait(case: dict) -> bytes | None:
+    if not case.get("image_path"):
+        return None
+    cases = supabase_client().table("bench_cases").select("id").eq("image_path", case["image_path"]).neq("id", case["id"]).execute().data
+    if not cases:
+        return None
+    rows = supabase_client().table("bench_results").select("path").eq("stage", "portrait").in_("case_id", [row["id"] for row in cases]).order("created_at", desc=True).limit(1).execute().data
+    return download_file(get_settings().render_bucket, rows[0]["path"]) if rows else None
+
+
+def case_portrait(case: dict, selfie) -> bytes:
+    reused = earlier_portrait(case)
+    if reused:
+        logger.warning("bench %s reusing earlier portrait", case["label"])
+        return reused
+    return encode_jpeg(retouched_portrait(selfie) or studio_version(selfie))
+
+
+def run_case(case: dict) -> str:
     case_id = case["id"]
     photo = base64.b64decode(case["image_b64"]) if case.get("image_b64") else download_file(case["image_bucket"], case["image_path"])
     quiz = QuizAnswers(**{key: value for key, value in (case.get("quiz") or {}).items() if key in QuizAnswers.model_fields})
@@ -51,13 +69,18 @@ def run_case(case: dict) -> None:
     update_case(case_id, {"report": report.model_dump()})
     analysis = AnalysisResponse(id=case_id, created_at=case["created_at"], photo_paths=[], quiz=quiz, report=report)
     selfie = open_image(photo)
-    portrait = retouched_portrait(selfie) or studio_version(selfie)
-    save_result(case_id, "portrait", encode_jpeg(portrait))
+    encoded = case_portrait(case, selfie)
+    portrait = open_image(encoded)
+    save_result(case_id, "portrait", encoded)
+    missing = 0
     for look in report.looks:
         keep = lambda result, number, plan, stage=look.occasion: save_result(case_id, stage, result[0], number, result[1], plan)
         _, _, shown = create_look(portrait, analysis, look, keep)
         if shown:
             mark_shown(case_id, look.occasion, shown)
+        else:
+            missing += 1
+    return "partial" if missing else "done"
 
 
 def next_case() -> dict | None:
@@ -74,8 +97,8 @@ def poll_forever() -> None:
                 logger.warning("bench case %s started", case["label"])
                 hold_awake(1)
                 try:
-                    run_case(case)
-                    update_case(case["id"], {"status": "done", "finished_at": now()})
+                    status = run_case(case)
+                    update_case(case["id"], {"status": status, "finished_at": now()})
                 except Exception as error:
                     logger.exception("bench case %s failed", case["label"])
                     update_case(case["id"], {"status": "failed", "error": str(error)[:500], "finished_at": now()})

@@ -1,5 +1,6 @@
 import logging
 import threading
+from typing import Callable
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -21,6 +22,7 @@ logger = logging.getLogger("odile.portrait")
 
 RATIOS = {"1:1": 1, "2:3": 2 / 3, "3:2": 3 / 2, "3:4": 3 / 4, "4:3": 4 / 3, "4:5": 4 / 5, "5:4": 5 / 4, "9:16": 9 / 16, "16:9": 16 / 9}
 LIKENESS_EDGE = 128
+FACE_SIZE = (96, 106)
 ATTEMPTS = 2
 PORTRAIT_RATIO = "3:4"
 portrait_locks: dict[str, threading.Lock] = {}
@@ -43,7 +45,18 @@ def likeness_gap(first: Image.Image, second: Image.Image) -> float:
     return float(np.abs(small[0] - small[1]).mean())
 
 
-def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) -> Image.Image | None:
+def face_crop(image: Image.Image) -> np.ndarray:
+    box = (round(image.width * 0.25), round(image.height * 0.2), round(image.width * 0.75), round(image.height * 0.75))
+    face = np.asarray(image.crop(box).convert("L").resize(FACE_SIZE, Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)), dtype=np.float32)
+    return (face - face.mean()) / (face.std() + 1e-6)
+
+
+def face_gap(first: Image.Image, second: Image.Image) -> float:
+    return float(np.abs(face_crop(first) - face_crop(second)).mean()) * 50
+
+
+def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str, measure: Callable = likeness_gap, limit: float | None = None) -> Image.Image | None:
+    limit = limit if limit is not None else get_settings().likeness_limit
     for attempt in range(1, ATTEMPTS + 1):
         try:
             result = generate_image(prompt, source, aspect_ratio=nearest_ratio(source), image_size=image_size)
@@ -57,15 +70,15 @@ def checked_edit(prompt: str, source: Image.Image, image_size: str, label: str) 
             continue
         with heavy_image_work:
             result = match_shape(result, source)
-            gap = likeness_gap(source, result)
+            gap = measure(source, result)
         logger.warning("%s attempt %s likeness gap %.1f", label, attempt, gap)
-        if gap <= get_settings().likeness_limit:
+        if gap <= limit:
             return result
     return None
 
 
 def portrait_path(user_id: str, analysis_id: str) -> str:
-    return f"{user_id}/{analysis_id}/portrait-v{get_settings().render_version}.jpg"
+    return f"{user_id}/{analysis_id}/portrait-v{get_settings().portrait_version}.jpg"
 
 
 def saved_portrait(path: str) -> Image.Image | None:

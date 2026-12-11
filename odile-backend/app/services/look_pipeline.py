@@ -11,7 +11,7 @@ from app.models import AnalysisResponse, Look, Product
 from app.portrait_prompts import OCCASION_NAMES, makeup_prompt
 from app.services.heavy import heavy_image_work
 from app.services.imaging import encode_jpeg, open_image
-from app.services.portrait import checked_edit
+from app.services.portrait import checked_edit, face_gap
 from app.services.vision import ask_with_tool
 
 logger = logging.getLogger("odile.pipeline")
@@ -60,7 +60,8 @@ def review(portrait: Image.Image, render: Image.Image, plan: dict, look: Look, q
 
 
 def apply_plan(portrait: Image.Image, occasion: str, plan: dict, correction: str = "") -> Image.Image | None:
-    return checked_edit(makeup_prompt(occasion, plan, correction), portrait, get_settings().look_size, f"look {occasion}")
+    settings = get_settings()
+    return checked_edit(makeup_prompt(occasion, plan, correction), portrait, settings.look_size, f"look {occasion}", face_gap, settings.face_likeness_limit)
 
 
 def attempt(portrait: Image.Image, look: Look, quiz: dict, plan: dict, correction: str) -> tuple[bytes, dict, str] | None:
