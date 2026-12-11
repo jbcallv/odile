@@ -28,8 +28,14 @@ def link(path: str) -> str:
     return supabase_client().storage.from_(get_settings().render_bucket).create_signed_url(path, LINK_SECONDS)["signedUrl"]
 
 
+def result_path(case_id: str, stage: str, attempt: int | None) -> str:
+    if stage == "portrait":
+        return f"bench/{case_id}/p{get_settings().portrait_version}-portrait-0.jpg"
+    return f"bench/{case_id}/v{get_settings().render_version}-{stage}-{attempt or 0}.jpg"
+
+
 def save_result(case_id: str, stage: str, encoded: bytes, attempt: int | None = None, review: dict | None = None, plan: dict | None = None) -> None:
-    path = f"bench/{case_id}/v{get_settings().render_version}-{stage}-{attempt or 0}.jpg"
+    path = result_path(case_id, stage, attempt)
     upload_jpeg(get_settings().render_bucket, path, encoded)
     row = {"case_id": case_id, "stage": stage, "attempt": attempt, "path": path, "url": link(path), "review": review, "plan": plan, "version": get_settings().render_version}
     supabase_client().table("bench_results").insert(row).execute()
@@ -49,7 +55,7 @@ def earlier_portrait(case: dict) -> bytes | None:
     cases = supabase_client().table("bench_cases").select("id").eq("image_path", case["image_path"]).neq("id", case["id"]).execute().data
     if not cases:
         return None
-    rows = supabase_client().table("bench_results").select("path").eq("stage", "portrait").in_("case_id", [row["id"] for row in cases]).order("created_at", desc=True).limit(1).execute().data
+    rows = supabase_client().table("bench_results").select("path").eq("stage", "portrait").like("path", f"%/p{get_settings().portrait_version}-portrait-0.jpg").in_("case_id", [row["id"] for row in cases]).order("created_at", desc=True).limit(1).execute().data
     return download_file(get_settings().render_bucket, rows[0]["path"]) if rows else None
 
 

@@ -13,50 +13,22 @@ LOOK_IDENTITY = (
     "She must stay instantly recognizable as herself: the same face shape and width, jaw, cheek fullness, bone structure, eye shape and color, nose, "
     "lip size, fullness and shape and brow shape. Do not slim, narrow, sharpen or reshape anything; lipstick follows her own lip line. "
     "Keep her exact skin depth, warmth and undertone. Never lighten, whiten, cool or wash out her skin. "
-    "Keep her hair color, length and texture. Keep her natural freckles and beauty marks, and never add any that are not in the photo; blemishes, spots and dark circles are not beauty marks and are covered."
+    "Her eyes stay exactly hers: the same eye shape, size, opening, lid shape and crease, iris color and size, whites and spacing; makeup sits on the lids and lashes only and never reshapes, enlarges, narrows or lifts the eyes, and no heavy lower liner. "
+    "Keep her natural freckles and beauty marks, and never add any that are not in the photo; blemishes, spots and dark circles are not beauty marks and are covered."
 )
 
 YOUTH = (
     "Retouch her skin the way a high-end beauty retoucher would for a campaign: she looks young, fresh and well-rested, her real age or younger, never older. "
     "Soften fine lines, under-eye creases and hollows, smile lines and forehead lines, plump and smooth the under-eyes and cheeks, and even out texture, "
-    "pores and shadows that age her, while keeping real skin and her exact features. No sagging, no heavy shadows under the eyes or around the mouth."
-)
-
-EDITORIAL = (
-    "Photograph her as a polished, flattering beauty portrait, as beautiful as a campaign model while still unmistakably her. "
-    "Soft, warm, flattering light from the front, a catchlight in each eye. Keep her clothing, the backdrop and her hair style as they are in the photo; "
-    "her hair can look a little glossier and smoother. Head and shoulders, face centered, facing the camera as she does in the photo. Photorealistic. No text, no logos."
-)
-
-CAMPAIGN = (
-    "Photograph her as the model in a beauty campaign for a modern luxury cosmetics house aimed at women in their twenties, "
-    "as beautiful as a campaign model while still unmistakably her. "
-    "Shot on Kodak Portra 400 35mm film with an 85mm lens, soft natural grain, gentle halation in the highlights. "
-    "Soft, warm window light from the front side, a catchlight in each eye, flattering and dimensional. "
-    "Retouched like a beauty campaign: luminous, healthy, glowing skin with real natural texture, smooth and clean, even tone, "
-    "under-eyes bright, no visible facial hair or peach fuzz, retouched to look youthful and fresh. "
-    "Her hair is glossy, smooth and polished, styled the way a campaign stylist would style her own hair. "
-    "She wears a simple top in a warm neutral, like a silk slip or a fine knit, against a plain seamless warm ivory background. "
-    "Head and shoulders, face centered, facing the camera as she does in the photo. Muted warm neutrals, calm and minimal. "
-    "Photorealistic. No text, no logos."
+    "pores and shadows that age her, while keeping real skin and her exact features. Never add lines, creases or wrinkles that are not in the photo. "
+    "No sagging, no heavy shadows under the eyes or around the mouth."
 )
 
 EXPRESSION = (
-    "Keep her own expression. If she is smiling, keep the same smile, including how her eyes smile. "
-    "Only if her face looks tense or tired, relax it very slightly: soften a furrowed brow and let her eyes look awake. "
-    "Never add a smile that is not there, and do not change how she is looking at the camera."
-)
-
-LOOK_MOODS = {
-    "soft_glam": "fresh, relaxed and quietly happy",
-    "night_out": "confident and glowing, with a soft, warm gaze",
-    "full_glam": "confident, radiant and self-assured",
-}
-
-LOOK_EXPRESSION = (
-    "She looks like she feels beautiful: her face relaxed, her eyes bright, open and awake, never tired or heavy-lidded, "
-    "with a soft, natural, pleased expression. If she is smiling, keep her smile. If her face is neutral, let it soften into the faintest closed-mouth smile "
-    "that reaches her eyes, small enough that she still looks like herself. Never a frown, a pout or a blank stare."
+    "Give her the relaxed, quietly confident, happy look of a beauty campaign model: eyes bright, open and awake, a soft warm gaze, "
+    "and the faintest closed-mouth smile, just a slight lift at the corners of the lips. If she is already smiling, keep her smile and soften it toward this. "
+    "The smile is so gentle that it adds no smile lines, eye crinkles, creases or wrinkles anywhere; her under-eyes stay smooth. "
+    "Never a frown, a pout, a blank or tired stare, or a big toothy grin, and do not change how she is looking at the camera."
 )
 
 LOOK_FINISH = (
@@ -71,7 +43,7 @@ LOOK_FINISH = (
 STEP_LOOKS = {
     "soft_glam": "Soft glam is light but clearly done: glowing skin, a visible flush and her lips clearly in the lip color.",
     "night_out": "Night out clearly reads as going-out makeup: a visible soft smoky or shimmery lid, defined lashes, warm sculpted cheeks and a fuller colored lip.",
-    "full_glam": "Full glam clearly reads as full glam: a soft lifted wing, full fluttery lashes, visible sculpt and highlight and a defined, fully colored lip, all blended and soft at the edges.",
+    "full_glam": "Full glam clearly reads as full glam: a soft lifted wing, fuller defined lashes, visible sculpt and highlight and a defined, fully colored lip, all blended and soft at the edges.",
 }
 
 PORTRAIT_PROMPT = (
@@ -87,7 +59,12 @@ PORTRAIT_PROMPT = (
     "Keep her hair exactly: style, length, color, parting, fringe, texture and volume. Keep the same clothing and accessories. "
     "Do not slim, reshape, de-age or idealize her, and do not add makeup. "
     f"{EXPRESSION} "
-    "Only the photo quality, the lighting and the background should change."
+    "Only the photo quality, the lighting, the background and that soft, happy expression should change."
+)
+
+KEEP_PHOTO = (
+    "Only the makeup and the skin change. Keep everything else in the photo exactly as it is: her expression and smile, the pose, camera angle and framing, "
+    "her hair (style, part, length, color, texture and volume), her clothing and accessories, the background and the lighting."
 )
 
 KEEP_FRAME = "Keep the pose, camera angle, framing, background and lighting exactly as they are."
@@ -122,10 +99,6 @@ def change_list(value) -> list[str]:
     return [line for line in lines if line]
 
 
-def styling(occasion: str) -> str:
-    return CAMPAIGN if occasion == "full_glam" else EDITORIAL
-
-
 def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     name = OCCASION_NAMES[occasion]
     changes = change_list(plan.get("visible_changes"))
@@ -134,10 +107,9 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     notes = f"Art director's notes on the last try: {correction} " if correction else ""
     colors = f"Product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
-        f"{styling(occasion)} "
-        f"She wears {name} makeup and looks {LOOK_MOODS.get(occasion, 'beautiful')}. {STEP_LOOKS.get(occasion, '')} "
+        f"Apply {name} makeup to her in this photo. {STEP_LOOKS.get(occasion, '')} "
         "Her makeup: " + " ".join(changes) + f" {colors}{notes}"
-        f"{LOOK_FINISH} {YOUTH} {LOOK_EXPRESSION} "
+        f"{LOOK_FINISH} {YOUTH} {KEEP_PHOTO} "
         f"{LOOK_IDENTITY}"
     )
 
@@ -150,9 +122,8 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
     avoid_text = f"Avoid: {'; '.join(avoid if isinstance(avoid, list) else [str(avoid)])}. " if avoid else ""
     fix = f"Art director's notes on the last try: {correction} " if correction else ""
     return (
-        f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup at intensity {intensity} of 5, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
+        f"Apply {name} makeup to her in this photo at intensity {intensity} of 5. "
         f"{lead}{plan_text(plan)} {('Product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
-        f"{LOOK_FINISH} {YOUTH} {LOOK_EXPRESSION} "
-        f"{styling(occasion)} "
+        f"{LOOK_FINISH} {YOUTH} {KEEP_PHOTO} "
         f"{LOOK_IDENTITY}"
     )
