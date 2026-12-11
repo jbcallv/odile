@@ -13,7 +13,7 @@ LOOK_IDENTITY = (
     "She must stay instantly recognizable as herself: the same face shape and width, jaw, cheek fullness, bone structure, eye shape and color, nose, "
     "lip size, fullness and shape and brow shape. Do not slim, narrow, sharpen or reshape anything; lipstick follows her own lip line. "
     "Keep her exact skin depth, warmth and undertone. Never lighten, whiten, cool or wash out her skin. "
-    "Keep her hair color, length and texture. Keep the freckles and beauty marks she has, and never add any that are not in the photo."
+    "Keep her hair color, length and texture. Keep her natural freckles and beauty marks, and never add any that are not in the photo; blemishes, spots and dark circles are not beauty marks and are covered."
 )
 
 CAMPAIGN = (
@@ -49,7 +49,9 @@ LOOK_EXPRESSION = (
 
 LOOK_FINISH = (
     "The makeup is the kind a beautiful woman does herself for a photo she would post: soft, blended and expensive-looking, never painted, caked, harsh or theatrical. "
-    "Skin first: her skin looks like her best skin day, even and glowing with real texture, redness and dark circles quietly gone. "
+    "Skin first, the way a great makeup artist and a beauty retoucher would do it: concealer and color correction fully hide her dark circles and under-eye bags, "
+    "the under-eyes look smooth, bright and rested; blemishes, spots, acne marks, redness and uneven patches are covered; her whole face looks well-rested, fresh and even, "
+    "glowing with real skin texture. She never looks tired. "
     "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking. "
     "Soft does not mean faint: the makeup is clearly visible at a glance, and her lips are clearly in the lip product's color."
 )
