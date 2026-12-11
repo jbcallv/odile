@@ -36,8 +36,6 @@ LOOK_FINISH = (
     "Skin first, the way a great makeup artist and a beauty retoucher would do it: concealer and color correction fully hide her dark circles and under-eye bags, "
     "the under-eyes look smooth, bright and rested; blemishes, spots, acne marks, redness and uneven patches are covered; her whole face looks well-rested, fresh and even, "
     "glowing with real skin texture. She never looks tired. "
-    "Blush is sheer and diffused, a soft flush that melts into the skin, never blotchy, patchy or a visible circle. "
-    "Small dark spots, blemish marks and pigment spots on the cheeks are covered; only clearly natural freckles stay, softened. "
     "Lashes are separated, natural in shape and darkest at the root, never spiky, clumped or false-looking. "
     "Soft does not mean faint: the makeup is clearly visible at a glance, and her lips are clearly in the lip product's color."
 )

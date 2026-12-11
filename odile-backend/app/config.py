@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     look_size: str = "4K"
     likeness_limit: float = 38.0
     face_likeness_limit: float = 15.0
-    render_version: int = 17
+    render_version: int = 18
     portrait_version: int = 16
     trial_enforced: bool = True
     free_looks: int = 1
