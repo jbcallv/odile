@@ -9,6 +9,26 @@ IDENTITY = (
     "Makeup evens and glows the skin but it still reads as real skin."
 )
 
+LOOK_IDENTITY = (
+    "She must stay instantly recognizable as herself: the same face shape and width, jaw, cheek fullness, bone structure, eye shape and color, nose, "
+    "lip size, fullness and shape and brow shape. Do not slim, narrow, sharpen or reshape anything; lipstick follows her own lip line. "
+    "Keep her exact skin depth, warmth and undertone. Never lighten, whiten, cool or wash out her skin. "
+    "Keep her hair color, length and texture. Keep the freckles and beauty marks she has, and never add any that are not in the photo."
+)
+
+CAMPAIGN = (
+    "Photograph her as the model in a beauty campaign for a modern luxury cosmetics house aimed at women in their twenties, "
+    "as beautiful as a campaign model while still unmistakably her. "
+    "Shot on Kodak Portra 400 35mm film with an 85mm lens, soft natural grain, gentle halation in the highlights. "
+    "Soft, warm window light from the front side, a catchlight in each eye, flattering and dimensional. "
+    "Retouched like a beauty campaign: luminous, healthy, glowing skin with real natural texture, smooth and clean, even tone, "
+    "under-eyes bright, no visible facial hair or peach fuzz. "
+    "Her hair is glossy, smooth and polished, styled the way a campaign stylist would style her own hair. "
+    "She wears a simple top in a warm neutral, like a silk slip or a fine knit, against a plain seamless warm ivory background. "
+    "Head and shoulders, face centered, facing the camera as she does in the photo. Muted warm neutrals, calm and minimal. "
+    "Photorealistic. No text, no logos."
+)
+
 EXPRESSION = (
     "Keep her own expression. If she is smiling, keep the same smile, including how her eyes smile. "
     "Only if her face looks tense or tired, relax it very slightly: soften a furrowed brow and let her eyes look awake. "
@@ -96,11 +116,11 @@ def makeup_prompt(occasion: str, plan: dict, correction: str = "") -> str:
     notes = f"Art director's notes on the last try: {correction} " if correction else ""
     colors = f"Product colors: {plan['colors']} " if plan.get("colors") else ""
     return (
-        f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
-        f"{STEP_LOOKS.get(occasion, '')} In the after photo: " + " ".join(changes) + f" {colors}{notes}"
+        f"{CAMPAIGN} "
+        f"She wears {name} makeup and looks {LOOK_MOODS.get(occasion, 'beautiful')}. {STEP_LOOKS.get(occasion, '')} "
+        "Her makeup: " + " ".join(changes) + f" {colors}{notes}"
         f"{LOOK_FINISH} {LOOK_EXPRESSION} "
-        "Keep the pose, framing, background and lighting. "
-        f"{IDENTITY}"
+        f"{LOOK_IDENTITY}"
     )
 
 
@@ -115,6 +135,6 @@ def detailed_makeup_prompt(occasion: str, plan: dict, correction: str = "") -> s
         f"Retouch this photo into a beauty campaign shot of her wearing {name} makeup at intensity {intensity} of 5, looking {LOOK_MOODS.get(occasion, 'beautiful')}. "
         f"{lead}{plan_text(plan)} {('Product colors: ' + plan['colors'] + ' ') if plan.get('colors') else ''}{avoid_text}{fix}"
         f"{LOOK_FINISH} {LOOK_EXPRESSION} "
-        "Keep the pose, camera angle, framing, background and lighting as they are. "
-        f"{IDENTITY}"
+        f"{CAMPAIGN} "
+        f"{LOOK_IDENTITY}"
     )
