@@ -9,21 +9,34 @@ from app.prompts import REPORT_TOOL, SYSTEM_PROMPT, build_user_text
 from app.services.photos import image_block
 
 
+REPORT_ATTEMPTS = 2
+
+
+def is_complete(report: dict) -> bool:
+    return all(structured(report.get(key)) for key in ("summary", "findings", "looks"))
+
+
 def request_report(photos: list[bytes], quiz: QuizAnswers) -> dict:
+    for _ in range(REPORT_ATTEMPTS):
+        report = ask_for_report(photos, quiz)
+        if report and is_complete(report):
+            return report
+    raise ValueError("The model did not return a complete report")
+
+
+def ask_for_report(photos: list[bytes], quiz: QuizAnswers) -> dict | None:
     content = [image_block(photo) for photo in photos]
     content.append({"type": "text", "text": build_user_text(quiz.model_dump(), catalog_for_prompt())})
     message = guarded(lambda: anthropic_client().messages.create(
         model=get_settings().anthropic_model,
-        max_tokens=4000,
+        max_tokens=12000,
         system=SYSTEM_PROMPT,
         tools=[REPORT_TOOL],
         tool_choice={"type": "auto"},
         messages=[{"role": "user", "content": content}],
     ))
     reports = [block.input for block in message.content if block.type == "tool_use"]
-    if not reports:
-        raise ValueError("The model did not return a report")
-    return reports[0]
+    return reports[0] if reports else None
 
 
 def structured(value):
