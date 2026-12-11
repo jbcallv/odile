@@ -1,4 +1,5 @@
 import json
+import logging
 
 from app.catalog import catalog_for_prompt, product_colors, products_by_ids
 from app.clients import anthropic_client
@@ -9,7 +10,8 @@ from app.prompts import REPORT_TOOL, SYSTEM_PROMPT, build_user_text
 from app.services.photos import image_block
 
 
-REPORT_ATTEMPTS = 2
+logger = logging.getLogger("odile.analysis")
+REPORT_ATTEMPTS = 3
 
 
 def is_complete(report: dict) -> bool:
@@ -17,11 +19,10 @@ def is_complete(report: dict) -> bool:
 
 
 def request_report(photos: list[bytes], quiz: QuizAnswers) -> dict:
-    for _ in range(REPORT_ATTEMPTS):
-        report = ask_for_report(photos, quiz)
-        if report and is_complete(report):
-            return report
-    raise ValueError("The model did not return a complete report")
+    report = ask_for_report(photos, quiz)
+    if not report or not is_complete(report):
+        raise ValueError("The model did not return a complete report")
+    return report
 
 
 def ask_for_report(photos: list[bytes], quiz: QuizAnswers) -> dict | None:
@@ -71,4 +72,10 @@ def build_report(raw_report: dict) -> Report:
 
 
 def analyze_face(photos: list[bytes], quiz: QuizAnswers) -> Report:
-    return build_report(request_report(photos, quiz))
+    for attempt in range(1, REPORT_ATTEMPTS + 1):
+        try:
+            return build_report(request_report(photos, quiz))
+        except (ValueError, TypeError, KeyError, AttributeError) as error:
+            logger.warning("report attempt %s unusable: %s", attempt, error)
+            if attempt == REPORT_ATTEMPTS:
+                raise
